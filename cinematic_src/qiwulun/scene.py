@@ -22,8 +22,14 @@ TAKES = [
 
 
 def _clear(doc, take, nxt):
-    """t_out that fades this take's items out right before the next take opens."""
-    return doc.L(nxt) - 0.15 if nxt else None
+    """t_out: fade this take's items out so they are FULLY GONE well before the next take
+    opens. Item.fade uses a 0.6s tail (engine.py), and consecutive takes are 13.8s+ apart,
+    so start the fade 3.0s early -> completes at L(nxt)-2.4, a 2.4s clean gap before the next
+    item's t_in (L(nxt)-0.1). The old 0.8s margin left the predecessor ~17% visible right at
+    the open -> two big texts co-present (the '上次的字没消失' bug the user still saw).
+    3.0s is safe: every inter-take gap is >= 13.8s, so nothing disappears before its take
+    narration has effectively moved on."""
+    return doc.L(nxt) - 3.0 if nxt else None
 
 
 def build_film(doc):

@@ -20,7 +20,11 @@ TAKES = [
 
 
 def _clear(doc, take, nxt):
-    return doc.L(nxt) - 0.15 if nxt else None
+    """t_out that fades out fully BEFORE the next take opens. Item.fade tail is 0.6s
+    (engine.py), so start 3.0s early -> completes at L(nxt)-2.4, a 2.4s clean gap before
+    the next item's t_in=L(nxt)-0.1. Old 0.15s margin overlapped outgoing fade tail with the
+    incoming type-in for ~0.5s -> on-screen big-text overlap."""
+    return doc.L(nxt) - 3.0 if nxt else None
 
 
 def build_film(doc):
@@ -31,7 +35,9 @@ def build_film(doc):
     # T01_open: 为道日损的语境 — L1-L5
     t1 = L(1)
     c1 = _clear(doc, "open", names["wangwei"][0])
-    film.add(BigText("五千字", 0, -1100, 700, t1 - 0.1, t_out=c1,
+    # 五千字 shares y=-1100 with 为道日损 (both in take 1). Fade 五千字 out right before
+    # 为道日损 opens (L4-0.8, same 0.8s-early rule as _clear) so they never stack in the band.
+    film.add(BigText("五千字", 0, -1100, 700, t1 - 0.1, t_out=L(4) - 0.8,
                      bar=MUSTARD, type_on=0.5, rgb=WHITE, shadow=False))
     film.add(Stamp("道", 2400, 200, 200, rot=-8, t_in=t1 + 0.6, t_out=c1, rgb=MUSTARD))
     film.cue("boom", t1 + 0.1, gain=0.3)
