@@ -1,0 +1,175 @@
+{
+ "duration": 149.675,
+ "cues": [
+  {
+   "type": "boom",
+   "t": 1.0,
+   "gain": 0.3
+  },
+  {
+   "type": "stamp",
+   "t": 1.5,
+   "gain": 1.0
+  },
+  {
+   "type": "boom",
+   "t": 12.908,
+   "gain": 0.25
+  },
+  {
+   "type": "pencil",
+   "t": 13.208,
+   "gain": 0.6,
+   "dur": 0.6
+  },
+  {
+   "type": "boom",
+   "t": 16.852,
+   "gain": 0.3
+  },
+  {
+   "type": "pop",
+   "t": 16.852,
+   "gain": 0.6
+  },
+  {
+   "type": "riser",
+   "t": 23.325,
+   "gain": 1.0,
+   "dur": 0.8
+  },
+  {
+   "type": "pop",
+   "t": 23.725,
+   "gain": 0.8
+  },
+  {
+   "type": "pencil",
+   "t": 24.125,
+   "gain": 0.6,
+   "dur": 0.6
+  },
+  {
+   "type": "boom",
+   "t": 32.702,
+   "gain": 0.3
+  },
+  {
+   "type": "slide",
+   "t": 33.102,
+   "gain": 0.5
+  },
+  {
+   "type": "riser",
+   "t": 41.517,
+   "gain": 1.0,
+   "dur": 0.8
+  },
+  {
+   "type": "pop",
+   "t": 41.917,
+   "gain": 0.6
+  },
+  {
+   "type": "stamp",
+   "t": 42.317,
+   "gain": 1.0
+  },
+  {
+   "type": "boom",
+   "t": 51.186,
+   "gain": 0.3
+  },
+  {
+   "type": "riser",
+   "t": 61.01,
+   "gain": 1.0,
+   "dur": 0.8
+  },
+  {
+   "type": "pop",
+   "t": 61.41,
+   "gain": 0.8
+  },
+  {
+   "type": "boom",
+   "t": 71.129,
+   "gain": 0.3
+  },
+  {
+   "type": "pop",
+   "t": 71.129,
+   "gain": 0.6
+  },
+  {
+   "type": "stamp",
+   "t": 71.529,
+   "gain": 1.0
+  },
+  {
+   "type": "riser",
+   "t": 78.933,
+   "gain": 1.0,
+   "dur": 0.8
+  },
+  {
+   "type": "slide",
+   "t": 79.433,
+   "gain": 0.5
+  },
+  {
+   "type": "boom",
+   "t": 87.674,
+   "gain": 0.35
+  },
+  {
+   "type": "riser",
+   "t": 97.324,
+   "gain": 1.0,
+   "dur": 0.8
+  },
+  {
+   "type": "ticks",
+   "t": 97.724,
+   "gain": 0.6
+  },
+  {
+   "type": "boom",
+   "t": 106.289,
+   "gain": 0.3
+  },
+  {
+   "type": "pop",
+   "t": 106.289,
+   "gain": 0.6
+  },
+  {
+   "type": "pencil",
+   "t": 113.241,
+   "gain": 0.6,
+   "dur": 0.6
+  },
+  {
+   "type": "boom",
+   "t": 123.476,
+   "gain": 0.2
+  },
+  {
+   "type": "pop",
+   "t": 123.476,
+   "gain": 0.6
+  },
+  {
+   "type": "riser",
+   "t": 141.856,
+   "gain": 1.0,
+   "dur": 1.0
+  }
+ ],
+ "room_tone": [
+  [
+   0,
+   149.675
+  ]
+ ]
+}

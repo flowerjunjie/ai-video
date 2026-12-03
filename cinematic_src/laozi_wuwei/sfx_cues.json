@@ -1,0 +1,176 @@
+{
+ "duration": 140.906,
+ "cues": [
+  {
+   "type": "boom",
+   "t": 1.0,
+   "gain": 0.3
+  },
+  {
+   "type": "stamp",
+   "t": 1.5,
+   "gain": 1.0
+  },
+  {
+   "type": "boom",
+   "t": 11.024,
+   "gain": 0.25
+  },
+  {
+   "type": "boom",
+   "t": 18.891,
+   "gain": 0.3
+  },
+  {
+   "type": "pop",
+   "t": 18.891,
+   "gain": 0.6
+  },
+  {
+   "type": "riser",
+   "t": 25.567,
+   "gain": 1.0,
+   "dur": 0.8
+  },
+  {
+   "type": "pop",
+   "t": 25.967,
+   "gain": 0.8
+  },
+  {
+   "type": "boom",
+   "t": 34.107,
+   "gain": 0.3
+  },
+  {
+   "type": "boom",
+   "t": 38.607,
+   "gain": 0.2
+  },
+  {
+   "type": "pencil",
+   "t": 38.907,
+   "gain": 0.6,
+   "dur": 0.6
+  },
+  {
+   "type": "pencil",
+   "t": 39.207,
+   "gain": 0.6,
+   "dur": 0.6
+  },
+  {
+   "type": "pencil",
+   "t": 39.507,
+   "gain": 0.6,
+   "dur": 0.6
+  },
+  {
+   "type": "boom",
+   "t": 48.193,
+   "gain": 0.3
+  },
+  {
+   "type": "pop",
+   "t": 48.193,
+   "gain": 0.6
+  },
+  {
+   "type": "slide",
+   "t": 48.293,
+   "gain": 0.5
+  },
+  {
+   "type": "riser",
+   "t": 56.047,
+   "gain": 1.0,
+   "dur": 0.8
+  },
+  {
+   "type": "boom",
+   "t": 63.751,
+   "gain": 0.3
+  },
+  {
+   "type": "riser",
+   "t": 65.647,
+   "gain": 1.0,
+   "dur": 0.8
+  },
+  {
+   "type": "pop",
+   "t": 66.047,
+   "gain": 0.8
+  },
+  {
+   "type": "boom",
+   "t": 80.413,
+   "gain": 0.35
+  },
+  {
+   "type": "ticks",
+   "t": 80.813,
+   "gain": 0.6
+  },
+  {
+   "type": "riser",
+   "t": 87.588,
+   "gain": 1.0,
+   "dur": 0.8
+  },
+  {
+   "type": "stamp",
+   "t": 88.088,
+   "gain": 1.0
+  },
+  {
+   "type": "boom",
+   "t": 96.312,
+   "gain": 0.3
+  },
+  {
+   "type": "pop",
+   "t": 96.312,
+   "gain": 0.6
+  },
+  {
+   "type": "boom",
+   "t": 106.36,
+   "gain": 0.2
+  },
+  {
+   "type": "pencil",
+   "t": 106.66,
+   "gain": 0.6,
+   "dur": 0.6
+  },
+  {
+   "type": "boom",
+   "t": 112.757,
+   "gain": 0.2
+  },
+  {
+   "type": "pop",
+   "t": 112.757,
+   "gain": 0.6
+  },
+  {
+   "type": "riser",
+   "t": 128.125,
+   "gain": 1.0,
+   "dur": 1.0
+  },
+  {
+   "type": "pencil",
+   "t": 132.232,
+   "gain": 0.6,
+   "dur": 0.6
+  }
+ ],
+ "room_tone": [
+  [
+   0,
+   140.906
+  ]
+ ]
+}

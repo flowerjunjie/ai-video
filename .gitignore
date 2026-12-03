@@ -23,6 +23,38 @@ publish/*
 metrics/*
 !metrics/.gitkeep
 
+# cinematic_src 各工程: 只入"源 + 最终成片", 中间产物全部忽略
+# 忽略顺序先于放行, 放行靠 ! 白名单
+cinematic_src/*
+# 4个工程根目录放行(让下面的文件可被追踪)
+!cinematic_src/laozi_wuwei/
+!cinematic_src/qiwulun/
+!cinematic_src/wang_yangming/
+!cinematic_src/zeng_guofan/
+# 源文件 — 每条工程都要入
+!cinematic_src/*/scene.py
+!cinematic_src/*/beats.md
+!cinematic_src/*/map.json
+!cinematic_src/*/photos.json
+!cinematic_src/*/sfx_cues.json
+!cinematic_src/*/script.json
+# 最终混音(每条 4-9MB, 常规文件入)
+!cinematic_src/*/audio/mix.m4a
+# 成片: draft_1080p + *_captions_crf24 — 走 LFS(.gitattributes), 此处只放行追踪
+!cinematic_src/*/out/draft_1080p.mp4
+!cinematic_src/*/out/*_captions_crf24.mp4
+# 显式再忽略中间产物(防止上面放行过宽)
+cinematic_src/*/out/chunks/
+cinematic_src/*/out/chunks_*/
+cinematic_src/*/out/probe/
+cinematic_src/*/out/burn_seq/
+cinematic_src/*/audio/*.wav
+cinematic_src/*/audio/lines/
+cinematic_src/*/audio/takes/
+cinematic_src/*/audio/trimmed/
+cinematic_src/*/audio/segments.json
+cinematic_src/*/audio/timing.json
+
 # 字体/大文件
 fonts/
 *.ttf

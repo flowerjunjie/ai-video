@@ -1,1 +1,5 @@
+# 成片走 LFS — 各 130-230MB, 不挤占常规 git
 cinematic_out/*.mp4 filter=lfs diff=lfs merge=lfs -text
+# cinematic_src 4工程最终成片: draft_1080p + *_captions_crf24 (共~729MB, 走LFS)
+cinematic_src/*/out/draft_1080p.mp4 filter=lfs diff=lfs merge=lfs -text
+cinematic_src/*/out/*_captions_crf24.mp4 filter=lfs diff=lfs merge=lfs -text
