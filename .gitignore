@@ -13,6 +13,11 @@ output/*
 !output/庄子逍遥游_理性视角.mp4
 # P1 35s 快剪双版全库存入库(快剪是这轮"现象级爆款"完播结构卖点)
 !output/*_fast35.mp4
+# 第 4 轮 /swarm 新扩选题成片(孙武/荀子/韩非子/张载 4 条, 全库存入库)
+!output/孙武兵法.mp4
+!output/荀子劝学.mp4
+!output/韩非子法家职场.mp4
+!output/张载横渠四句.mp4
 publish/*
 !publish/.gitkeep
 metrics/*

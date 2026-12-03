@@ -1384,7 +1384,9 @@ class Film:
         self.fade_in, self.fade_out = 0.9, 2.2
         self.auto_cues, self.auto_whoosh = True, True
         self.drift = 0.0            # optional slow constant pan (world-units/sec); 0 = classic parked-frame look
+        self.drift_bound = 0.0      # optional BOUNDED pan-in-then-hold per shot (world-units); 0 = off
         self._cam = self._foc = None
+        self._shot_starts = None    # lazily built list of shot-open times (from cam_keys)
 
     def add(self, item):
         self.items.append(item)
@@ -1433,9 +1435,27 @@ class Film:
         dx = self.drift
         if dx:
             x += dx * t
+        # Bounded drift (opt-in via film.drift_bound, world-units): each shot gets a gentle
+        # pan-across that starts and ends at neutral and peaks mid-shot (a sin(pi*u) bump).
+        # Fully bounded — returns to the camera key at shot boundaries, so no jump, no perpetual
+        # creep, no big-text drift-off-frame. Reads as a "camera settles across the shot" rather
+        # than a frozen still, without the constant-pan risk the A/B flagged on unbounded drift.
+        if self.drift_bound and self.cam_keys:
+            if self._shot_starts is None:
+                self._shot_starts = sorted(a[0] for a in self.cam_keys)
+            ts = 0.0
+            for s in self._shot_starts:
+                if s <= t: ts = s
+                else: break
+            t_next = self.duration
+            for s in self._shot_starts:
+                if s > ts: t_next = s; break
+            dur = max(t_next - ts, 1e-3)
+            u = min(max((t - ts) / dur, 0.0), 1.0)
+            x += self.drift_bound * math.sin(math.pi * u)
         # handheld wobble — halved when drift is on (steady base motion shouldn't add to a shakier wobble);
         # a constant "drift steadies" flag halves the handheld amp so total motion stays cinematic.
-        wobble_scale = 0.5 if dx else 1.0
+        wobble_scale = 0.5 if (dx or self.drift_bound) else 1.0
         hx = wobble_scale * (7 * math.sin(t * 0.83 + 1.3) + 4 * math.sin(t * 1.71 + 0.2) + 2.5 * math.sin(t * 3.3))
         hy = wobble_scale * (6 * math.sin(t * 0.67 + 2.1) + 3.5 * math.sin(t * 1.93 + 1.1) + 2 * math.sin(t * 2.9 + 0.5))
         hr = wobble_scale * (0.12 * math.sin(t * 0.51 + 0.4) + 0.05 * math.sin(t * 1.37))

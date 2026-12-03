@@ -32,6 +32,7 @@ def _clear(doc, take, nxt):
 def build_film(doc):
     L, E, W = doc.L, doc.E, doc.W
     film = Film(doc.duration, fps=30, look="night")
+    film.drift_bound = 500  # bounded per-shot pan-in (verified in-frame on big-text shots)
     names = {n: (a, b) for n, a, b in TAKES}
 
     # T01_open: 五十七岁的危机 — L1-L5

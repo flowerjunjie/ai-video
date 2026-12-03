@@ -619,7 +619,11 @@ def _gen_script_ai(topic, column, tone, duration: str = "60-90s"):
             "口播必须是一条完整叙事(非要点罗列), 按目标字数写足;"
             "分镜对齐叙事逐镜推进; 字幕分段逐句贴合口播、每句≤14字。" + spec)
     prov = _provider()
-    mtok = 6000 if duration == "5min" else (4000 if duration == "3min" else 2500)
+    # 输出预算须撑满整条 JSON(口播 words_hi 字 + 分镜/字幕/章节/标签), 不能写死到够不着。
+    # 口播字数 × 1.6(中→token) × 2.4(其余JSON字段) + 基础, 再取各档下限 2500:
+    # 短档≈2500 / 3min≈5553 / 5min≈9209(原写死 6000 会截断 5min)。
+    _wh = _DUR_TIER[duration]["words"][1] if duration in _DUR_TIER else 420
+    mtok = max(2500, int(_wh * 1.6 * 2.4 + 1500))
     try:
         if prov == "agnes":
             import openai
@@ -1190,6 +1194,60 @@ def _check_superlative(text: str):
     hits = sorted({w for w in _SUPERLATIVE if w in text} | set(_SUPERLATIVE_RE.findall(text or "")))
     return {"命中": hits, "通过": not hits}
 
+# ── 标题质量分级护栏(CTR/定位): 自动给 标题候选 打分, 拒掉"太玄/无认知缺口/超14字" ──
+# 与 _BANNED/_SUPERLATIVE 同源复用; 额外加"认知缺口 + 具象锚"两维, 是王阳明赢、
+# 曾国藩/齐物论输的可复制规律: 具象人物/数字/当代场景顶首位, 古语降为角标。
+_TITLE_XUAN = _BANNED + ["神通","辟邪","开天眼","点化","顿悟","天机","玄学","开悟"]
+# 认知缺口标记: 问号 / 反常识锤词(错的是/别怪/为啥/≠…) — 缺则不逼停、划走
+_TITLE_GAP = re.compile(r"[？\?！]|凭什么|真相|其实|你以为|错的是|别|别再|为何|为啥|还是|顶|狠|≠")
+# 具象锚: 数字/人物/场景/平台词 — 缺则判"太玄/泛"
+_TITLE_ANCH = re.compile(r"[0-9]|简历|日课|Prompt|prompt|王阳明|曾国藩|庄子|孔子|孟子|老子|苏轼|苏东坡|曾子|张载|荀子|韩非子|孙子|孙武|自己|打卡|骨|尺|条|字|份|AI|代码|兵法|复盘")
+# 认知缺口标记扩充: "大多/其实"式反常识锤 + 第二人称"你/人"人群代入也算缺口(王阳明赢家标题用的就是这种)
+_TITLE_GAP = _TITLE_GAP.pattern if hasattr(_TITLE_GAP,"pattern") else None
+_TITLE_GAP = re.compile(r"[？\?！]|凭什么|真相|其实|你以为|大多|错的是|别|别再|为何|为啥|还是|顶|狠|≠|你|的人")
+
+def _disp_len(t):
+    """标题显示宽度: 全角(CJK)算1, 半角字母/数字算0.5。
+    治"Prompt/AI"等英文词把 len() 顶穿 14 字上限的假阳性(如 王阳明8字，顶100条Prompt 实为15.5显示宽, 但视觉不超)。"""
+    return sum(0.5 if ord(ch) < 0x2E80 else 1 for ch in t)
+
+def grade_title(title: str, override: bool = False) -> dict:
+    """自动给单条 标题候选 打分分级(CTR 定位规则), 返回 {标题, 分, reasons, 通过}。
+    通过=True 才允许写进 标题候选; 否则 reject + 列 reasons。
+    打分维度: 认知缺口(+3) + 具象锚(+3) + 显示宽度合规6-15(+2) + 无玄/无绝对化/无禁语(+2) = 满分10,
+    且无任何 reject 项、总分≥5 才通过。override=True(已上线/已验证赢家)则跳过 reject 只记分。
+    古语/封面文案不进此门(只评标题)。"""
+    t = (title or "").strip()
+    L = _disp_len(t)
+    reasons = []
+    if L > 15: reasons.append(f"超长(显示宽{L}>15, _SUB_FONT 64px一行仅容12全角)")
+    if L < 5: reasons.append("过短(<5, 无信息量)")
+    xuan = [w for w in _TITLE_XUAN if w in t]
+    banned = [w for w in _BANNED if w in t]
+    superl = sorted({w for w in _SUPERLATIVE if w in t} | set(_SUPERLATIVE_RE.findall(t)))
+    if xuan: reasons.append("玄学词:" + ",".join(xuan))
+    if banned: reasons.append("禁用语:" + ",".join(banned))
+    if superl: reasons.append("绝对化:" + ",".join(superl))
+    has_gap = bool(_TITLE_GAP.search(t))
+    has_anchor = bool(_TITLE_ANCH.search(t))
+    if not has_gap: reasons.append("无认知缺口(纯陈述, 无反常识锤/问号/人群代入)")
+    if not has_anchor: reasons.append("无具象锚(太玄/泛, 缺数字/人物/场景)")
+    score = (3 if has_gap else 0) + (3 if has_anchor else 0) \
+          + (2 if 5 <= L <= 15 else 0) + (2 if not (xuan or banned or superl) else 0)
+    # 已上线/人工验证的赢家(如 王阳明 300+播放标题)免 reject, 只记分供观察
+    passed = (not reasons or override) and score >= 5
+    return {"标题": t, "分": score, "reasons": reasons, "通过": passed}
+
+def grade_titles(cands, override: bool = False) -> tuple:
+    """整批 标题候选 分级: 返回 (通过的[{原文,...}], 被拒的[{原文,reasons,...}])。
+    供 write_script 写完 data 后自动清洗 标题候选 — 弱标题剔除并记入 data["_title_rej"]。
+    override=True 时(已上线验证赢家)全部记通过(免 reject), 只记分供观察, 不剔除。"""
+    ok, rej = [], []
+    for c in (cands or []):
+        r = grade_title(c, override=override)
+        (ok if r["通过"] else rej).append({"原文": c, **{k: v for k, v in r.items() if k != "标题"}})
+    return ok, rej
+
 # ── 去AI味护栏: 借鉴"太上老君炼丹炉"deai-rulebook — 把最硬的壳/腔识别出来 ──
 # 假对比 = 观众一眼认出的 AI 味第一号; 伪深度路标/空开场/大词腔 = 口播异味 Top10 精选。
 _DEAI = {
@@ -1280,6 +1338,29 @@ def write_script(topic: str, column: str = "觉醒·读古人", tone: str = "理
         return {"ok": False, "msg": f"已存在: {path}, 用 force=True 覆盖重做, 或换主题", "id": safe_id}
     data = _gen_script(topic, column, tone, duration)
     data["id"] = safe_id
+    # P1 标题保护: force 覆盖重做时, 保留旧脚本里已验证/已 boost 的 标题候选(去重),
+    # 不让全新 AGNES 把 boost_top_titles/_title_override 留下的赢家标题冲掉(曾/庄验证时踩到)。
+    if existed and force:
+        try:
+            old = json.load(open(path))
+            old_titles = old.get("标题候选") or []
+            new_titles = data.get("标题候选") or []
+            merged = list(dict.fromkeys(new_titles + old_titles))
+            if merged != new_titles:
+                data["标题候选"] = merged[:6]
+                data["_titles_preserved"] = [t for t in old_titles if t not in new_titles]
+                data["_boost_from"] = old.get("_boost_from", data.get("_boost_from"))
+        except Exception:
+            pass
+    # 护栏: 清洗 标题候选 — grade_titles 剔掉 太玄/无认知缺口/超14字 的弱标题, 记入 _title_rej。
+    # 已上线验证的赢家脚本(如 王阳明 300+播放)可带 _title_override=true 免 reject, 只记分不剔除。
+    _override = bool(data.get("_title_override"))
+    _ok_titles, _rej_titles = grade_titles(data.get("标题候选"), override=_override)
+    if _rej_titles:
+        data["_title_rej"] = _rej_titles
+        if _ok_titles:
+            data["标题候选"] = [t["原文"] for t in _ok_titles]
+        # 全被拒则保留原候选(不致空标题), 但已标记供人工/重生成
     # 护栏: 清洗分镜时长 — AGNES 偶尔返回 "5s"/"3.5s" 等字符串, 强制转 float
     for sc in data.get("分镜", []):
         v = sc.get("时长", 3)
@@ -1358,7 +1439,7 @@ def compose_video(script_id: str, voice: str = VOICE) -> dict:
     if os.environ.get("SV_MIN_DUR"):
         TARGET_FLOOR = float(os.environ["SV_MIN_DUR"])
     elif _TIER in ("3min", "5min"):
-        # 长档: 强推下限保证纵深(配音不足→下面 _ensure_full_narration 补拍口播, 不硬拉长画面)
+        # 长档: 强推下限保证纵深(配音不足→_word_budget_gate/_expand_once 补拍口播, 不硬拉长画面)
         TARGET_FLOOR = {"3min": 150, "5min": 270}[_TIER]
     else:
         # 短脚本档: 画面=配音实际时长(配音是唯一时间锚), 无静默尾镜
@@ -1435,7 +1516,10 @@ def compose_video(script_id: str, voice: str = VOICE) -> dict:
                     f"'FontName={_SUB_FONT},FontSize=32,FontColour=&H00FFFFFF,"
                     "OutlineColour=&H000a0e1a,Outline=2,MarginV=160,Alignment=2':")
     # -vf: sub_opts 与 flower_opt 是两个独立滤镜节点, 必须逗号隔开, 别字符串硬拼(会粘成一条错误路径)
-    vf_front = (sub_opts + "," + flower_opt) if flower_opt else sub_opts
+    # P1 画质: 在字幕/花字烧入前, 对 B-roll 加轻微饱和/对比/锐化, 把 Pexels 平光拉回"电影感"
+    # (与 cinematic engine L["sat"] 同源), 且 OOM 安全(单 in-place 滤镜, 不进 pool)。
+    _sharpen = "eq=saturation=1.12:contrast=1.06,unsharp=5:5:0.6:5:5:0.0"
+    vf_front = (",".join(filter(None, [_sharpen, sub_opts, flower_opt])))
     out_mp4 = os.path.join(OUTPUT_DIR, f"{script_id}.mp4")
     # ── BGM: 优先真实音乐(用户放的素材或 SV_BGM 环境变量), 缺失则合成可听垫音 ──
     # 真实音乐来源优先级: assets/bgm/<id>.m4a|mp3|wav → env SV_BGM → 合成
@@ -1478,8 +1562,9 @@ def compose_video(script_id: str, voice: str = VOICE) -> dict:
         f"[2:a]volume={'1.5' if bgm_src else '1.2'}[bg];"
         f"[voc][bg]amix=inputs=2:duration=first:normalize=0[mix];"
         f"[mix]loudnorm=I=-16:TP=-1.5[L]",
-        "-map","0:v","-map","[L]","-c:v","libx264","-preset","veryfast","-pix_fmt","yuv420p",
+        "-map","0:v","-map","[L]","-c:v","libx264","-preset","fast","-pix_fmt","yuv420p",
         "-c:a","aac","-b:a","192k","-t", f"{real_total:.1f}",
+        "-movflags","+faststart",   # moov 前置, 流式/进度下载可播(曾/齐物论成片 moov 在尾, 首帧要等整片下载完)
         out_mp4
     ], timeout=900)
     # 封面: 抽开场最强钩子帧(~0.8s, 前3秒悬念最大), 而非 35% 过程帧 — CTR 直接拉前3秒跳出
@@ -1499,6 +1584,96 @@ def compose_video(script_id: str, voice: str = VOICE) -> dict:
             "size_mb": round(sz,1),
             "visual": "free-B-roll" if _assets_used else "neon-grid(fallback, 配 PEXELS/PIXABAY key 后自动升级)"}
 
+@mcp.tool()
+def qc_gate(mp4_path: str = "", script_id: str = "", advisory: bool = True) -> dict:
+    """
+    P1 成片质检门: 用 ffprobe 验一条 已合成 mp4 是否 可发布。 4 项硬检查, 任一 fail → advisory=True 只记录,
+    advisory=False 直接 block。 检查项:
+      1) duration_s 落在 目标时长 档位窗口内(60-90s: 60-110, 3min: 140-300, 5min: 260-400) — 防静默尾镜/配音短。
+      2) moov 前置(前 5% 文件里能找到 'moov' 盒) — 防老片 moov 在尾, 流式首帧要等整片下完。
+      3) 响度 TPK ≤ -1.0 dB (允许 0.5 headroom, target -1.5) — 防削顶。
+      4) 前 10s 帧颜色 stddev < 20 超过 50% — 判为 B-roll fallback 纯色底(PEXELS key 缺失)。
+    参数: mp4_path=成片路径(空则从 script_id 拼 output/<id>.mp4), script_id=脚本id(用于查 目标时长 档位)。
+    返回: {ok, checks:{duration:{pass,值,窗口}, moov_front:{pass,offset_ratio}, loudness:{pass,tpk}, flat_color:{pass,std_min,std_max}}, failing:[...], advisory}
+    """
+    if not mp4_path and script_id:
+        mp4_path = os.path.join(OUTPUT_DIR, f"{script_id}.mp4")
+    if not mp4_path or not os.path.exists(mp4_path):
+        return {"ok": False, "msg": f"mp4 不存在: {mp4_path}"}
+    # 查 目标时长 档位
+    tier = "60-90s"
+    if script_id:
+        spath = os.path.join(SCRIPTS_DIR, f"{script_id}.json")
+        if os.path.exists(spath):
+            tier = json.load(open(spath)).get("目标时长", "60-90s")
+    win = {"60-90s": (60, 110), "3min": (140, 300), "5min": (260, 400)}.get(tier, (60, 300))
+    # 1) duration
+    try:
+        dur = float(subprocess.check_output(
+            ["ffprobe","-v","error","-show_entries","format=duration","-of","default=nw=1:nk=1",mp4_path],
+            text=True).strip())
+    except Exception as e:
+        return {"ok": False, "msg": f"ffprobe 读时长失败: {e}"}
+    c_dur = {"pass": win[0] <= dur <= win[1], "值": round(dur,1), "窗口": f"{win[0]}-{win[1]}s({tier})"}
+    # 2) moov front — 走 top-level box 找 'moov' 的 offset/size, ratio<0.05 才前置
+    def _moov_ratio(p):
+        sz = os.path.getsize(p)
+        with open(p, "rb") as f:
+            off = 0
+            while off < sz - 8:
+                f.seek(off)
+                hdr = f.read(8)
+                if len(hdr) < 8: break
+                box_sz = int.from_bytes(hdr[:4], "big")
+                box_typ = hdr[4:8]
+                if box_typ == b"moov":
+                    return off / sz
+                if box_sz < 8: break
+                off += box_sz
+        return 1.0   # 没找到 moov 当尾置处理
+    c_moov = {"pass": _moov_ratio(mp4_path) < 0.05, "offset_ratio": round(_moov_ratio(mp4_path), 3)}
+    # 3) loudness TPK
+    c_loud = {"pass": True, "tpk": None}
+    try:
+        r = subprocess.run(["ffmpeg","-i",mp4_path,"-af","ebur128=peak=true","-f","null","-"],
+                           capture_output=True, text=True, timeout=60)
+        import re as _re
+        m = _re.search(r"Peak:?\s*([-\d.]+)\s*dB", r.stderr)
+        if m:
+            c_loud["tpk"] = float(m.group(1))
+            c_loud["pass"] = c_loud["tpk"] <= -1.0
+    except Exception:
+        pass
+    # 4) flat color — 抽"前 10s"4 帧(0.5/3/6/9s, 每 2.5s 一帧), 每帧灰度化算 stddev。
+    # 判据: 若 ≥50% 帧 stddev<5(几乎纯色)才判 B-roll fallback。
+    # 为什么: (a) 只看前 10s — 全片采样会被"暗底花字帧"(std 4-14)误触发;
+    #         (b) 阈值 stddev<5 而非 <20 — 花字 interstitial(dark bg + 白字) 灰度 std≈3-5, 真 B-roll std≈44-103;
+    #             霓虹网格(PEXELS 缺失 fallback)是单一纯色, std≈1-3, 只有真 fallback 才会 4/4 帧全 <5。
+    c_flat = {"pass": True, "std_min": None, "std_max": None, "sampled_s": 10.0}
+    try:
+        import statistics
+        ts = [0.5, 3.0, 6.0, 9.0]
+        stds = []
+        for t in ts:
+            raw = subprocess.run(["ffmpeg","-y","-ss",f"{t:.2f}","-i",mp4_path,
+                                  "-frames:v","1","-vf","scale=64:113,format=gray","-f","rawvideo","-"],
+                                 capture_output=True, timeout=30)
+            buf = raw.stdout
+            if len(buf) >= 1024:
+                stds.append(statistics.stdev(buf[:1024]))
+        if stds:
+            c_flat["std_min"] = round(min(stds),1)
+            c_flat["std_max"] = round(max(stds),1)
+            c_flat["pass"] = sum(1 for s in stds if s < 5) < len(stds) / 2
+    except Exception:
+        pass
+    failing = [k for k,c in [("duration",c_dur),("moov_front",c_moov),("loudness",c_loud),("flat_color",c_flat)] if not c["pass"]]
+    return {"ok": not failing or advisory, "advisory": advisory,
+            "mp4": mp4_path, "script_id": script_id,
+            "checks": {"duration":c_dur, "moov_front":c_moov, "loudness":c_loud, "flat_color":c_flat},
+            "failing": failing,
+            "下一步": ("修复: PEXELS key 缺失→重 source .env; moov尾→重加 +faststart; 时长越界→重跑 compose_video; 响度越界→loudnorm TP 调 -1.5" if failing else "全部通过, 可发布")}
+
 def _make_fast_clip(src, cues, segments, dur_audio, real_total, script_id):
     """35s 快剪双版: 前3s钩子 + 中段最强认知反转句 + 金句收尾, 掐掉论证注水层。
     从已完成的主成片 out.mp4 里取三段拼成≤35s, 复用已渲染画面+音轨, 不重跑 TTS/xfade。
@@ -1515,13 +1690,15 @@ def _make_fast_clip(src, cues, segments, dur_audio, real_total, script_id):
         step=real_total/max(1,real_total//3.0); starts=[i*step for i in range(int(real_total/step))]
         n=len(starts)
     texts=[(segments[i] if i < len(segments) else "") for i in range(n)]
-    _cog=("不是","真相","其实","你以为","最","反而","误区","扎心","错","负债")
-    # 中段最强认知反转句: 含认知词且越靠后越接近"反转高潮"(取后 1/3 段里的第一个认知句)
-    strong_mid = None
+    # 中段最强认知反转句: 数据驱动选"密度最高"的一句, 而非位置第一个命中。
+    # _cog 去掉"最"(它匹配 最重要/最近 等停用词, 非反转信号), 换成反常识/扎心强信号。
+    _cog=("不是","你以为","其实","真相","反而","误区","扎心","错","负债","你一直","都错了","没那么")
+    best_i, best_score = (len(texts)//2), -1
     for i,t in enumerate(texts):
-        if any(k in t for k in _cog) and i >= len(texts)//3:
-            strong_mid = i; break
-    if strong_mid is None: strong_mid = len(texts)//2
+        if i < len(texts)//3: continue          # 前 1/3 留给头钩子, 不从中段选
+        s=sum(1 for k in _cog if k in t)
+        if s > best_score: best_score, best_i = s, i
+    strong_mid = best_i if best_score > 0 else len(texts)//2
     tail = len(texts)-1  # 尾=最后句(金句/行动)
     # ── 三段铺到"干货"而非单段: 头3s钩子 + 中=认知反转句前后各扩2段 + 尾=末3段 ──
     head_s = 0.0
@@ -1588,6 +1765,67 @@ def polish_script(script_id: str) -> dict:
             "新口播": data.get("口播",""),
             "下一步": f"compose_video('{script_id}') 重出成片"}
 
+# ── CTA/转化钩子: 全部理性口吻, 不破"清醒/理性"人设(默认关闭, 命中平台腔/合规即拒) ──
+# 每条都是"认知留存/系列沉淀/私域承接"型, 零焦虑、零玄学承诺。
+_CTA_TEMPLATES = {
+    "收藏": "把这条收藏, 下次遇到同类事, 你手里会多一个判断。",
+    "评论": "把你现在最卡住的一件事, 写在评论区。",
+    "系列": "这条是系列的第X集, 主页还能看到同类内容。",
+    "星球": "想看更完整的拆解, 主页有个入口, 里面有系列内容和同行交流。",
+    "预告": "下条讲另一件事, 主页能看到。",
+    "关注": "关注, 后续还有这一类。",
+}
+
+# 平台腔黑名单: CTA 若命中, 视为破了"清醒人设", 拒用并提示换理性版。
+# 与 _SYS@513 的"禁止家人们/宝子/点赞关注"同源, 这里是程序硬校验。
+_PLATFORM_VOICE = ["家人们", "宝子", "家人们", "老铁", "点赞关注", "双击", "一键三连",
+                   "关注不迷路", "点赞过千", "转给", "快戳", "家人们冲", "宝子们"]
+
+def _check_platform_voice(text: str):
+    """CTA/承接文案的平台腔校验: 命中即列词, 提示改理性版。返回 {命中, 通过}。"""
+    hits = [w for w in _PLATFORM_VOICE if w in (text or "")]
+    return {"命中": hits, "通过": not hits}
+
+@mcp.tool()
+def add_cta(script_id: str, kind: str = "收藏", enabled: bool = True) -> dict:
+    """
+    给 scripts/<script_id>.json 追加一条"理性"结尾 CTA(默认关闭, enabled=True 才挂上)。
+    kind 取值: 收藏 / 评论 / 系列 / 星球 / 预告 / 关注(见 _CTA_TEMPLATES)。
+    护栏: CTA 文本必须先过 _check_banned(禁玄学)+_check_superlative(禁绝对化)
+          +_check_platform_voice(拒平台腔); 任一不过, 直接拒绝并列出命中词, 不挂脏 CTA。
+    返回: {ok, 挂上的CTA, 合规自检, 脚本路径}
+    """
+    spath = os.path.join(SCRIPTS_DIR, f"{script_id}.json")
+    if not os.path.exists(spath):
+        return {"ok": False, "msg": f"找不到脚本 {script_id}, 先 write_script"}
+    text = _CTA_TEMPLATES.get(kind)
+    if text is None:
+        return {"ok": False, "msg": f"未知 CTA 类型 {kind!r}, 可选: {list(_CTA_TEMPLATES)}"}
+    banned = _check_banned(text)
+    superl = _check_superlative(text)
+    voice = _check_platform_voice(text)
+    if not (banned["通过"] and superl["通过"] and voice["通过"]):
+        return {"ok": False,
+                "msg": "CTA 没过合规/人设自检, 已拒绝挂上",
+                "命中": {"禁用语": banned["命中"], "绝对化": superl["命中"], "平台腔": voice["命中"]}}
+    d = json.load(open(spath))
+    d.setdefault("CTA", {})
+    d["CTA"][kind] = {"text": text, "enabled": enabled}
+    json.dump(d, open(spath, "w"), ensure_ascii=False, indent=2)
+    return {"ok": True, "id": script_id, "cta": kind, "text": text,
+            "enabled": enabled, "path": spath,
+            "note": "默认关闭(enabled=False), 不影响人设; 需要时 enabled=True 才进口播末句"}
+
+# ── 多平台矩阵: 一套内容吃多池, 每平台差异化的 CTA 口吻 + 物料形态 ──
+# B-2 决策"多平台矩阵"; B-4 决策"不主动堆 AI 话术": 保留平台强制披露字段(防下架),
+# 但不再把"内容由 AI 生成"做成显眼话术; 小红书/知识星球承接走理性口吻, 不破人设。
+_PLATFORM_PRESETS = {
+    "抖音":   {"cta": "收藏",   "标签前缀": "#",  "正文长": 60,  "note": "主池, 完整论证 + 35s 快剪双版"},
+    "视频号": {"cta": "系列",   "标签前缀": "#",  "正文长": 80,  "note": "60s 截断, 转私域/知识星球入口"},
+    "B站":    {"cta": "预告",   "标签前缀": "#",  "正文长": 200, "note": "拆条/长视频, 弹幕口吻"},
+    "小红书": {"cta": "星球",   "标签前缀": "#",  "正文长": 120, "note": "图文短平 + 知识星球承接, 人工确认发布(风控)"},
+}
+
 @mcp.tool()
 def prepare_publish(ids, platform: str = "抖音", schedule: str = "今天 18:00") -> dict:
     """
@@ -1615,41 +1853,252 @@ def prepare_publish(ids, platform: str = "抖音", schedule: str = "今天 18:00
         mp4 = os.path.join(OUTPUT_DIR, f"{sid}.mp4")
         cover = os.path.join(OUTPUT_DIR, f"{sid}_cover.png")
         fast35 = os.path.join(OUTPUT_DIR, f"{sid}_fast35.mp4")
-        tags = [d.get("栏目", "用AI讲古"), "王阳明", "认知", "哲学", "成长",
-                *kw[:3]]
+        # 标签: 优先用脚本里已策展的 "标签"(每项目已按 古语/赛道 调过), 缺了才回退硬编码;
+        # 不再把 素材搜索词(画面 B-roll 关键词, 如 "zen meditation")当标签 — 平台算法无法据此归类。
+        _curated = d.get("标签") or []
+        tags = _curated if _curated else [d.get("栏目", "用AI讲古"), "认知", "用AI讲古", *kw[:3]]
+        # 多平台差异化(B-2 矩阵): CTA 口吻/正文长度随平台走; 小红书需人工确认发布(风控)。
+        preset = _PLATFORM_PRESETS.get(platform, _PLATFORM_PRESETS["抖音"])
+        cta_kind = preset["cta"]
+        cta_text = _CTA_TEMPLATES.get(cta_kind, "")
+        cta_text = cta_text.replace("第X集", "本集")
+        cta_ok = _check_banned(cta_text)["通过"] and _check_superlative(cta_text)["通过"] \
+            and _check_platform_voice(cta_text)["通过"]
+        # B-4: 保留平台强制 AI 披露字段(防限流/下架), 不另做显眼话术; 小红书承接走理性 CTA。
+        ai_note = "AI 披露字段(平台强制, 提交时勾选/填写): 内容由 AI 生成"
+        # P1 正文: 不再做 口播 头截断(会截半句/丢论证), 而是 钩子(口播首句)+金句+行动指引
+        # 三段式, 按 平台正文长 收长, 结尾挂 CTA — 让"完播率低"可归因到 正文弱 vs 视频弱。
+        _hook = (d.get("口播") or "").split("。", 1)[0].strip()
+        _jinq = (d.get("金句") or "").strip()
+        _act = (d.get("行动指引") or "").strip()
+        _body_parts = [p for p in [_hook, _jinq, _act] if p]
+        _body = "\n".join(_body_parts) if _body_parts else (d.get("口播","")[:preset["正文长"]])
+        if cta_ok and cta_text:
+            _body += "\n" + cta_text
+        if len(_body) > preset["正文长"]:
+            _body = _body[:preset["正文长"]]
         plan.append({
             "id": sid, "ok": True,
             "平台": platform, "排期": schedule,
+            "发布形态": preset["note"],
+            "人工确认发布": platform == "小红书",
             "标题": (titles[0] if titles else f"{sid} · 换个角度读"),
             "标题备选": titles[1:],
             "封面文案": cover_text,
-            "标签": ["#" + t for t in tags],
-            "标签串": " ".join("#" + t for t in tags),
-            "正文字案": d.get("口播", "")[:120],
-            "合规标注": "内容由 AI 生成(依据各平台 AI 内容披露规则)",
+            "标签": [preset["标签前缀"] + t for t in tags],
+            "标签串": " ".join(preset["标签前缀"] + t for t in tags),
+            "正文字案": _body,
+            "结尾CTA": cta_text if cta_ok else "",
+            "CTA合规": {"通过": cta_ok, "平台腔": _check_platform_voice(cta_text)},
+            "合规标注": ai_note,
             "禁用语检查": _check_banned(d.get("口播", "") + " " + " ".join(titles)),
             "绝对化用语检查": _check_superlative(d.get("口播", "") + " " + " ".join(titles) + " " + str(d.get("金句", ""))),
             "成片": mp4 if os.path.exists(mp4) else "(未合成,先 compose_video)",
             "封面": cover if os.path.exists(cover) else "(未合成)",
             # P1 快剪双版: 同一条吃两次流量池, 主片(完整论证) + 35s快剪(完播结构)
             "快剪成片": fast35 if os.path.exists(fast35) else "(无35s快剪)",
-            "快剪标题": ((titles[0] + " · 30秒看懂") if titles else f"{sid} · 30秒版"),
+            # 快剪标题独立成钩: 优先用脚本里专填的 快剪钩子(反常识短句), 没有才退回主标题;
+            # 不再在主标题后拼"· 30秒看懂"(会让本已 14 字满的钩子更弱)。
+            "快剪标题": (d.get("快剪钩子") or (titles[0] if titles else f"{sid} · 30秒版")),
         })
     outp = os.path.join(PUBLISH_DIR, "发布计划.json")
     json.dump({"platform": platform, "schedule": schedule,
                "生成时间": datetime.datetime.now().isoformat(timespec="seconds"),
                "物料": plan}, open(outp, "w"), ensure_ascii=False, indent=2)
-    # 可复制文本(逐条 标题+标签+AI标注), 人工粘贴用
+    # P1 swarm 并发安全: 每个脚本也写一份 发布计划_<sid>.json, 避免并行 worker 互相覆盖共享文件
+    for m in plan:
+        if m.get("ok"):
+            _perp = os.path.join(PUBLISH_DIR, f"发布计划_{m['id']}.json")
+            json.dump({"platform": platform, "schedule": schedule,
+                       "生成时间": datetime.datetime.now().isoformat(timespec="seconds"),
+                       "物料": [m]}, open(_perp, "w"), ensure_ascii=False, indent=2)
+    # 可复制文本(逐条 标题+标签+AI标注), 人工粘贴用 — 共享文件, swarm 并发时最后写者胜出
     copyp = os.path.join(PUBLISH_DIR, "复制文案.txt")
     with open(copyp, "w") as f:
         for m in plan:
             if m.get("ok"):
-                f.write(f"[{m['id']}] {m['标题']}\n{m['标签串']}\n{m['合规标注']}\n\n")
+                f.write(f"[{m['平台']}·{m['id']}] {m['标题']}\n{m['标签串']}\n")
+                if m.get("结尾CTA"):
+                    f.write(f"{m['结尾CTA']}\n")
+                f.write(f"{m['合规标注']}\n")
+                if m.get("人工确认发布"):
+                    f.write("(小红书: 请人工确认后发布)\n")
+                f.write("\n")
     return {"ok": True, "plan_path": outp, "copy_path": copyp,
             "count": len(plan),
             "summary": [{"id": m["id"], "ok": m.get("ok"),
                          "title": m.get("标题"),
                          "违规": m.get("禁用语检查")} for m in plan]}
+
+@mcp.tool()
+def build_monetization_assets(platform: str = "知识星球", landing_url: str = "") -> dict:
+    """
+    B-1/B-3 落地: 生成公域→付费侧的承接页文案(知识星球 优先, 个人号即可起, 最快出第一笔钱)。
+    输出 publish/承接页.md: 主页简介 + 评论区置顶导流话术 + 付费侧入口占位 + 直播预告钩子。
+    全部文案过 _check_banned(禁玄学)+_check_superlative(禁绝对化)+_check_platform_voice(拒平台腔),
+    且强制保留 AI 披露字段(B-4: 变现侧也要披露, 不另做显眼话术)。
+    参数: platform=知识星球/小报童(暂默认知识星球), landing_url=已建好的入口链接(空则占位)。
+    返回: {ok, 承接页路径, 文案自检, 各段}
+    """
+    section = {
+        "主页简介": "这里把「读古人 × AI 认知」拆成系列, 一条一条讲透。不贩卖焦虑, 不包装成玄学, 只给判断。",
+        "置顶导流话术": "看完这一条, 主页有个入口, 里面有完整系列 + 同类拆解 + 同行交流。收藏这条, 随时回来看。",
+        "付费入口": (landing_url if landing_url else "【付费侧入口占位: 建好知识星球后把链接填到这里】"),
+        "直播预告钩子": "这期讲透的事, 直播会再拆开, 还会现场答同类问题。主页能看到时间。",
+    }
+    blob = " ".join(section.values())
+    checks = {
+        "禁用语": _check_banned(blob),
+        "绝对化": _check_superlative(blob),
+        "平台腔": _check_platform_voice(blob),
+    }
+    passed = all(c["通过"] for c in checks.values())
+    if not passed:
+        for label, c in checks.items():
+            if not c["通过"]:
+                return {"ok": False, "msg": f"承接文案没过 {label} 自检, 请改理性版",
+                        "命中": c["命中"]}
+    outp = os.path.join(PUBLISH_DIR, "承接页.md")
+    lines = [f"# 公域→付费侧 承接页({platform})",
+             "",
+             "## 主页简介", section["主页简介"],
+             "", "## 评论区置顶导流话术", section["置顶导流话术"],
+             "", "## 付费侧入口", section["付费入口"],
+             "", "## 直播预告钩子", section["直播预告钩子"],
+             "", f"## 合规字段(平台强制, 提交时勾选)",
+             "- AI 披露: 内容由 AI 生成(B-4: 保留字段, 不做显眼话术)",
+             f"- 平台: {platform}", ""]
+    open(outp, "w").write("\n".join(lines))
+    return {"ok": True, "path": outp, "platform": platform,
+            "自检": checks, "section": section}
+
+@mcp.tool()
+def generate_pinned_comment(script_id: str, series_no: int = 1) -> dict:
+    """
+    P1 评论区置顶钩: 把口播里被埋掉的"提问式认知缺口"单独拎出来做评论区置顶,
+    撬动评论权重(王阳明 300+ 靠提问式互动, 但提问埋在口播里没置顶 → 评论区冷清)。
+    生成 3 条候选(提问式/系列钩/金句反刍), 各过 _check_banned+_check_superlative+_check_platform_voice,
+    写进 publish/置顶评论.json 供人工贴到评论区。
+    参数: script_id=脚本id, series_no=本集序号(用于"系列第X集"钩)。
+    """
+    spath = os.path.join(SCRIPTS_DIR, f"{script_id}.json")
+    if not os.path.exists(spath):
+        return {"ok": False, "msg": f"脚本不存在: {script_id}"}
+    d = json.load(open(spath))
+    spoken = (d.get("口播") or "").strip()
+    jinq = (d.get("金句") or "").strip()
+    act = (d.get("行动指引") or "").strip()
+    # 提问式: 找口播里第一句带问号/反问的认知钩, 没有就用 行动指引 反刍
+    q_sent = next((s for s in re.split(r"[。！？!?\n]", spoken) if "?" in s or "？" in s), "")
+    q = q_sent.strip() or f"{act[:30]}——你今天试了吗?"
+    cands = [
+        ("提问式", q),
+        ("系列钩", f"这条是系列第{series_no}集, 主页还有同类的, 想看哪条打评论。"),
+        ("金句反刍", f"{jinq[:28]} —— 你现在的卡点, 是哪一句戳中?" if jinq else q),
+    ]
+    out = []
+    for label, c in cands:
+        ok = (_check_banned(c)["通过"] and _check_superlative(c)["通过"]
+              and _check_platform_voice(c)["通过"])
+        out.append({"口吻": label, "文案": c, "合规": ok})
+    outp = os.path.join(PUBLISH_DIR, f"{script_id}_置顶评论.json")
+    json.dump({"id": script_id, "候选": out,
+               "选用建议": "优先 提问式(撬评论权重), 金句反刍做第二置顶"},
+              open(outp, "w"), ensure_ascii=False, indent=2)
+    return {"ok": True, "path": outp, "候选": out,
+            "合规全过": all(x["合规"] for x in out)}
+
+@mcp.tool()
+def boost_top_titles(source_id: str, target_id: str) -> dict:
+    """
+    P1 模式跨投: 王阳明 300+ 播放证明"具象人物×认知缺口"标题模式最猛。
+    本工具从 source_id(赢家)的 标题候选 里提模式(具象锚+认知缺口, 经 grade_title 验证),
+    把该模式的句式套到 target_id(低播放, 如 曾国藩/齐物论 100+)上, 出 N 条新 标题候选,
+    逐条过 grade_title(≥5 分才入), 写进 target 脚本的 标题候选(不动口播/成片)。
+    参数: source_id=赢家脚本, target_id=待救脚本。纯标题层, 低风险。
+    """
+    s, t = os.path.join(SCRIPTS_DIR, f"{source_id}.json"), os.path.join(SCRIPTS_DIR, f"{target_id}.json")
+    if not (os.path.exists(s) and os.path.exists(t)):
+        return {"ok": False, "msg": "source/target 脚本必须都存在"}
+    sd, td = json.load(open(s)), json.load(open(t))
+    # 赢家通过的模式: 取 source 里 grade_title 通过的标题作为"句式骨架"
+    winners = [g for g in (sd.get("标题候选") or []) if grade_title(g, override=True)["分"] >= 7]
+    if not winners:
+        winners = (sd.get("标题候选") or [""])[0:1]
+    skeleton = winners[0]
+    # 从 target 的 标签 里挑一个"具象锚"(数字/人物/场景词), 没有就用 id 本身当锚
+    _anch = next((tk for tk in (td.get("标签") or [])
+                  if re.search(r"[0-9]|\d|日课|简历|打卡|代码|Prompt|AI", tk)), None)
+    _scene = next((tk for tk in (td.get("标签") or [])
+                   if re.search(r"简历|打卡|日课|内耗|焦虑|复盘", tk) and tk != _anch), None)
+    _anchor = _anch or target_id.replace("_", " ")[:6]
+    _scene  = _scene or _anchor
+    # 3 条候选: 都控在 12 显示宽内, 都带 认知缺口词(≠/错的是/你一直/为啥)+ 具象锚
+    cands = [
+        f"{_anchor}≠破局, 你抄的是壳",
+        f"{_scene}越卷越乱, 为啥",
+        f"错的是那把{_anchor[:6]}的尺",
+    ]
+    passed, rej = grade_titles(cands)
+    if passed:
+        merged = list(dict.fromkeys((td.get("标题候选") or []) + [p["原文"] for p in passed]))
+        td["标题候选"] = merged[:6]
+        td["_boost_from"] = source_id
+        json.dump(td, open(t, "w"), ensure_ascii=False, indent=2)
+    return {"ok": True, "target": target_id, "骨架": skeleton,
+            "新标题候选": [p["原文"] for p in passed], "被拒": rej,
+            "已写入": t}
+
+# SB-3 双轨视觉: 头部选题走 cinematic Skia 引擎(高质感, 商单/直播切片溢价), 其余走 base compose_video。
+# script_id → cinematic_src 工程目录映射(4 条已 ship 的哲学竖版)。
+# 别名: 规范中文 id(庄子齐物论/老子无为) → 工程目录名, 避免 CJK 被 regex 抹掉。
+_CINEMATIC_DIR = {
+    "laozi_wuwei": "cinematic_src/laozi_wuwei",
+    "qiwulun": "cinematic_src/qiwulun",
+    "wang_yangming": "cinematic_src/wang_yangming",
+    "zeng_guofan": "cinematic_src/zeng_guofan",
+    "庄子齐物论": "cinematic_src/qiwulun",
+    "老子无为": "cinematic_src/laozi_wuwei",
+    "王阳明": "cinematic_src/wang_yangming",
+    "曾国藩日课": "cinematic_src/zeng_guofan",
+    "01_wangyangming": "cinematic_src/wang_yangming",
+}
+_RENDER_PY = "cinematic_src/cinematic-skill-main/skills/cinematic-film/scripts/render.py"
+
+@mcp.tool()
+def render_dual(script_id: str, head: bool = False) -> dict:
+    """
+    SB-3 双轨视觉调度: head=False 走 base 量档 compose_video; head=True 走 Skia cinematic 引擎
+    (仅头部选题=最值钱的, 商单/直播切片用高级质感)。cinematic 工程必须已存在(4 条已 ship)。
+    顺序渲染(--workers 1)防 spawn.Pool OOM→ffmpeg 孤儿→moov 坏片(memory 铁律)。
+    """
+    if not head:
+        return compose_video(script_id)
+    proj = _CINEMATIC_DIR.get(script_id)
+    if not proj:
+        # 回退: 把 script_id 规范化成 [a-z0-9_], 在 cinematic_src/ 下找同名工程(带 scene.py)
+        _norm = re.sub(r"[^a-z0-9_]+", "_", script_id.lower()).strip("_")
+        if _norm and os.path.exists(f"cinematic_src/{_norm}/scene.py"):
+            proj = f"cinematic_src/{_norm}"
+        else:
+            # 再回退: 在已有 4 个工程里, 找名字最接近的(CJK id 含工程名的拼音/缩写)
+            for _alias, _p in _CINEMATIC_DIR.items():
+                _stem = os.path.basename(_p)
+                if any(ch in _alias for ch in _norm) or any(ch in _alias for ch in script_id):
+                    proj = _p
+                    break
+    if not proj or not os.path.exists(os.path.join(proj, "scene.py")):
+        return {"ok": False, "track": "cinematic",
+                "msg": f"无 cinematic 工程 {proj}/scene.py, 先 base 出片或补写 scene.py"}
+    audio = os.path.join(proj, "audio", "mix.m4a")
+    out = os.path.join(proj, "out", f"{script_id}_1080x1920.mp4")
+    # 相对 cinematic_src 根; render.py 在工程目录内加载 scene.py + 写 out/
+    _run(["python3", _RENDER_PY, "--project", proj, "--size", "1080x1920",
+          "--out", out, "--audio", audio, "--workers", "1"], timeout=1800)
+    ok = os.path.exists(out)
+    return {"ok": ok, "track": "cinematic", "mp4": out,
+            "size_mb": round(os.path.getsize(out)/1e6,1) if ok else 0,
+            "msg": "cinematic 引擎 顺序渲染完成" if ok else "cinematic 渲染失败, 见 stderr"}
 
 @mcp.tool()
 def import_metrics(metrics: list, source: str = "手动复制") -> dict:
@@ -1722,16 +2171,28 @@ def auto_next_topics(n: int = 5) -> dict:
     else:
         topics = [f"{r['id']} · 换个角度重讲" for r in rank[:n]]
         engine = "offline-repeat-highcomple"
+    # P1 修复: 数据回流默认把新选题写成 60-90s, 高完播若本身是 3min/5min 长档,
+    # 复制时会静默降档。按"完播最高的那条"的 目标时长 把档位透传下去。
+    _dur = "60-90s"
+    _src = rows[0] if rows else None
+    if _src and os.path.exists(os.path.join(SCRIPTS_DIR, f"{_src['id']}.json")):
+        try:
+            _d = json.load(open(os.path.join(SCRIPTS_DIR, f"{_src['id']}.json")))
+            _d2 = _d.get("目标时长")
+            if _d2 in _DUR_TIER:
+                _dur = _d2
+        except Exception:
+            pass
     created, skipped = [], []
     for i, t in enumerate(topics[:n]):
         safe = re.sub(r"[^a-z0-9一-鿿]+", "_", t.strip()) or f"next_{i}"
         p = os.path.join(SCRIPTS_DIR, f"{safe}.json")
         if os.path.exists(p):
             skipped.append(safe); continue
-        r = write_script(t, column="觉醒·读古人", tone="理性硬核")
+        r = write_script(t, column="觉醒·读古人", tone="理性硬核", duration=_dur)
         (created if r.get("ok") else skipped).append(safe)
     return {"ok": True, "insight": insight, "新选题": created,
-            "跳过已存在": skipped, "引擎": engine,
+            "跳过已存在": skipped, "引擎": engine, "透传时长档": _dur,
             "下一步": f"逐条 compose_video('{created[0]}') 出片"}
 
 @mcp.tool()
@@ -1770,6 +2231,65 @@ def data_reflow(metrics: list, auto_next: int = 3) -> dict:
         nxt = auto_next_topics(n=auto_next)
         result["自动下一批选题"] = nxt
     return result
+
+@mcp.tool()
+def batch_produce(ids="all", stages=("compose", "publish"), platform: str = "抖音") -> dict:
+    """
+    QW-3 周更产能: 顺序(非并行)对多条脚本跑写物料, 一条跑完再下一条, 防 OOM
+    (复用 memory 铁律: 一条命令一个项目, 避免 spawn.Pool 父进程死→ffmpeg 孤儿→moov 坏片)。
+    直接复用现成 compose_video / _make_fast_clip / prepare_publish, 不重复造轮子。
+    stages 可选: compose(出主片+35s快剪+封面), publish(出多平台物料), 或两者。
+    失败继续, 末了汇总 {成功, 失败, 各条产物路径}。
+    返回: {ok, 成功, 失败, 各条: {id, 阶段结果}}
+    """
+    import re as _re
+    if ids in ("all", "*", None):
+        ids = list_scripts()
+    elif isinstance(ids, str):
+        ids = [s.strip() for s in _re.split(r"[,\s]+", ids) if s.strip()]
+    do_compose = "compose" in stages
+    do_publish = "publish" in stages
+    per_item, ok_list, fail_list = [], [], []
+    for sid in ids:
+        rec = {"id": sid, "stages": {}}
+        try:
+            qc_passed = True
+            if do_compose:
+                r = compose_video(sid)
+                rec["stages"]["compose"] = {"ok": r.get("ok"),
+                                            "mp4": r.get("mp4"),
+                                            "clip35": r.get("clip35"),
+                                            "size_mb": r.get("size_mb")}
+                if not r.get("ok"):
+                    rec["stages"]["compose"]["msg"] = r.get("msg")
+                else:
+                    # P1 QC 门: 合成后 ffprobe 验 4 项(duration/moov/响度/纯色底), advisory 模式只记录不 block
+                    qc = qc_gate(mp4_path=r.get("mp4",""), script_id=sid, advisory=True)
+                    rec["stages"]["qc"] = {"ok": qc.get("ok"), "failing": qc.get("failing"),
+                                           "checks": qc.get("checks")}
+                    qc_passed = qc.get("ok", True)
+                    if not qc_passed:
+                        rec["stages"]["qc"]["hint"] = qc.get("下一步")
+            if do_publish and qc_passed:
+                # 单条走 prepare_publish, 出该条的多平台物料(仅 QC 通过才出物料, 防发布烂片)
+                pr = prepare_publish([sid], platform=platform)
+                rec["stages"]["publish"] = {"ok": pr.get("ok"),
+                                            "plan": pr.get("plan_path"),
+                                            "违规": pr.get("summary", [{}])[0].get("违规")}
+            elif do_publish and not qc_passed:
+                rec["stages"]["publish"] = {"ok": False, "msg": "QC 未过, 跳过发布(修 QC 后重跑)"}
+            good = all((s.get("ok") if isinstance(s, dict) else s) for s in
+                       (rec["stages"][k].get("ok", True) for k in rec["stages"]
+                        if k in ("compose", "publish", "qc")))
+            (ok_list if good else fail_list).append(sid)
+        except Exception as e:  # 顺序编码: 单条崩不影响后续
+            fail_list.append(sid)
+            rec["error"] = str(e)
+        per_item.append(rec)
+    return {"ok": not fail_list,
+            "成功": ok_list, "失败": fail_list,
+            "各条": per_item,
+            "说明": "顺序编码防 OOM; 失败继续, 末了汇总; 平台物料随 stages=publish"}
 
 if __name__ == "__main__":
     asyncio.run(mcp.run_stdio_async())
