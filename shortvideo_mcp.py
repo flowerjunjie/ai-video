@@ -2057,10 +2057,18 @@ _CINEMATIC_DIR = {
     "qiwulun": "cinematic_src/qiwulun",
     "wang_yangming": "cinematic_src/wang_yangming",
     "zeng_guofan": "cinematic_src/zeng_guofan",
+    "sunwu_bingfa": "cinematic_src/sunwu_bingfa",
+    "xunzi_quanxue": "cinematic_src/xunzi_quanxue",
+    "hanfeizi_fazha": "cinematic_src/hanfeizi_fazha",
+    "zhangzhai_hengqu": "cinematic_src/zhangzhai_hengqu",
     "庄子齐物论": "cinematic_src/qiwulun",
     "老子无为": "cinematic_src/laozi_wuwei",
     "王阳明": "cinematic_src/wang_yangming",
     "曾国藩日课": "cinematic_src/zeng_guofan",
+    "孙武兵法": "cinematic_src/sunwu_bingfa",
+    "荀子劝学": "cinematic_src/xunzi_quanxue",
+    "韩非子法家职场": "cinematic_src/hanfeizi_fazha",
+    "张载横渠四句": "cinematic_src/zhangzhai_hengqu",
     "01_wangyangming": "cinematic_src/wang_yangming",
 }
 _RENDER_PY = "cinematic_src/cinematic-skill-main/skills/cinematic-film/scripts/render.py"

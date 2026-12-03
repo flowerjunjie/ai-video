@@ -1,0 +1,95 @@
+{
+ "title": "孙武兵法：投了50份简历没回，是你动词太软",
+ "takes": [
+  {
+   "take": "T01_pain",
+   "lines": [
+    {"id": 1, "text": "投了50份简历，全没回。", "spoken": "投了五十份简历，全没回。", "hero": "BigText 50份; Counter 50", "typed": "50份简历", "gap_after": 0.8},
+    {"id": 2, "text": "别怪行业冷漠。", "spoken": "别怪行业冷漠。", "hero": "Card 行业冷漠; Stamp 错", "typed": "行业冷漠"},
+    {"id": 3, "text": "是你简历里的动词，太软。", "spoken": "是你简历里的动词，太软。", "hero": "BigText 太软; PenMark strike", "typed": "太软"},
+    {"id": 4, "text": "全是'参与''协助'。", "spoken": "全是参与、协助。", "hero": "PaperDoc 参与·协助; Chalk", "typed": "参与·协助"},
+    {"id": 5, "text": "没有一个'主导''省下'。", "spoken": "没有一个主导、省下。", "hero": "BigText 主导; Card 省下", "typed": "主导·省下", "gap_after": 1.0}
+   ]
+  },
+  {
+   "take": "T02_guyu",
+   "lines": [
+    {"id": 6, "text": "古人有句话。", "spoken": "古人有句话。", "hero": "Stamp 古人; PenMark", "typed": "古人"},
+    {"id": 7, "text": "事者，成于务。", "spoken": "事者，成于务。", "hero": "PaperDoc 成于务; FilmFrame", "typed": "成于务", "gap_after": 0.8},
+    {"id": 8, "text": "意思是，成败在于落到实处。", "spoken": "意思是，成败在于落到实处。", "hero": "Card 落到实处; StringLine", "typed": "落到实处"},
+    {"id": 9, "text": "你让算法'屈'了你的意志。", "spoken": "你让算法屈了你的意志。", "hero": "BigText 屈; Stamp 意志", "typed": "屈了意志"},
+    {"id": 10, "text": "却不自知。", "spoken": "却不自知。", "hero": "BigText 不自知; PenMark strike", "typed": "不自知", "gap_after": 1.0}
+   ]
+  },
+  {
+   "take": "T03_wu",
+   "lines": [
+    {"id": 11, "text": "把'协助'改一句。", "spoken": "把协助，改一句。", "hero": "BigText 协助→; Chalk", "typed": "协助"},
+    {"id": 12, "text": "改成'独立负责XX模块'。", "spoken": "改成独立负责某某模块。", "hero": "Card 独立负责; PenMark 负责", "typed": "独立负责"},
+    {"id": 13, "text": "后面跟一个数字：效率提升20%。", "spoken": "后面跟一个数字，效率提升百分之二十。", "hero": "Counter 20%; BigText 提升", "typed": "效率+20%"},
+    {"id": 14, "text": "这就是'务'。", "spoken": "这就是务。", "hero": "BigText 这就是务; FilmFrame", "typed": "这就是务"},
+    {"id": 15, "text": "把虚词，改成实词。", "spoken": "把虚词，改成实词。", "hero": "StringLine 虚→实; Counter ↑", "typed": "虚词→实词", "gap_after": 1.0}
+   ]
+  },
+  {
+   "take": "T04_shuapi",
+   "lines": [
+    {"id": 16, "text": "刷手机两小时，没收获。", "spoken": "刷手机两小时，没收获。", "hero": "BigText 没收获; Card 2小时", "typed": "刷手机2小时"},
+    {"id": 17, "text": "不是时间不够。", "spoken": "不是时间不够。", "hero": "PenMark strike 时间; Chalk", "typed": "不是时间不够"},
+    {"id": 18, "text": "是你把注意力，切碎了。", "spoken": "是你把注意力，切碎了。", "hero": "BigText 切碎; StringLine 碎→整", "typed": "切碎"},
+    {"id": 19, "text": "没给大脑，一个完整窗口。", "spoken": "没给大脑，一个完整窗口。", "hero": "Card 完整窗口; FilmFrame", "typed": "完整窗口"},
+    {"id": 20, "text": "焦虑不是缺信息，是失去掌控。", "spoken": "焦虑，不是缺信息，是失去掌控。", "hero": "BigText 失去掌控; Stamp 掌控", "typed": "失去掌控", "gap_after": 1.0}
+   ]
+  },
+  {
+   "take": "T05_zhuanzhu",
+   "lines": [
+    {"id": 21, "text": "古人说：心无旁骛。", "spoken": "古人说，心无旁骛。", "hero": "PaperDoc 心无旁骛; Holes", "typed": "心无旁骛"},
+    {"id": 22, "text": "专注，不是意志力硬撑。", "spoken": "专注，不是意志力硬撑。", "hero": "Card 不是硬撑; PenMark 撑", "typed": "不是硬撑"},
+    {"id": 23, "text": "是设计环境。", "spoken": "是设计环境。", "hero": "BigText 设计环境; Card 环境", "typed": "设计环境"},
+    {"id": 24, "text": "手机，放进另一个房间。", "spoken": "手机，放进另一个房间。", "hero": "Stamp 锁起来; Route 手机→抽屉", "typed": "手机→另一个房间"},
+    {"id": 25, "text": "把'碎片'，改成'完整'。", "spoken": "把碎片，改成完整。", "hero": "BigText 碎片→完整; Counter 1", "typed": "碎片→完整", "gap_after": 1.0}
+   ]
+  },
+  {
+   "take": "T06_huoqu",
+   "lines": [
+    {"id": 26, "text": "今晚，把屏幕调成灰度。", "spoken": "今晚，把屏幕调成灰度。", "hero": "BigText 灰度; FilmFrame", "typed": "灰度"},
+    {"id": 27, "text": "强制自己发呆10分钟。", "spoken": "强制自己，发呆十分钟。", "hero": "Card 发呆; Counter 10分钟", "typed": "发呆10分钟"},
+    {"id": 28, "text": "观察内心，浮起的第一个念头。", "spoken": "观察内心，浮起的第一个念头。", "hero": "PenMark underline 念头; StringLine", "typed": "第一个念头"},
+    {"id": 29, "text": "把'参与'改成'省下'。", "spoken": "把参与，改成省下。", "hero": "BigText 参与→省下; Counter 1处", "typed": "参与→省下"},
+    {"id": 30, "text": "把'碎片'改成'完整'。", "spoken": "把碎片，改成完整。", "hero": "BigText 碎片→完整; StringLine 整", "typed": "碎片→完整", "gap_after": 1.0}
+   ]
+  },
+  {
+   "take": "T07_xingdong",
+   "lines": [
+    {"id": 31, "text": "改一处简历的动词。", "spoken": "改一处简历的动词。", "hero": "Card 改一处; PenMark strike 虚词", "typed": "改一处"},
+    {"id": 32, "text": "或，把手机锁一小时。", "spoken": "或，把手机锁一小时。", "hero": "Stamp 锁; Route 手机→盒子", "typed": "锁一小时"},
+    {"id": 33, "text": "就这两步。", "spoken": "就这两步。", "hero": "Counter 2; Chalk 两步", "typed": "就这两步"},
+    {"id": 34, "text": "立刻，去做。", "spoken": "立刻，去做。", "hero": "BigText 立刻做; Stamp 做", "typed": "立刻做"},
+    {"id": 35, "text": "这是AI时代，最硬的操作准则。", "spoken": "这是AI时代，最硬的操作准则。", "hero": "BigText 最硬的准则; FilmFrame", "typed": "AI时代准则", "gap_after": 1.0}
+   ]
+  },
+  {
+   "take": "T08_close",
+   "lines": [
+    {"id": 36, "text": "你刷掉的，不是短视频。", "spoken": "你刷掉的，不是短视频。", "hero": "PenMark strike 短视频; Chalk", "typed": "刷掉的"},
+    {"id": 37, "text": "是凌晨三点，还在改方案的乙方。", "spoken": "是凌晨三点，还在改方案的乙方。", "hero": "BigText 凌晨三点; Card 乙方", "typed": "凌晨三点"},
+    {"id": 38, "text": "是最后，那点能翻盘的脑细胞。", "spoken": "是最后，那点能翻盘的脑细胞。", "hero": "BigText 翻盘; Stamp 翻盘", "typed": "翻盘的脑细胞"},
+    {"id": 39, "text": "不战而屈人之兵。", "spoken": "不战，而屈人之兵。", "hero": "PaperDoc 不战而屈人之兵; FilmFrame", "typed": "不战而屈人之兵"},
+    {"id": 40, "text": "先夺回你的注意力。", "spoken": "先夺回，你的注意力。", "hero": "BigText 夺回注意力; StringLine 夺回", "typed": "夺回注意力"},
+    {"id": 41, "text": "再用'务'，去赢。", "spoken": "再用务，去赢。", "hero": "BigText 以务而胜; Counter 胜", "typed": "以务而胜"},
+    {"id": 42, "text": "把简历的动词，改实一个。先停，再动。", "spoken": "把简历的动词，改实一个。先停，再动。", "hero": "pull back: 实 · 停 · 动", "typed": ""}
+   ]
+  }
+ ],
+ "fact_notes": [
+  "孙子兵法·谋攻篇：'不战而屈人之兵，善之善者也。' —— 全篇最高层目标，不通过直接交战就使对方屈服。",
+  "孙子兵法·计篇：'将者，智、信、仁、勇、严也。' —— 将帅五德，用于决策与团队管理。",
+  "孙子兵法·作战篇：'兵贵胜，不贵久。' / '故兵贵胜，不贵久。' —— 速战速决，避免消耗。",
+  "孙子兵法·势篇：'善战者，致人而不致于人。' —— 调动敌人而不被敌人调动，对应'夺回注意力掌控权'。",
+  "鬼谷子·捭阖/本经：'事者，生于虑，成于务，失于忽。' —— 口播实际引用的古语；成败在于是否落到实处（务），非孙子兵法。",
+  "口播行动指引：简历动词 '参与/协助'→'主导/省下'，虚词→实词、形容词→数字（效率+20%）；手机锁一小时/发呆10分钟夺回注意力。"
+ ]
+}

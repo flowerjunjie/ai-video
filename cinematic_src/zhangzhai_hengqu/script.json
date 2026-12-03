@@ -1,0 +1,82 @@
+{
+ "title": "张载横渠四句",
+ "takes": [
+  {
+   "take": "T01_open",
+   "lines": [
+    {"id": 1, "text": "投了50份简历，一份回音都没有。", "spoken": "投了50份简历，一份回音都没有。", "hero": "BigText 50份; Counter 0 回音", "typed": "50份 · 0回音", "gap_after": 0.8},
+    {"id": 2, "text": "你的第一反应，是骂行业冷漠。", "spoken": "你的第一反应，是骂行业冷漠。", "hero": "Card 行业冷漠; Stamp 冷漠", "typed": "行业冷漠"},
+    {"id": 3, "text": "但真相很扎心。", "spoken": "但真相很扎心。", "hero": "PenMark 扎心; BigText 扎心", "typed": "很扎心"},
+    {"id": 4, "text": "你不是失业。你是被“工具化”了。", "spoken": "你不是失业，你是被工具化了。", "hero": "BigText 工具化; Stamp 工具化", "typed": "被工具化"},
+    {"id": 5, "text": "工具化，是你最深的危机。", "spoken": "工具化，是你最深的危机。", "hero": "PaperDoc 工具化危机; FilmFrame", "typed": "工具化危机", "gap_after": 1.0}
+   ]
+  },
+  {
+   "take": "T02_decor",
+   "lines": [
+    {"id": 6, "text": "大多数人，把张载横渠四句，", "spoken": "大多数人，把张载横渠四句，", "hero": "Card 挂在墙上; Stamp 装饰", "typed": "横渠四句"},
+    {"id": 7, "text": "当成挂在书房的装饰品。", "spoken": "当成挂在书房的装饰品。", "hero": "BigText 装饰品; PenMark 装饰", "typed": "装饰品"},
+    {"id": 8, "text": "专门拿来，自我感动。", "spoken": "专门拿来，自我感动。", "hero": "Chalk 自我感动; StringLine", "typed": "自我感动"},
+    {"id": 9, "text": "其实，它一点都不软。", "spoken": "其实，它一点都不软。", "hero": "BigText 不软; Stamp 不软", "typed": "不软"},
+    {"id": 10, "text": "它是AI时代，最硬的生存逻辑。", "spoken": "它是AI时代，最硬的生存逻辑。", "hero": "PaperDoc 生存逻辑; FilmFrame", "typed": "最硬的生存逻辑", "gap_after": 1.0}
+   ]
+  },
+  {
+   "take": "T03_lixin",
+   "lines": [
+    {"id": 11, "text": "张载说：为天地立心。", "spoken": "张载说，为天地立心。", "hero": "BigText 为天地立心; Stamp 立心", "typed": "为天地立心"},
+    {"id": 12, "text": "为生民立命。", "spoken": "为生民立命。", "hero": "BigText 为生民立命; PenMark 立命", "typed": "为生民立命"},
+    {"id": 13, "text": "这话，听着很宏大。", "spoken": "这话，听着很宏大。", "hero": "Card 宏大; StringLine", "typed": "很宏大"},
+    {"id": 14, "text": "可一落到地上，极狠。", "spoken": "可一落到地上，极狠。", "hero": "BigText 极狠; Stamp 极狠", "typed": "落地极狠", "gap_after": 0.8}
+   ]
+  },
+  {
+   "take": "T04_judge",
+   "lines": [
+    {"id": 15, "text": "在算法面前，你的手速，没有意义。", "spoken": "在算法面前，你的手速，没有意义。", "hero": "BigText 手速无意义; Counter ∞ 快", "typed": "手速"},
+    {"id": 16, "text": "你的判断力，才有意义。", "spoken": "你的判断力，才有意义。", "hero": "PaperDoc 判断力; FilmFrame", "typed": "判断力"},
+    {"id": 17, "text": "AI能写出一万份方案。", "spoken": "AI能写出一万份方案。", "hero": "BigText 一万份; Counter 10000", "typed": "一万份方案"},
+    {"id": 18, "text": "但它不知道，“为什么”要写。", "spoken": "但它不知道，为什么写。", "hero": "Stamp 为什么; PenMark 为什么", "typed": "为什么"},
+    {"id": 19, "text": "它不懂初心，你才懂。", "spoken": "它不懂初心，你才懂。", "hero": "Chalk 初心; StringLine", "typed": "它不懂 · 你才懂", "gap_after": 1.0}
+   ]
+  },
+  {
+   "take": "T05_destiny",
+   "lines": [
+    {"id": 20, "text": "你一直焦虑，", "spoken": "你一直焦虑，", "hero": "Card 焦虑; Stamp 焦虑", "typed": "焦虑"},
+    {"id": 21, "text": "是因为你把“被替代”，当成了命运。", "spoken": "是因为你把被替代，当成了命运。", "hero": "BigText 被替代; PenMark 替代", "typed": "被替代=命运"},
+    {"id": 22, "text": "你该做的，", "spoken": "你该做的，", "hero": "Counter ? 该做", "typed": "你该做"},
+    {"id": 23, "text": "是把命运，当成你的KPI。", "spoken": "是把命运，当成你的KPI。", "hero": "BigText 命运=KPI; StringLine", "typed": "命运=KPI"},
+    {"id": 24, "text": "去定义，那个AI触不到的“初心”。", "spoken": "去定义，那个AI触不到的初心。", "hero": "PaperDoc 初心; FilmFrame", "typed": "AI触不到的初心", "gap_after": 1.0}
+   ]
+  },
+  {
+   "take": "T06_xinxue",
+   "lines": [
+    {"id": 25, "text": "这不是玄学。", "spoken": "这不是玄学。", "hero": "Card 不是玄学; Stamp 玄学", "typed": "不是玄学"},
+    {"id": 26, "text": "这是心学。", "spoken": "这是心学。", "hero": "BigText 心学; PenMark 心学", "typed": "心学"},
+    {"id": 27, "text": "为往圣继绝学。", "spoken": "为往圣继绝学。", "hero": "PaperDoc 继绝学; StringLine", "typed": "为往圣继绝学"},
+    {"id": 28, "text": "为万世开太平。", "spoken": "为万世开太平。", "hero": "BigText 开太平; Stamp 太平", "typed": "为万世开太平", "gap_after": 1.0}
+   ]
+  },
+  {
+   "take": "T07_close",
+   "lines": [
+    {"id": 29, "text": "今晚，把手机关掉。", "spoken": "今晚，把手机关掉。", "hero": "Card 关掉手机; Chalk 关", "typed": "关掉手机"},
+    {"id": 30, "text": "别刷算法，喂给你的焦虑。", "spoken": "别刷算法，喂给你的焦虑。", "hero": "PenMark 别刷; StringLine", "typed": "别刷算法"},
+    {"id": 31, "text": "写下，你领域里，", "spoken": "写下，你领域里，", "hero": "Stamp 写下; PenMark", "typed": "写下"},
+    {"id": 32, "text": "一个被忽略的，真实问题。", "spoken": "一个被忽略的，真实问题。", "hero": "BigText 真实问题; FilmFrame", "typed": "被忽略的真实问题"},
+    {"id": 33, "text": "记住：", "spoken": "记住，", "hero": "Counter 记住", "typed": "记住", "gap_after": 0.6},
+    {"id": 34, "text": "把焦虑甩给AI，", "spoken": "把焦虑甩给AI，", "hero": "Card 甩给AI; Chalk 甩", "typed": "甩给AI"},
+    {"id": 35, "text": "不如，把判断力，扛在自己肩上。", "spoken": "不如，把判断力，扛在自己肩上。", "hero": "pull back: 判断力扛在肩上", "typed": ""}
+   ]
+  }
+ ],
+ "fact_notes": [
+  "古语：张载《横渠四句》——为天地立心，为生民立命，为往圣继绝学，为万世开太平。",
+  "出处：北宋·张载《经学理窟·义理篇》（横渠先生张载，关中四子之一）。",
+  "“为天地立心，为生民立命”为前两句；“为往圣继绝学，为万世开太平”为后两句；本片中四句分置 T03(立心/立命) 与 T06(继学/开太平)。",
+  "张载（1020—1077），字子厚，号横渠，世称横渠先生，北宋理学家，关学创始人，与周敦颐、程颢、程颐并称“洛蜀四家”中的蜀（关）学一脉。",
+  "现代解读：在AI可高速生成方案的背景下，稀缺的是“定义问题”的判断力，而非执行速度——对应“为生民立命”的担当与“为天地立心”的初心。"
+ ]
+}

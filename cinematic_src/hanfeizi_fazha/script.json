@@ -1,0 +1,93 @@
+{
+ "title": "韩非子法家职场",
+ "takes": [
+  {
+   "take": "T01_open",
+   "lines": [
+    {"id": 1, "text": "投了50份简历，一个没回。", "spoken": "投了50份简历，一个没回。", "hero": "BigText 50份简历; Counter 50", "typed": "50份", "gap_after": 0.8},
+    {"id": 2, "text": "别怪HR冷漠。", "spoken": "别怪HR冷漠。", "hero": "Card HR冷漠; PenMark 冷漠", "typed": "HR冷漠"},
+    {"id": 3, "text": "是你不懂韩非子。", "spoken": "是你不懂韩非子。", "hero": "BigText 韩非子; Stamp 韩非子", "typed": "韩非子"},
+    {"id": 4, "text": "大多数人以为，职场拼的是能力或关系。", "spoken": "大多数人以为，职场拼的是能力或关系。", "hero": "Card 能力·关系; StringLine", "typed": "能力·关系"},
+    {"id": 5, "text": "真相是：韩非子，两千三百年前就点破了。", "spoken": "真相是，韩非子，两千三百年前就点破了。", "hero": "Counter 2300; BigText 点破", "typed": "2300", "gap_after": 1.0}
+   ]
+  },
+  {
+   "take": "T02_shu",
+   "lines": [
+    {"id": 6, "text": "靠德，是靠不住的。", "spoken": "靠德，是靠不住的。", "hero": "BigText 靠不住; PenMark 德", "typed": "靠德"},
+    {"id": 7, "text": "靠术，才是硬通货。", "spoken": "靠术，才是硬通货。", "hero": "BigText 硬通货; Card 术", "typed": "硬通货"},
+    {"id": 8, "text": "《韩非子·扬榷》，有句话。", "spoken": "韩非子，扬榷，有句话。", "hero": "PaperDoc 韩非子·扬榷; Stamp 扬榷", "typed": "扬榷"},
+    {"id": 9, "text": "事在四方，要在中央。", "spoken": "事在四方，要在中央。", "hero": "BigText 事在四方 要在中央; FilmFrame", "typed": "事在四方要在中央", "gap_after": 0.8},
+    {"id": 10, "text": "圣人执要，四方来效。", "spoken": "圣人执要，四方来效。", "hero": "Counter 1; StringLine 执要", "typed": "执要"}
+   ]
+  },
+  {
+   "take": "T03_quanbing",
+   "lines": [
+    {"id": 11, "text": "意思是：事情在四方发生，权柄在中央。", "spoken": "意思是，事情在四方发生，权柄在中央。", "hero": "Card 权柄; BigText 中央", "typed": "权柄"},
+    {"id": 12, "text": "老板看的，不是你的加班时长。", "spoken": "老板看的，不是你的加班时长。", "hero": "Card 老板看什么; PenMark 时长", "typed": "老板看"},
+    {"id": 13, "text": "是你手里，有没有他放不掉的权柄。", "spoken": "是你手里，有没有他放不掉的权柄。", "hero": "BigText 放不掉; Counter 放不掉", "typed": "放不掉"},
+    {"id": 14, "text": "你有十年工龄。", "spoken": "你有十年工龄。", "hero": "Counter 10; BigText 10年", "typed": "10年"},
+    {"id": 15, "text": "但代码，在你手里吗？", "spoken": "但代码，在你手里吗？", "hero": "BigText 代码在你手里吗; Stamp 代码", "typed": "代码", "gap_after": 1.0}
+   ]
+  },
+  {
+   "take": "T04_keitihuan",
+   "lines": [
+    {"id": 16, "text": "核心客户，在你手里吗？", "spoken": "核心客户，在你手里吗？", "hero": "BigText 核心客户; Card 客户", "typed": "核心客户"},
+    {"id": 17, "text": "如果都没有，你就是个零件。", "spoken": "如果都没有，你就是个零件。", "hero": "Card 零件; Stamp 零件", "typed": "零件"},
+    {"id": 18, "text": "随时，可以被替换的零件。", "spoken": "随时，可以被替换的零件。", "hero": "PaperDoc 可替换; PenMark 替换", "typed": "可替换"},
+    {"id": 19, "text": "你以为功劳簿，能保你。", "spoken": "你以为功劳簿，能保你。", "hero": "Card 功劳簿; Chalk 功劳簿", "typed": "功劳簿"},
+    {"id": 20, "text": "结果呢，被新来的应届生替代了。", "spoken": "结果呢，被新来的应届生替代了。", "hero": "BigText 被替代; Counter 替代", "typed": "被替代", "gap_after": 1.0}
+   ]
+  },
+  {
+   "take": "T05_fa",
+   "lines": [
+    {"id": 21, "text": "韩非子，还有一句。", "spoken": "韩非子，还有一句。", "hero": "PaperDoc 韩非子; Stamp 韩非子", "typed": "还有一句"},
+    {"id": 22, "text": "法不阿贵，绳不挠曲。", "spoken": "法不阿贵，绳不挠曲。", "hero": "BigText 法不阿贵 绳不挠曲; FilmFrame", "typed": "法不阿贵绳不挠曲", "gap_after": 0.8},
+    {"id": 23, "text": "法律，不偏袒权贵。", "spoken": "法律，不偏袒权贵。", "hero": "Card 不偏袒; PenMark 不偏袒", "typed": "不偏袒"},
+    {"id": 24, "text": "墨线，不弯曲。", "spoken": "墨线，不弯曲。", "hero": "StringLine 墨线; BigText 不弯曲", "typed": "不弯曲"},
+    {"id": 25, "text": "职场同理：规则，只向不可替代性弯腰。", "spoken": "职场同理，规则，只向不可替代性弯腰。", "hero": "BigText 不可替代性; Card 弯腰", "typed": "不可替代性", "gap_after": 1.0}
+   ]
+  },
+  {
+   "take": "T06_jiangsheng",
+   "lines": [
+    {"id": 26, "text": "忠诚，是老板手里的缰绳。", "spoken": "忠诚，是老板手里的缰绳。", "hero": "Card 缰绳; StringLine 缰绳", "typed": "缰绳"},
+    {"id": 27, "text": "不是你的护城河。", "spoken": "不是你的护城河。", "hero": "Chalk 护城河; PenMark 护城河", "typed": "不是护城河"},
+    {"id": 28, "text": "别把忠诚，当筹码。", "spoken": "别把忠诚，当筹码。", "hero": "BigText 别把忠诚当筹码; Chalk 筹码", "typed": "别把忠诚当筹码", "gap_after": 0.8},
+    {"id": 29, "text": "要把不可替代性，做成老板的命门。", "spoken": "要把不可替代性，做成老板的命门。", "hero": "BigText 命门; Stamp 命门", "typed": "命门"},
+    {"id": 30, "text": "这是韩非子，给打工人的防身术。", "spoken": "这是韩非子，给打工人的防身术。", "hero": "Card 防身术; BigText 防身术", "typed": "防身术"}
+   ]
+  },
+  {
+   "take": "T07_zhuanzhi",
+   "lines": [
+    {"id": 31, "text": "专治内耗。", "spoken": "专治内耗。", "hero": "BigText 专治内耗; Stamp 内耗", "typed": "专治内耗"},
+    {"id": 32, "text": "今晚，花十分钟。", "spoken": "今晚，花十分钟。", "hero": "Counter 10; Card 今晚10分钟", "typed": "10分钟"},
+    {"id": 33, "text": "列出你手里，老板最依赖的一个资源。", "spoken": "列出你手里，老板最依赖的一个资源。", "hero": "BigText 一个资源; Card 最依赖", "typed": "一个资源", "gap_after": 0.8},
+    {"id": 34, "text": "核心客户，或者，那套代码的权限。", "spoken": "核心客户，或者，那套代码的权限。", "hero": "Card 客户/代码; Chalk 权限", "typed": "客户·代码"},
+    {"id": 35, "text": "别写周报。", "spoken": "别写周报。", "hero": "Chalk 别写周报; PenMark 周报", "typed": "别写周报"}
+   ]
+  },
+  {
+   "take": "T08_close",
+   "lines": [
+    {"id": 36, "text": "写一份资源独占说明。", "spoken": "写一份资源独占说明。", "hero": "PaperDoc 资源独占说明; Card 独占", "typed": "资源独占说明"},
+    {"id": 37, "text": "这才是你的护城河。", "spoken": "这才是你的护城河。", "hero": "BigText 护城河; Stamp 护城河", "typed": "护城河"},
+    {"id": 38, "text": "不是苦劳。", "spoken": "不是苦劳。", "hero": "PenMark 苦劳; Chalk 苦劳", "typed": "不是苦劳"},
+    {"id": 39, "text": "法，不偏袒。术，藏于心。势，得之则众畏。", "spoken": "法，不偏袒。术，藏于心。势，得之则众畏。", "hero": "BigText 法·术·势; Card 法·术·势", "typed": "法·术·势", "gap_after": 0.8},
+    {"id": 40, "text": "韩非子，法家三件套。", "spoken": "韩非子，法家三件套。", "hero": "Counter 3; BigText 三件套", "typed": "三件套"},
+    {"id": 41, "text": "你真正该拼的，从来不是加班，是权柄。", "spoken": "你真正该拼的，从来不是加班，是权柄。", "hero": "BigText 权柄; FilmFrame", "typed": "权柄"},
+    {"id": 42, "text": "把不可替代性，做成老板的命门。", "spoken": "把不可替代性，做成老板的命门。", "hero": "pull back: 命门 · 护城河", "typed": ""}
+   ]
+  }
+ ],
+ "fact_notes": [
+  "「事在四方，要在中央；圣人执要，四方来效」出自《韩非子·扬榷》，意为权柄在中央执掌、四方来归，引文校验准确。",
+  "「法不阿贵，绳不挠曲」出自《韩非子·有度》，意为法律不偏袒权贵、墨线不弯曲，引文校验准确。",
+  "「术」为君主藏之于胸的驭下之术；「势」为得之则众皆畏的权势，为韩非子法家法·术·势三件套。",
+  "《韩非子》共五十五篇，法家集大成者；战国末期（约公元前280—前233年）人物，其思想约两千三百年前成形，与口播「两千三百年前」一致。"
+ ]
+}

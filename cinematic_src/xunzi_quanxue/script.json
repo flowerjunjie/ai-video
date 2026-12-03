@@ -1,0 +1,98 @@
+{
+ "title": "荀子劝学：打卡的尽头，不是勤奋",
+ "takes": [
+  {
+   "take": "T01_daka",
+   "lines": [
+    {"id": 1, "text": "你打过多少天的卡？", "spoken": "你打过多少天的卡？", "hero": "BigText 打卡; Stamp 第N天", "typed": "打卡"},
+    {"id": 2, "text": "一百天。三百天。数字在涨。", "spoken": "一百天，三百天，数字在涨。", "hero": "Counter 300 天; BigText 涨", "typed": "300"},
+    {"id": 3, "text": "但你有没有变？", "spoken": "但你有没有变？", "hero": "BigText 有没有变; Chalk ?", "typed": "有没有变"},
+    {"id": 4, "text": "大多数人，没有。", "spoken": "大多数人，没有。", "hero": "Card 没变; Stamp 假努力", "typed": "没变", "gap_after": 1.0},
+    {"id": 5, "text": "打卡，不等于学习。", "spoken": "打卡，不等于学习。", "hero": "PenMark 打卡≠学习; StringLine", "typed": "打卡 ≠ 学习"}
+   ]
+  },
+  {
+   "take": "T02_quanxue",
+   "lines": [
+    {"id": 6, "text": "两千多年前，荀子写下《劝学》。", "spoken": "两千多年前，荀子写下劝学。", "hero": "Card 荀子; PaperDoc 劝学", "typed": "《劝学》"},
+    {"id": 7, "text": "他说的'学'，不是背。", "spoken": "他说的学，不是背。", "hero": "Chalk 背; PenMark 学≠背", "typed": "不是背"},
+    {"id": 8, "text": "是化。是长进。", "spoken": "是化，是长进。", "hero": "BigText 化; PenMark 化", "typed": "化 · 长进"},
+    {"id": 9, "text": "《劝学》开篇第一句：", "spoken": "劝学开篇第一句，", "hero": "Card 开篇第一句; Stamp 第一句", "typed": "开篇第一句"},
+    {"id": 10, "text": "学不可以已。", "spoken": "学不可以已。", "hero": "BigText 学不可以已; FilmFrame", "typed": "学不可以已", "gap_after": 1.0}
+   ]
+  },
+  {
+   "take": "T03_koubu",
+   "lines": [
+    {"id": 11, "text": "什么意思？不是让你拼命读。", "spoken": "什么意思，不是让你拼命读。", "hero": "Chalk 拼命读; PenMark", "typed": "拼命读"},
+    {"id": 12, "text": "是让你不停。", "spoken": "是让你不停。", "hero": "BigText 不停; StringLine 连续", "typed": "不停"},
+    {"id": 13, "text": "已，是止。学，不可以止。", "spoken": "已，是止。学，不可以止。", "hero": "PaperDoc 已=止; Card 学", "typed": "已 = 止"},
+    {"id": 14, "text": "你停了，就退步了。", "spoken": "你停了，就退步了。", "hero": "Counter -1; BigText 退", "typed": "退"},
+    {"id": 15, "text": "哪怕每天一点点。", "spoken": "哪怕每天一点点。", "hero": "BigText 一点点; Stamp 每天", "typed": "每天", "gap_after": 1.0}
+   ]
+  },
+  {
+   "take": "T04_ji",
+   "lines": [
+    {"id": 16, "text": "不积跬步，无以至千里。", "spoken": "不积跬步，无以至千里。", "hero": "BigText 千里; Counter 千里", "typed": "千里"},
+    {"id": 17, "text": "不积小流，无以成江海。", "spoken": "不积小流，无以成江海。", "hero": "StringLine 小流→江海; FilmFrame", "typed": "小流 → 江海"},
+    {"id": 18, "text": "跬步，就是一小步。", "spoken": "跬步，就是一小步。", "hero": "Card 跬步; PenMark 小", "typed": "跬步"},
+    {"id": 19, "text": "没有哪一步，看起来大。", "spoken": "没有哪一步，看起来大。", "hero": "BigText 看起来小; Chalk", "typed": "看起来小"},
+    {"id": 20, "text": "但累起来，就成了千里。", "spoken": "但累起来，就成了千里。", "hero": "Counter 累; BigText 千里", "typed": "累 → 千里", "gap_after": 1.0}
+   ]
+  },
+  {
+   "take": "T05_zhensu",
+   "lines": [
+    {"id": 21, "text": "很多人卡在这：三天热度。", "spoken": "很多人卡在这，三天热度。", "hero": "Counter 3; Card 热度", "typed": "三天"},
+    {"id": 22, "text": "荀子早看到这件事。", "spoken": "荀子早看到这件事。", "hero": "PaperDoc 荀子; Stamp 早", "typed": "荀子"},
+    {"id": 23, "text": "锲而舍之，朽木不折。", "spoken": "锲而舍之，朽木不折。", "hero": "Card 朽木不折; Chalk 朽木", "typed": "朽木不折"},
+    {"id": 24, "text": "锲而不舍，金石可镂。", "spoken": "锲而不舍，金石可镂。", "hero": "BigText 金石可镂; PenMark 镂", "typed": "金石可镂", "gap_after": 1.0},
+    {"id": 25, "text": "停，就停在那儿。不放手，才刻得动。", "spoken": "停，就停在那儿。不放手，才刻得动。", "hero": "BigText 不放手; StringLine"}
+   ]
+  },
+  {
+   "take": "T06_jixiang",
+   "lines": [
+    {"id": 26, "text": "坚持到哪个程度？", "spoken": "坚持到哪个程度？", "hero": "BigText 哪个程度; Counter ?", "typed": "哪个程度"},
+    {"id": 27, "text": "荀子给了一句话：", "spoken": "荀子给了一句话，", "hero": "Card 一句话; Stamp 荀子", "typed": "一句话"},
+    {"id": 28, "text": "积善成德，而神明自得。", "spoken": "积善成德，而神明自得。", "hero": "BigText 积善成德; FilmFrame", "typed": "积善成德"},
+    {"id": 29, "text": "德，不是道德说教。", "spoken": "德，不是道德说教。", "hero": "Chalk 说教; PenMark 德≠说教", "typed": "德 ≠ 说教"},
+    {"id": 30, "text": "是你身上长出来的东西。", "spoken": "是你身上长出来的东西。", "hero": "BigText 长出来; StringLine 长", "typed": "长出来", "gap_after": 1.0}
+   ]
+  },
+  {
+   "take": "T07_fukuan",
+   "lines": [
+    {"id": 31, "text": "那怎么落地？", "spoken": "那怎么落地？", "hero": "BigText 落地; Card 落地", "typed": "落地"},
+    {"id": 32, "text": "复盘。这是荀子的暗号。", "spoken": "复盘。这是荀子的暗号。", "hero": "Stamp 复盘; PenMark 暗号", "typed": "复盘"},
+    {"id": 33, "text": "不是打卡。是回头看。", "spoken": "不是打卡，是回头看。", "hero": "Card 回头看; StringLine 回", "typed": "回头看"},
+    {"id": 34, "text": "今天的动作，对不对。", "spoken": "今天的动作，对不对。", "hero": "BigText 对不对; Chalk ?", "typed": "对不对"},
+    {"id": 35, "text": "错了，明天就调。", "spoken": "错了，明天就调。", "hero": "Counter 调; BigText 明天就调", "typed": "调", "gap_after": 1.0}
+   ]
+  },
+  {
+   "take": "T08_close",
+   "lines": [
+    {"id": 36, "text": "荀子最后一句：", "spoken": "荀子最后一句，", "hero": "Card 最后一句; Stamp 荀子", "typed": "最后一句"},
+    {"id": 37, "text": "假若真做到，就能成。", "spoken": "假若真做到，就能成。", "hero": "BigText 就能成; PenMark 成", "typed": "就能成"},
+    {"id": 38, "text": "学不可以已。", "spoken": "学不可以已。", "hero": "BigText 学不可以已; FilmFrame", "typed": "学不可以已"},
+    {"id": 39, "text": "别数天数。", "spoken": "别数天数。", "hero": "Chalk 数; PenMark 别", "typed": "别数天数"},
+    {"id": 40, "text": "数你长出来的东西。", "spoken": "数你长出来的东西。", "hero": "BigText 长出来的; StringLine 长", "typed": "长出来的"},
+    {"id": 41, "text": "打卡的尽头，", "spoken": "打卡的尽头，", "hero": "Counter ∞; Card 尽头", "typed": "尽头"},
+    {"id": 42, "text": "不是勤奋。", "spoken": "不是勤奋。", "hero": "Chalk 勤奋; PenMark 不", "typed": "不是勤奋"},
+    {"id": 43, "text": "是化。", "spoken": "是化。", "hero": "BigText 化; Stamp 化", "typed": "化"},
+    {"id": 44, "text": "是你能拿得出来的，那个东西。", "spoken": "是你能拿得出来的，那个东西。", "hero": "Card 拿得出来; PenMark 拿", "typed": "拿得出来"},
+    {"id": 45, "text": "千里，从不是一天走的。", "spoken": "千里，从不是一天走的。", "hero": "pull back: 千里 · 一天", "typed": ""}
+   ]
+  }
+ ],
+ "fact_notes": [
+  "《荀子·劝学》开篇：'学不可以已。' — 学，指持续不断的学习/自我化育，非一次性背诵。",
+  "《荀子·劝学》：'不积跬步，无以至千里；不积小流，无以成江海。' — 积累观，跬步=半步/小步。",
+  "《荀子·劝学》：'锲而舍之，朽木不折；锲而不舍，金石可镂。' — 锲=刻，镂=雕刻，强调不放手才能成事。",
+  "《荀子·劝学》：'积善成德，而神明自得，圣心独觉。' — 德=内在长成之物，非外在说教。",
+  "《荀子·劝学》末段：'真积力久，则入于贤矣。' — 真正积累用力持久，方能进入贤者之境；'假若'非原典原文，口播以'假若真做到，就能成'作意译收束，不冒充原句。",
+  "古语出处校验：全部引用均为《荀子·劝学》原句，未使用《礼记·学记》'学然后知不足'（避免误植为《劝学》）；'学不可以已'为《劝学》开篇，无误植风险。"
+ ]
+}

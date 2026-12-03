@@ -31,6 +31,11 @@ cinematic_src/*
 !cinematic_src/qiwulun/
 !cinematic_src/wang_yangming/
 !cinematic_src/zeng_guofan/
+# 第5轮 cinematic 新扩选题 4 工程(孙武/荀子/韩非/张载) — 同旧4套白名单
+!cinematic_src/sunwu_bingfa/
+!cinematic_src/xunzi_quanxue/
+!cinematic_src/hanfeizi_fazha/
+!cinematic_src/zhangzhai_hengqu/
 # 源文件 — 每条工程都要入
 !cinematic_src/*/scene.py
 !cinematic_src/*/beats.md
