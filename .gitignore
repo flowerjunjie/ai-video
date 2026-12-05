@@ -53,6 +53,7 @@ cinematic_src/*/out/chunks/
 cinematic_src/*/out/chunks_*/
 cinematic_src/*/out/probe/
 cinematic_src/*/out/burn_seq/
+cinematic_src/*/out/burn/
 cinematic_src/*/audio/*.wav
 cinematic_src/*/audio/lines/
 cinematic_src/*/audio/takes/

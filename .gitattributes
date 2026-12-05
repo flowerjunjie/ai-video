@@ -3,3 +3,5 @@ cinematic_out/*.mp4 filter=lfs diff=lfs merge=lfs -text
 # cinematic_src 4工程最终成片: draft_1080p + *_captions_crf24 (共~729MB, 走LFS)
 cinematic_src/*/out/draft_1080p.mp4 filter=lfs diff=lfs merge=lfs -text
 cinematic_src/*/out/*_captions_crf24.mp4 filter=lfs diff=lfs merge=lfs -text
+cinematic_src/sunwu_bingfa/out/sunwu_1080p_c000_validation.mp4 filter=lfs diff=lfs merge=lfs -text
+cinematic_src/xunzi_quanxue/out/xunzi_quanxue_captions_crf24.mp4 filter=lfs diff=lfs merge=lfs -text

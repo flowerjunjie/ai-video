@@ -1,7 +1,9 @@
 """张载横渠四句 v3 — 7 takes, night look, 士人担当.
 The 古语 spine drives the camera: 立心/立命 (T03), 继学/开太平 (T06), 判断力 (T04/T07).
-Overlap fix: every item clears via t_out at the next take boundary; each take's
-camera key sits on its real narration-line start."""
+Density: every take anchors on a PaperDoc (textured board, row numbers, serif/mono header,
+古语 sentence) + 1-2 overlapping elements (seals / pen marks / counter), matching the
+zeng_guofan reference. Camera key sits on each take's real narration-line start.
+Overlap fix: every item clears via t_out at the next take boundary."""
 from engine import (
     Film, BigText, Card, PaperDoc, StringLine,
     Stamp, PenMark, Counter, WHITE, MUSTARD, HILITE, RUST,
@@ -33,13 +35,16 @@ def build_film(doc):
     film.drift_bound = 500  # bounded per-shot pan-in (verified in-frame on big-text shots)
     names = {n: (a, b) for n, a, b in TAKES}
 
-    # T01_open: 工具化危机 — L1-L5
+    # T01_open: 工具化危机 — L1-L5. PaperDoc board + rolling 回音 counter + 张载 seal.
     t1 = L(1)
     c1 = _clear(doc, "open", names["decor"][0])
-    film.add(BigText("工具化", 0, -1100, 700, t1 - 0.1, t_out=L(4) - 0.8,
-                     bar=MUSTARD, type_on=0.5, rgb=WHITE, shadow=False))
+    film.add(PaperDoc(0, -250, 2400, 600, rot=-1.0, t_in=t1 + 0.4, t_out=c1,
+                      header=[("张载", 80, "serif"),("横渠四句", 56, "mono")],
+                      sentence="投出五十份简历",
+                      sentence_row=6, sentence_size=96,
+                      rows=12, pin=True, seed=11))
     film.add(Counter(2400, 200, 240, 90, t1 + 0.5, t_out=c1, prefix="回音 ", suffix="", rgb=RUST))
-    film.add(Stamp("0", 2400, 500, 150, rot=-8, t_in=t1 + 0.7, t_out=c1, rgb=RUST))
+    film.add(Stamp("张载", 2400, 500, 150, rot=-8, t_in=t1 + 0.7, t_out=c1, rgb=RUST))
     film.cue("boom", t1 + 0.1, gain=0.3)
 
     t2 = L(4)
@@ -47,36 +52,46 @@ def build_film(doc):
                      bar=HILITE, type_on=0.5, rgb=WHITE, shadow=False))
     film.cue("boom", t2 + 0.1, gain=0.3)
 
-    # T02_decor: 装饰品 — L6-L10
+    # T02_decor: 装饰品 — L6-L10. PaperDoc board (横渠四句 header, 自我感动 sentence) + Card.
     t3 = L(6)
     c2 = _clear(doc, "decor", names["lixin"][0])
-    film.add(Card(0, -200, 3000, 500, t3 + 0.4, t_out=c2,
-                  title="挂在书房", lines=("横渠四句", "自我感动"),
-                  accent=RUST, rot=-1.5, title_size=160))
+    film.add(PaperDoc(0, -250, 2400, 600, rot=1.0, t_in=t3 + 0.4, t_out=c2,
+                      header=[("横渠四句", 80, "serif"),("书房装饰", 56, "mono")],
+                      sentence="拿来自我感动",
+                      sentence_row=6, sentence_size=100,
+                      rows=12, pin=True, seed=33))
     film.cue("boom", t3 + 0.4, gain=0.3)
 
     t4 = L(10)
-    film.add(PaperDoc(0, -250, 2400, 600, rot=1.0, t_in=t4 + 0.4, t_out=c2,
-                      header=[("张载", 80, "serif"),("AI时代", 56, "mono")],
-                      sentence="最硬的生存逻辑",
-                      sentence_row=6, sentence_size=100,
-                      rows=12, pin=True, seed=33))
+    film.add(Card(0, -200, 3000, 500, t4 + 0.4, t_out=c2,
+                  title="挂在书房", lines=("最硬的生存逻辑", "一点都不软"),
+                  accent=RUST, rot=-1.5, title_size=160))
     film.cue("riser", t4, dur=0.8)
 
-    # T03_lixin: 为天地立心·为生民立命 — L11-L14
+    # T03_lixin: 为天地立心·为生民立命 — L11-L14. Two PaperDoc boards + seal + big-texts.
     t5 = L(11)
     c3 = _clear(doc, "lixin", names["judge"][0])
     film.add(BigText("为天地立心", 0, -1100, 660, t5 - 0.1, t_out=L(12) - 0.8,
                      bar=MUSTARD, type_on=0.5, rgb=WHITE, shadow=False))
+    film.add(PaperDoc(0, -250, 2400, 600, rot=1.0, t_in=t5 + 0.4, t_out=L(12) - 0.8,
+                      header=[("横渠", 80, "serif"),("立心", 56, "mono")],
+                      sentence="为天地立心",
+                      sentence_row=6, sentence_size=100,
+                      rows=12, pin=True, seed=55))
     film.add(Stamp("立心", 2400, 200, 200, rot=8, t_in=t5 + 0.6, t_out=c3, rgb=MUSTARD))
     film.cue("boom", t5 + 0.1, gain=0.35)
 
     t6 = L(12)
     film.add(BigText("为生民立命", 0, -1100, 660, t6 - 0.1, t_out=c3,
                      bar=HILITE, type_on=0.5, rgb=WHITE, shadow=False))
+    film.add(PaperDoc(0, -250, 2400, 600, rot=-1.0, t_in=t6 + 0.4, t_out=c3,
+                      header=[("横渠", 80, "serif"),("立命", 56, "mono")],
+                      sentence="为生民立命",
+                      sentence_row=6, sentence_size=100,
+                      rows=12, pin=True, seed=56))
     film.cue("boom", t6 + 0.1, gain=0.3)
 
-    # T04_judge: 判断力护城河 — L15-L19
+    # T04_judge: 判断力护城河 — L15-L19. PaperDoc board + counter + card + 方案 counter.
     t7 = L(15)
     c4 = _clear(doc, "judge", names["destiny"][0])
     film.add(BigText("手速无意义", 0, -1100, 620, t7 - 0.1, t_out=L(16) - 0.8,
@@ -93,15 +108,22 @@ def build_film(doc):
     film.cue("riser", t8, dur=0.8)
 
     t9 = L(17)
-    film.add(Counter(0, 900, 480, 160, t9 + 0.3, t_out=c4, prefix="", suffix="份方案", rgb=HILITE))
+    film.add(PaperDoc(0, -250, 2400, 600, rot=1.0, t_in=t9 + 0.4, t_out=L(19) - 0.8,
+                      header=[("初心", 80, "serif"),("AI不懂", 56, "mono")],
+                      sentence="它不懂初心 你才懂",
+                      sentence_row=6, sentence_size=96,
+                      rows=12, pin=True, seed=45))
+    film.add(Counter(0, 900, 480, 160, t9 + 0.3, t_out=c4, prefix="一万", suffix="份方案", rgb=HILITE))
     film.cue("boom", t9 + 0.3, gain=0.25)
 
-    # T05_destiny: 命运=KPI — L20-L24
+    # T05_destiny: 命运=KPI — L20-L24. PaperDoc board (焦虑的根 header) + card + big-text + line.
     t10 = L(20)
     c5 = _clear(doc, "destiny", names["xinxue"][0])
-    film.add(Card(0, -200, 3000, 500, t10 + 0.4, t_out=c5,
-                  title="焦虑的根", lines=("被替代", "≠ 命运"),
-                  accent=RUST, rot=1.5, title_size=150))
+    film.add(PaperDoc(0, -250, 2400, 600, rot=1.0, t_in=t10 + 0.4, t_out=L(23) - 0.8,
+                      header=[("焦虑", 80, "serif"),("命运≠KPI", 56, "mono")],
+                      sentence="你把被替代当成了命运",
+                      sentence_row=6, sentence_size=88,
+                      rows=12, pin=True, seed=66))
     film.cue("boom", t10 + 0.4, gain=0.3)
 
     t11 = L(23)
@@ -110,12 +132,14 @@ def build_film(doc):
     film.add(StringLine((-400, 1500), (3200, 1000), t11 + 0.5, t_out=c5, dur=1.0, pins=True))
     film.cue("boom", t11 + 0.1, gain=0.3)
 
-    # T06_xinxue: 继绝学·开太平 — L25-L28
+    # T06_xinxue: 继绝学·开太平 — L25-L28. PaperDoc boards (心学/横渠四句) + card + big-text.
     t12 = L(25)
     c6 = _clear(doc, "xinxue", names["close"][0])
-    film.add(Card(0, -200, 3000, 480, t12 + 0.4, t_out=L(27) - 0.8,
-                  title="不是玄学", lines=("这是", "心学"),
-                  accent=HILITE, rot=-1.0, title_size=160))
+    film.add(PaperDoc(0, -250, 2400, 600, rot=-1.0, t_in=t12 + 0.4, t_out=L(27) - 0.8,
+                      header=[("不是玄学", 80, "serif"),("这是心学", 56, "mono")],
+                      sentence="这是心学",
+                      sentence_row=6, sentence_size=100,
+                      rows=12, pin=True, seed=77))
     film.cue("boom", t12 + 0.4, gain=0.3)
 
     t13 = L(27)
@@ -131,12 +155,14 @@ def build_film(doc):
                      bar=HILITE, type_on=0.5, rgb=WHITE, shadow=False))
     film.cue("boom", t14 + 0.1, gain=0.35)
 
-    # T07_close: 把判断力扛在肩上 — L29-L35
+    # T07_close: 把判断力扛在肩上 — L29-L35. PaperDoc board + card + pen marks + closing big-texts.
     t15 = L(29)
     c7 = _clear(doc, "close", None)
-    film.add(Card(0, -300, 2800, 500, t15 + 0.3, t_out=L(33) - 0.8,
-                  title="今晚", lines=("关掉手机", "写下被忽略的真实问题"),
-                  accent=HILITE, rot=0, title_size=150))
+    film.add(PaperDoc(0, -250, 2400, 600, rot=-1.0, t_in=t15 + 0.3, t_out=L(33) - 0.8,
+                      header=[("今晚", 80, "serif"),("真实问题", 56, "mono")],
+                      sentence="写下被忽略的真实问题",
+                      sentence_row=6, sentence_size=96,
+                      rows=12, pin=True, seed=88))
     film.cue("boom", t15 + 0.3, gain=0.2)
 
     t16 = L(32)
