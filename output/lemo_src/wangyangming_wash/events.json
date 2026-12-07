@@ -1,0 +1,1 @@
+{"dur":31.5,"ev":[{"t":1.2,"type":"vo","id":"L1"},{"t":7.5,"type":"vo","id":"L2"},{"t":11.3,"type":"vo","id":"L3"},{"t":19.3,"type":"vo","id":"L4"},{"t":23.5,"type":"vo","id":"L5"},{"t":0.5,"type":"drip","gain":1},{"t":5.2,"type":"brush","gain":0.5},{"t":10.9,"type":"brush","gain":1,"dur":5},{"t":19.3,"type":"seal","gain":1},{"type":"amb","kind":"paper","t0":0,"t1":31.5}]}
