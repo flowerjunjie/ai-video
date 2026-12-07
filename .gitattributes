@@ -10,3 +10,4 @@ cinematic_src/zhangzhai_hengqu/out/zhangzhai_hengqu_captions_crf24.mp4 filter=lf
 cinematic_src/sunwu_bingfa/out/sunwu_bingfa_captions_crf24.mp4 filter=lfs diff=lfs merge=lfs -text
 # explainroo A线4条口播成片(各8-11MB, 走LFS; 封面PNG小走常规git)
 explainroo_out/*.mp4 filter=lfs diff=lfs merge=lfs -text
+output/lemo_*.mp4 filter=lfs diff=lfs merge=lfs -text

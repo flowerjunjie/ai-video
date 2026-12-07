@@ -18,6 +18,9 @@ output/*
 !output/荀子劝学.mp4
 !output/韩非子法家职场.mp4
 !output/张载横渠四句.mp4
+# Lemo-Opuscar 风格化短片线(第二条风格线): 成片走 LFS + 工程源树
+!output/lemo_*.mp4
+!output/lemo_src/
 publish/*
 !publish/.gitkeep
 metrics/*
