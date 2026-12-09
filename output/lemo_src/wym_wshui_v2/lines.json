@@ -1,107 +1,107 @@
 [
- {
-  "id": "L01",
-  "text": "心外无物, 被引用了五百多年, 却被大多数人听成了一句鸡汤。",
-  "voice": "zm_yunyang",
-  "speed": 0.85,
-  "lang": "cmn"
- },
- {
-  "id": "L02",
-  "text": "可它原本说的, 根本不是心想事成。",
-  "voice": "zm_yunyang",
-  "speed": 0.85,
-  "lang": "cmn"
- },
- {
-  "id": "L03",
-  "text": "这是王阳明最容易被误读的一句话。",
-  "voice": "zm_yunyang",
-  "speed": 0.85,
-  "lang": "cmn"
- },
- {
-  "id": "L04",
-  "text": "他讲过, 你没看花时, 花和你, 一起沉默。",
-  "voice": "zm_yunyang",
-  "speed": 0.85,
-  "lang": "cmn"
- },
- {
-  "id": "L05",
-  "text": "你一看, 花的颜色, 才一下子亮起来。",
-  "voice": "zm_yunyang",
-  "speed": 0.85,
-  "lang": "cmn"
- },
- {
-  "id": "L06",
-  "text": "这话听着玄, 其实是认识论: 你感知不到的, 对你, 就不存在。",
-  "voice": "zm_yunyang",
-  "speed": 0.85,
-  "lang": "cmn"
- },
- {
-  "id": "L07",
-  "text": "意义, 不是世界给你的, 是心建构的。",
-  "voice": "zm_yunyang",
-  "speed": 0.85,
-  "lang": "cmn"
- },
- {
-  "id": "L08",
-  "text": "所以他说心即理——道理不在书里, 在你当下的判断里。",
-  "voice": "zm_yunyang",
-  "speed": 0.85,
-  "lang": "cmn"
- },
- {
-  "id": "L09",
-  "text": "真理不外包给权威, 也不外包给经典。",
-  "voice": "zm_yunyang",
-  "speed": 0.85,
-  "lang": "cmn"
- },
- {
-  "id": "L10",
-  "text": "知行合一, 不是知道了才去做。",
-  "voice": "zm_yunyang",
-  "speed": 0.85,
-  "lang": "cmn"
- },
- {
-  "id": "L11",
-  "text": "是你没做到, 就等于你还没真懂。",
-  "voice": "zm_yunyang",
-  "speed": 0.85,
-  "lang": "cmn"
- },
- {
-  "id": "L12",
-  "text": "最难的不是对抗世界, 是照见自己的私心。",
-  "voice": "zm_yunyang",
-  "speed": 0.85,
-  "lang": "cmn"
- },
- {
-  "id": "L13",
-  "text": "他叫它心中贼——剿匪容易, 剿自己难。",
-  "voice": "zm_yunyang",
-  "speed": 0.85,
-  "lang": "cmn"
- },
- {
-  "id": "L14",
-  "text": "而这一切, 是在龙场绝境里逼出来的学问。",
-  "voice": "zm_yunyang",
-  "speed": 0.85,
-  "lang": "cmn"
- },
- {
-  "id": "L15",
-  "text": "在事上磨练, 才磨得出良知。",
-  "voice": "zm_yunyang",
-  "speed": 0.85,
-  "lang": "cmn"
- }
+  {
+    "id": "L01",
+    "text": "心外无物, 被引用了五百多年, 却被大多数人听成了一句鸡汤。",
+    "voice": "edge:zh-CN-YunxiNeural",
+    "speed": 0.85,
+    "lang": "zh-CN"
+  },
+  {
+    "id": "L02",
+    "text": "可它原本说的, 根本不是心想事成。",
+    "voice": "edge:zh-CN-YunxiNeural",
+    "speed": 0.85,
+    "lang": "zh-CN"
+  },
+  {
+    "id": "L03",
+    "text": "这是王阳明最容易被误读的一句话。",
+    "voice": "edge:zh-CN-YunxiNeural",
+    "speed": 0.85,
+    "lang": "zh-CN"
+  },
+  {
+    "id": "L04",
+    "text": "他讲过, 你没看花时, 花和你, 一起沉默。",
+    "voice": "edge:zh-CN-YunxiNeural",
+    "speed": 0.85,
+    "lang": "zh-CN"
+  },
+  {
+    "id": "L05",
+    "text": "你一看, 花的颜色, 才一下子亮起来。",
+    "voice": "edge:zh-CN-YunxiNeural",
+    "speed": 0.85,
+    "lang": "zh-CN"
+  },
+  {
+    "id": "L06",
+    "text": "这话听着玄, 其实是认识论: 你感知不到的, 对你, 就不存在。",
+    "voice": "edge:zh-CN-YunxiNeural",
+    "speed": 0.85,
+    "lang": "zh-CN"
+  },
+  {
+    "id": "L07",
+    "text": "意义, 不是世界给你的, 是心建构的。",
+    "voice": "edge:zh-CN-YunxiNeural",
+    "speed": 0.85,
+    "lang": "zh-CN"
+  },
+  {
+    "id": "L08",
+    "text": "所以他说心即理——道理不在书里, 在你当下的判断里。",
+    "voice": "edge:zh-CN-YunxiNeural",
+    "speed": 0.85,
+    "lang": "zh-CN"
+  },
+  {
+    "id": "L09",
+    "text": "真理不外包给权威, 也不外包给经典。",
+    "voice": "edge:zh-CN-YunxiNeural",
+    "speed": 0.85,
+    "lang": "zh-CN"
+  },
+  {
+    "id": "L10",
+    "text": "知行合一, 不是知道了才去做。",
+    "voice": "edge:zh-CN-YunxiNeural",
+    "speed": 0.85,
+    "lang": "zh-CN"
+  },
+  {
+    "id": "L11",
+    "text": "是你没做到, 就等于你还没真懂。",
+    "voice": "edge:zh-CN-YunxiNeural",
+    "speed": 0.85,
+    "lang": "zh-CN"
+  },
+  {
+    "id": "L12",
+    "text": "最难的不是对抗世界, 是照见自己的私心。",
+    "voice": "edge:zh-CN-YunxiNeural",
+    "speed": 0.85,
+    "lang": "zh-CN"
+  },
+  {
+    "id": "L13",
+    "text": "他叫它心中贼——剿匪容易, 剿自己难。",
+    "voice": "edge:zh-CN-YunxiNeural",
+    "speed": 0.85,
+    "lang": "zh-CN"
+  },
+  {
+    "id": "L14",
+    "text": "而这一切, 是在龙场绝境里逼出来的学问。",
+    "voice": "edge:zh-CN-YunxiNeural",
+    "speed": 0.85,
+    "lang": "zh-CN"
+  },
+  {
+    "id": "L15",
+    "text": "在事上磨练, 才磨得出良知。",
+    "voice": "edge:zh-CN-YunxiNeural",
+    "speed": 0.85,
+    "lang": "zh-CN"
+  }
 ]
