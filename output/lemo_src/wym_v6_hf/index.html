@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=1080, height=1920"/>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+  <style>
+    @font-face { font-family: "Noto Sans SC"; src: url("assets/fonts/NotoSansSC-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: "Noto Sans SC"; src: url("assets/fonts/NotoSansSC-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+    :root {
+      --bg-0: #070810; --bg-1: #14182b;
+      --ink: #f4f2ec; --ink-dim: #9aa0b4;
+      --accent: #ff5a3c; --accent-2: #ffd166;
+      --card: #1a2036;
+      --font-display: "Noto Sans SC", sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 1080px; height: 1920px; overflow: hidden;
+      background: radial-gradient(120% 80% at 50% 18%, var(--bg-1) 0%, var(--bg-0) 70%);
+      font-family: var(--font-display); color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+    #root { width: 100%; height: 100%; position: relative; }
+
+    .stage {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 0 108px; text-align: center;
+    }
+    .stage.z { background: rgba(10, 12, 22, 0.92); }
+
+    .kick {
+      font-size: 30px; letter-spacing: 0.5em; font-weight: 700; color: var(--accent-2);
+      padding: 12px 30px 12px 38px; border: 2px solid rgba(255,209,102,0.5);
+      border-radius: 999px; margin-bottom: 44px;
+    }
+    .big { font-size: 120px; font-weight: 700; line-height: 1.14; letter-spacing: -0.01em;
+      text-shadow: 0 10px 50px rgba(0,0,0,0.55); }
+    .big.sm { font-size: 92px; }
+    .big.hl { color: var(--accent); }
+    .underline { width: 0; height: 14px; margin: 38px auto 0; border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+
+    .ctag { font-size: 30px; letter-spacing: 0.5em; font-weight: 700; color: var(--accent); margin-bottom: 44px; }
+    .card {
+      width: 100%; max-width: 800px; background: var(--card);
+      border: 1px solid rgba(255,90,60,0.32); border-radius: 40px;
+      padding: 64px 52px; box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+      display: flex; flex-direction: column; gap: 34px;
+    }
+    .card .line { font-size: 52px; font-weight: 700; line-height: 1.38; letter-spacing: -0.01em; }
+    .card .line .em { color: var(--accent-2); font-weight: 700; }
+    .card .line.dim { font-size: 44px; font-weight: 400; color: var(--ink-dim); }
+
+    .hero { font-size: 240px; font-weight: 700; line-height: 1.04; letter-spacing: 0.02em;
+      text-shadow: 0 14px 70px rgba(0,0,0,0.6); }
+    .hero.red { color: var(--accent); }
+    .hero.amber { color: var(--accent-2); }
+    .sub { font-size: 46px; font-weight: 400; color: var(--ink-dim); margin-top: 46px; letter-spacing: 0.04em; }
+
+    .seal { width: 260px; height: 260px; border-radius: 20px; background: rgba(255,90,60,0.14);
+      border: 4px solid var(--accent); display: flex; align-items: center; justify-content: center;
+      margin-bottom: 30px; }
+    .seal span { font-size: 80px; font-weight: 700; color: var(--accent); line-height: 1.1; writing-mode: vertical-rl; }
+
+    .caption {
+      position: absolute; left: 0; right: 0; bottom: 132px; text-align: center;
+      font-size: 46px; font-weight: 700; color: #fff;
+      padding: 0 90px; line-height: 1.4;
+      text-shadow: 0 4px 22px rgba(0,0,0,0.75);
+    }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="60.78" data-width="1080" data-height="1920">
+
+    <!-- L01 冲突钩子 : 0.0–5.26 -->
+    <div id="b01" class="clip stage" data-start="0" data-duration="5.26" data-track-index="0">
+      <div id="b01-k" class="kick">你以为你在思考</div>
+      <div id="b01-t" class="big">其实<span class="hl">记忆</span><br/>在替你答题</div>
+      <div id="b01-u" class="underline"></div>
+    </div>
+
+    <!-- L02 反转 : 5.26–11.516 -->
+    <div id="b02" class="clip stage z" data-start="5.26" data-duration="6.256" data-track-index="1">
+      <div id="b02-t" class="ctag">道理进脑子</div>
+      <div class="card">
+        <div id="b02-a" class="line">你先想到的<br/>是你<span class="em">以前</span>怎么看的它</div>
+      </div>
+    </div>
+
+    <!-- L03 打脸 : 11.516–16.812 -->
+    <div id="b03" class="clip stage z" data-start="11.516" data-duration="5.296" data-track-index="1">
+      <div id="b03-t" class="ctag">以为是新观点</div>
+      <div class="card">
+        <div id="b03-a" class="line">其实是<span class="em">旧框架</span><br/>给的解读</div>
+      </div>
+    </div>
+
+    <!-- L04 点题 : 16.812–19.54 -->
+    <div id="b04" class="clip stage z" data-start="16.812" data-duration="2.728" data-track-index="1">
+      <div id="b04-t" class="hero">心外<br/>无物</div>
+      <div id="b04-u" class="underline"></div>
+    </div>
+
+    <!-- L05 解 : 19.54–24.308 -->
+    <div id="b05" class="clip stage z" data-start="19.54" data-duration="4.768" data-track-index="1">
+      <div class="card">
+        <div id="b05-a" class="line">东西还在外头</div>
+        <div id="b05-b" class="line">但你看它<br/>得穿过<span class="em">你的心</span></div>
+      </div>
+    </div>
+
+    <!-- L06 机制 : 24.308–29.076 -->
+    <div id="b06" class="clip stage z" data-start="24.308" data-duration="4.768" data-track-index="1">
+      <div id="b06-t" class="ctag">心里有预设</div>
+      <div class="card">
+        <div id="b06-a" class="line">看见的<br/>被预设<span class="em">染色</span></div>
+      </div>
+    </div>
+
+    <!-- L07 深化 : 29.076–34.228 -->
+    <div id="b07" class="clip stage z" data-start="29.076" data-duration="5.152" data-track-index="1">
+      <div id="b07-t" class="ctag">以为是客观</div>
+      <div class="card">
+        <div id="b07-a" class="line">其实是脑子里<br/>那个<span class="em">货架</span></div>
+        <div id="b07-b" class="line dim">替你挑的</div>
+      </div>
+    </div>
+
+    <!-- L08 具象(吵架) : 34.228–40.124 -->
+    <div id="b08" class="clip stage z" data-start="34.228" data-duration="5.896" data-track-index="1">
+      <div id="b08-t" class="ctag">你越讲道理</div>
+      <div class="card">
+        <div id="b08-a" class="line">对方越不听</div>
+        <div id="b08-b" class="line">因为你要的是<span class="em">听话</span></div>
+        <div id="b08-c" class="line dim">不是对</div>
+      </div>
+    </div>
+
+    <!-- L09 出处 : 40.124–45.324 -->
+    <div id="b09" class="clip stage z" data-start="40.124" data-duration="5.2" data-track-index="1">
+      <div id="b09-s" class="seal"><span>龙场</span></div>
+      <div id="b09-a" class="line">五百年前,王阳明</div>
+      <div id="b09-b" class="line dim">说的就是这句</div>
+    </div>
+
+    <!-- L10 金句砸脸 : 45.324–49.108 -->
+    <div id="b10" class="clip stage" data-start="45.324" data-duration="3.784" data-track-index="0">
+      <div id="b10-s" class="seal"><span>心中贼</span></div>
+      <div id="b10-t" class="hero red">比山贼难打</div>
+    </div>
+
+    <!-- L11 行动 : 49.108–52.508 -->
+    <div id="b11" class="clip stage z" data-start="49.108" data-duration="3.4" data-track-index="1">
+      <div class="card">
+        <div id="b11-a" class="line">少想<br/>多去看<span class="em">真东西</span></div>
+      </div>
+    </div>
+
+    <!-- L12 裂变CTA : 52.508–57.756 -->
+    <div id="b12" class="clip stage z" data-start="52.508" data-duration="5.248" data-track-index="1">
+      <div id="b12-t" class="big sm">转给你那个<br/><span class="hl">收藏了书</span></div>
+      <div id="b12-b" class="big sm">却从没<span class="hl">翻开</span>的人</div>
+    </div>
+
+    <!-- L13 收尾 : 57.756–60.78 -->
+    <div id="b13" class="clip stage" data-start="57.756" data-duration="3.024" data-track-index="0">
+      <div id="b13-t" class="hero amber">答案</div>
+      <div id="b13-b" class="sub">不在脑子里</div>
+    </div>
+
+    <!-- VOICE (edge-tts YunxiNeural, v6 冲突叙事重写) -->
+    <audio id="vo1"  src="vo_full/vo_L01.wav" data-start="0.30"   data-duration="4.560"></audio>
+    <audio id="vo2"  src="vo_full/vo_L02.wav" data-start="5.26"   data-duration="5.856"></audio>
+    <audio id="vo3"  src="vo_full/vo_L03.wav" data-start="11.516" data-duration="4.896"></audio>
+    <audio id="vo4"  src="vo_full/vo_L04.wav" data-start="16.812" data-duration="2.328"></audio>
+    <audio id="vo5"  src="vo_full/vo_L05.wav" data-start="19.54"  data-duration="4.368"></audio>
+    <audio id="vo6"  src="vo_full/vo_L06.wav" data-start="24.308" data-duration="4.368"></audio>
+    <audio id="vo7"  src="vo_full/vo_L07.wav" data-start="29.076" data-duration="4.752"></audio>
+    <audio id="vo8"  src="vo_full/vo_L08.wav" data-start="34.228" data-duration="5.496"></audio>
+    <audio id="vo9"  src="vo_full/vo_L09.wav" data-start="40.124" data-duration="4.800"></audio>
+    <audio id="vo10" src="vo_full/vo_L10.wav" data-start="45.324" data-duration="3.384"></audio>
+    <audio id="vo11" src="vo_full/vo_L11.wav" data-start="49.108" data-duration="3.000"></audio>
+    <audio id="vo12" src="vo_full/vo_L12.wav" data-start="52.508" data-duration="4.848"></audio>
+    <audio id="vo13" src="vo_full/vo_L13.wav" data-start="57.756" data-duration="2.424"></audio>
+    <!-- BGM 低频垫音, 不盖人声 -->
+    <audio id="bgm" src="bgm_bed.wav" data-start="0" data-duration="60.78"></audio>
+
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const P = "power3.out", P2 = "power2.out";
+    function beat(id, start, dur) {
+      const el = "#b0" + (id < 10 ? "0" : "") + id;
+      tl.from(el + "-k, " + el + "-t", { y: -26, opacity: 0, filter: "blur(6px)", duration: 0.4, ease: P }, start + 0.12);
+      tl.from(el + "-t, " + el + " .hero, " + el + " .big, " + el + " .line, " + el + "-s, " + el + "-b",
+        { y: 34, opacity: 0, filter: "blur(9px)", duration: 0.55, ease: P, stagger: 0.14 }, start + 0.32);
+      tl.from(el + "-u", { width: 0, duration: 0.5, ease: P2 }, start + 0.85);
+      tl.to(el, { opacity: 0, filter: "blur(6px)", duration: 0.35, ease: "power2.in" }, start + dur - 0.35);
+    }
+    beat(1, 0.0, 5.26);
+    beat(2, 5.26, 6.256);
+    beat(3, 11.516, 5.296);
+    beat(4, 16.812, 2.728);
+    beat(5, 19.54, 4.768);
+    beat(6, 24.308, 4.768);
+    beat(7, 29.076, 5.152);
+    beat(8, 34.228, 5.896);
+    beat(9, 40.124, 5.2);
+    beat(10, 45.324, 3.784);
+    beat(11, 49.108, 3.4);
+    beat(12, 52.508, 5.248);
+    beat(13, 57.756, 3.024);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["main"] = tl;
+    tl.seek(0);
+  </script>
+</body>
+</html>
