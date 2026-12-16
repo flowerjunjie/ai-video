@@ -12,3 +12,6 @@ cinematic_src/sunwu_bingfa/out/sunwu_bingfa_captions_crf24.mp4 filter=lfs diff=l
 explainroo_out/*.mp4 filter=lfs diff=lfs merge=lfs -text
 output/lemo_*.mp4 filter=lfs diff=lfs merge=lfs -text
 output/sample_v5_beat1.mp4 filter=lfs diff=lfs merge=lfs -text
+
+# Lemo-Opuscar HF 工程源树 + 全片 LFS
+output/lemo_src/**/*.mp4 filter=lfs diff=lfs merge=lfs -text
