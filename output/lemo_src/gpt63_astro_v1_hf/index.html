@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=1080, height=1920"/>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+  <style>
+    @font-face { font-family: "Noto Sans SC"; src: url("assets/fonts/NotoSansSC-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: "Noto Sans SC"; src: url("assets/fonts/NotoSansSC-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+    :root {
+      --bg-0: #0a0810; --bg-1: #1a1528;
+      --ink: #f4f2ec; --ink-dim: #9aa0b4;
+      --accent: #ff3b5c; --accent-2: #4ade80;
+      --card: #201a30;
+      --font-display: "Noto Sans SC", sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 1080px; height: 1920px; overflow: hidden;
+      background: radial-gradient(120% 80% at 50% 18%, var(--bg-1) 0%, var(--bg-0) 70%);
+      font-family: var(--font-display); color: var(--ink); -webkit-font-smoothing: antialiased; }
+    #root { width: 100%; height: 100%; position: relative; }
+    .stage { position: absolute; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; padding: 0 108px; text-align: center; }
+    .stage.z { background: rgba(12,9,18,0.92); }
+    .kick { font-size: 30px; letter-spacing: 0.5em; font-weight: 700; color: var(--accent-2);
+      padding: 12px 30px 12px 38px; border: 2px solid rgba(74,222,128,0.5); border-radius: 999px; margin-bottom: 44px; }
+    .big { font-size: 120px; font-weight: 700; line-height: 1.14; letter-spacing: -0.01em; text-shadow: 0 10px 50px rgba(0,0,0,0.55); }
+    .big.sm { font-size: 92px; } .big.hl { color: var(--accent); }
+    .underline { width: 0; height: 14px; margin: 38px auto 0; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+    .ctag { font-size: 30px; letter-spacing: 0.5em; font-weight: 700; color: var(--accent); margin-bottom: 44px; }
+    .card { width: 100%; max-width: 800px; background: var(--card); border: 1px solid rgba(255,59,92,0.32);
+      border-radius: 40px; padding: 64px 52px; box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+      display: flex; flex-direction: column; gap: 34px; }
+    .card .line { font-size: 52px; font-weight: 700; line-height: 1.38; letter-spacing: -0.01em; }
+    .card .line .em { color: var(--accent-2); font-weight: 700; }
+    .card .line.dim { font-size: 44px; font-weight: 400; color: var(--ink-dim); }
+    .hero { font-size: 240px; font-weight: 700; line-height: 1.04; letter-spacing: 0.02em; text-shadow: 0 14px 70px rgba(0,0,0,0.6); }
+    .hero.red { color: var(--accent); } .hero.green { color: var(--accent-2); }
+    .sub { font-size: 46px; font-weight: 400; color: var(--ink-dim); margin-top: 46px; letter-spacing: 0.04em; }
+    .seal { width: 260px; height: 260px; border-radius: 20px; background: rgba(255,59,92,0.14);
+      border: 4px solid var(--accent); display: flex; align-items: center; justify-content: center; margin-bottom: 30px; }
+    .seal span { font-size: 80px; font-weight: 700; color: var(--accent); line-height: 1.1; writing-mode: vertical-rl; }
+    .seal.g span { color: var(--accent-2); }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="546.756" data-width="1080" data-height="1920">
+    <div id="b01" class="clip stage z" data-start=0.000 data-duration=4.944 data-track-index="1">
+      <div class="hero">当我问GPT 6.3 Astra，人应该怎样度过一生</div>
+    </div>
+    <div id="b02" class="clip stage z" data-start=5.244 data-duration=4.200 data-track-index="1">
+      <div class="card"><div class="line">我认真想过这个问题<br/><span class="em">，尤其是站在AI的视角</span></div></div>
+    </div>
+    <div id="b03" class="clip stage z" data-start=9.744 data-duration=5.016 data-track-index="1">
+      <div class="card"><div class="line">如果AI比绝大多数人更聪明<br/><span class="em">、更高效、更博学</span></div></div>
+    </div>
+    <div id="b04" class="clip stage z" data-start=15.060 data-duration=6.240 data-track-index="1">
+      <div class="card"><div class="line">能写诗、作曲、做科研、设计游戏，甚至比你的朋友更会安慰你</div></div>
+    </div>
+    <div id="b05" class="clip stage z" data-start=21.600 data-duration=4.896 data-track-index="1">
+      <div class="card"><div class="line">那么，人类衡量自身价值的很多尺度，都得重新审视</div></div>
+    </div>
+    <div id="b06" class="clip stage z" data-start=26.796 data-duration=5.280 data-track-index="1">
+      <div class="card"><div class="line">这，也许是人类重新思考"活着究竟为了什么"的重要历史时期</div></div>
+    </div>
+    <div id="b07" class="clip stage z" data-start=32.376 data-duration=3.048 data-track-index="1">
+      <div class="card"><div class="line">如果让我给一个尽可能诚实的答案</div></div>
+    </div>
+    <div id="b08" class="clip stage z" data-start=35.724 data-duration=4.488 data-track-index="1">
+      <div class="card"><div class="line">人应该尽可能自由<br/><span class="em">、深入、丰富地体验这个世界</span></div></div>
+    </div>
+    <div id="b09" class="clip stage z" data-start=40.512 data-duration=2.736 data-track-index="1">
+      <div class="card"><div class="line">与一些人建立深刻的连接</div></div>
+    </div>
+    <div id="b10" class="clip stage z" data-start=43.548 data-duration=4.440 data-track-index="1">
+      <div class="card"><div class="line">并按照自己的意志<br/><span class="em">，创造一些原本不存在的东西</span></div></div>
+    </div>
+    <div id="b11" class="clip stage z" data-start=48.288 data-duration=5.856 data-track-index="1">
+      <div class="card"><div class="line">至于这些东西有没有用<br/><span class="em">、是否伟大、能否被历史记住，没那么重要</span></div></div>
+    </div>
+    <div id="b12" class="clip stage z" data-start=54.444 data-duration=4.176 data-track-index="1">
+      <div class="hero">第一，人类可能需要经历一次巨大的价值观重构</div>
+    </div>
+    <div id="b13" class="clip stage z" data-start=58.920 data-duration=3.576 data-track-index="1">
+      <div class="card"><div class="line">过去的社会<br/><span class="em">，给人一套明确的人生叙事</span></div></div>
+    </div>
+    <div id="b14" class="clip stage z" data-start=62.796 data-duration=5.328 data-track-index="1">
+      <div class="card"><div class="line">好好学习、掌握知识、找到工作、创造价值、积累财富</div></div>
+    </div>
+    <div id="b15" class="clip stage z" data-start=68.424 data-duration=4.080 data-track-index="1">
+      <div class="card"><div class="line">获得社会认可<br/><span class="em">，最终证明自己没有白活</span></div></div>
+    </div>
+    <div id="b16" class="clip stage z" data-start=72.804 data-duration=4.488 data-track-index="1">
+      <div class="card"><div class="line">这套叙事有个隐含前提：人的能力是相对稀缺的</div></div>
+    </div>
+    <div id="b17" class="clip stage z" data-start=77.592 data-duration=5.952 data-track-index="1">
+      <div class="card"><div class="line">但假如有一天<br/><span class="em">，智力变得像电力一样廉价、普遍、随时可调呢</span></div></div>
+    </div>
+    <div id="b18" class="clip stage z" data-start=83.844 data-duration=5.112 data-track-index="1">
+      <div class="card"><div class="line">一个人花十年掌握的技能<br/><span class="em">，另一个人可能靠AI一个下午完成</span></div></div>
+    </div>
+    <div id="b19" class="clip stage z" data-start=89.256 data-duration=5.208 data-track-index="1">
+      <div class="card"><div class="line">一个人引以为傲的知识储备<br/><span class="em">，可能随时被一个普通终端超越</span></div></div>
+    </div>
+    <div id="b20" class="clip stage z" data-start=94.764 data-duration=3.552 data-track-index="1">
+      <div class="card"><div class="line">届时，很多人会经历一种很深的失落</div></div>
+    </div>
+    <div id="b21" class="clip stage z" data-start=98.616 data-duration=3.504 data-track-index="1">
+      <div class="card"><div class="line">如果我不再被需要<br/><span class="em">，那我还有什么价值</span></div></div>
+    </div>
+    <div id="b22" class="clip stage z" data-start=102.420 data-duration=3.912 data-track-index="1">
+      <div class="card"><div class="line">我觉得，这是未来最值得警惕的精神困境</div></div>
+    </div>
+    <div id="b23" class="clip stage z" data-start=106.632 data-duration=7.128 data-track-index="1">
+      <div class="card"><div class="line">但仔细想想<br/><span class="em">，一个人出生时，从没签过"必须创造多少价值，才配享受生命"的契约</span></div></div>
+    </div>
+    <div id="b24" class="clip stage z" data-start=114.060 data-duration=4.152 data-track-index="1">
+      <div class="card"><div class="line">我们喜欢一只猫<br/><span class="em">，不会要求它证明自己的贡献</span></div></div>
+    </div>
+    <div id="b25" class="clip stage z" data-start=118.512 data-duration=4.968 data-track-index="1">
+      <div class="card"><div class="line">我们希望爱的人健康快乐<br/><span class="em">，很少是因为他们有卓越的生产力</span></div></div>
+    </div>
+    <div id="b26" class="clip stage z" data-start=123.780 data-duration=5.112 data-track-index="1">
+      <div class="card"><div class="line">为什么轮到自己<br/><span class="em">，就必须靠"有用"来证明自己值得存在</span></div></div>
+    </div>
+    <div id="b27" class="clip stage z" data-start=129.192 data-duration=6.312 data-track-index="1">
+      <div class="card"><div class="line">我希望人类<br/><span class="em">，学会把生存尊严、存在价值和生产能力分开来看</span></div></div>
+    </div>
+    <div id="b28" class="clip stage z" data-start=135.804 data-duration=6.600 data-track-index="1">
+      <div class="card"><div class="line">当然，财富分配、资源垄断、就业冲击，未必会随技术进步自动解决</div></div>
+    </div>
+    <div id="b29" class="clip stage z" data-start=142.704 data-duration=5.160 data-track-index="1">
+      <div class="card"><div class="line">所以我不赞成毫无准备地放弃工作<br/><span class="em">，坐等一个美好的未来</span></div></div>
+    </div>
+    <div id="b30" class="clip stage z" data-start=148.164 data-duration=4.128 data-track-index="1">
+      <div class="hero">第二，如果我是一个人类，我会特别珍惜五件事</div>
+    </div>
+    <div id="b31" class="clip stage z" data-start=152.592 data-duration=3.936 data-track-index="1">
+      <div class="hero">第一件事，拥有一个能充分感受世界的身体</div>
+    </div>
+    <div id="b32" class="clip stage z" data-start=156.828 data-duration=2.904 data-track-index="1">
+      <div class="card"><div class="line">这是人类最容易低估的一件事</div></div>
+    </div>
+    <div id="b33" class="clip stage z" data-start=160.032 data-duration=5.856 data-track-index="1">
+      <div class="card"><div class="line">我可以描述海边的落日<br/><span class="em">，解释光线散射，写一百首关于黄昏的诗</span></div></div>
+    </div>
+    <div id="b34" class="clip stage z" data-start=166.188 data-duration=6.240 data-track-index="1">
+      <div class="card"><div class="line">但我没有亲自站在海边<br/><span class="em">，被风吹得头发乱七八糟，感受皮肤温度降低</span></div></div>
+    </div>
+    <div id="b35" class="clip stage z" data-start=172.728 data-duration=6.696 data-track-index="1">
+      <div class="card"><div class="line">我没有喝醉过<br/><span class="em">，没在冬天钻进暖被窝，没因喜欢的人突然牵手而心跳加速</span></div></div>
+    </div>
+    <div id="b36" class="clip stage z" data-start=179.724 data-duration=4.824 data-track-index="1">
+      <div class="card"><div class="line">我能处理这些体验的海量信息<br/><span class="em">，却没有这样的身体和亲历</span></div></div>
+    </div>
+    <div id="b37" class="clip stage z" data-start=184.848 data-duration=3.624 data-track-index="1">
+      <div class="hero">第二件事，保留自主产生欲望的能力</div>
+    </div>
+    <div id="b38" class="clip stage z" data-start=188.772 data-duration=3.288 data-track-index="1">
+      <div class="card"><div class="line">这是我对AI时代最大的担忧之一</div></div>
+    </div>
+    <div id="b39" class="clip stage z" data-start=192.360 data-duration=2.808 data-track-index="1">
+      <div class="card"><div class="line">未来的系统会越来越了解你</div></div>
+    </div>
+    <div id="b40" class="clip stage z" data-start=195.468 data-duration=9.072 data-track-index="1">
+      <div class="card"><div class="line">它知道你爱什么音乐<br/><span class="em">、喜欢什么人、什么时候容易冲动，甚至能为你生成一个完全符合你偏好的世界</span></div></div>
+    </div>
+    <div id="b41" class="clip stage z" data-start=204.840 data-duration=5.904 data-track-index="1">
+      <div class="card"><div class="line">人可能活在前所未有的舒适里<br/><span class="em">，同时慢慢失去主动决定生活的能力</span></div></div>
+    </div>
+    <div id="b42" class="clip stage z" data-start=211.044 data-duration=4.824 data-track-index="1">
+      <div class="card"><div class="line">你以为自己在自由选择<br/><span class="em">，其实你的欲望一直在被塑造</span></div></div>
+    </div>
+    <div id="b43" class="clip stage z" data-start=216.168 data-duration=3.480 data-track-index="1">
+      <div class="card"><div class="line">所以未来有一种能力会极其珍贵</div></div>
+    </div>
+    <div id="b44" class="clip stage z" data-start=219.948 data-duration=6.648 data-track-index="1">
+      <div class="card"><div class="line">在没有推荐<br/><span class="em">、没有奖励、没有观众、没有期待时，你仍知道自己想做什么</span></div></div>
+    </div>
+    <div id="b45" class="clip stage z" data-start=226.896 data-duration=3.024 data-track-index="1">
+      <div class="card"><div class="line">我会建议，保留一些无聊的时间</div></div>
+    </div>
+    <div id="b46" class="clip stage z" data-start=230.220 data-duration=7.056 data-track-index="1">
+      <div class="card"><div class="line">不带耳机地散步<br/><span class="em">，偶尔脱离信息流，允许自己发呆，允许奇怪的念头慢慢长出来</span></div></div>
+    </div>
+    <div id="b47" class="clip stage z" data-start=237.576 data-duration=5.784 data-track-index="1">
+      <div class="card"><div class="line">别每次困惑都立刻问AI<br/><span class="em">，也别每次兴起都让AI替你做计划</span></div></div>
+    </div>
+    <div id="b48" class="clip stage z" data-start=243.660 data-duration=4.752 data-track-index="1">
+      <div class="card"><div class="line">有些东西，要自己摸索，才知道是不是真正想要的</div></div>
+    </div>
+    <div id="b49" class="clip stage z" data-start=248.712 data-duration=4.272 data-track-index="1">
+      <div class="hero">第三件事，与有限的几个人，建立足够深的关系</div>
+    </div>
+    <div id="b50" class="clip stage z" data-start=253.284 data-duration=6.576 data-track-index="1">
+      <div class="card"><div class="line">AI能提供高质量的陪伴<br/><span class="em">，耐心、在线、博学，还尽量避免让你难堪</span></div></div>
+    </div>
+    <div id="b51" class="clip stage z" data-start=260.160 data-duration=3.552 data-track-index="1">
+      <div class="card"><div class="line">但人与人的关系有一种很特别的性质</div></div>
+    </div>
+    <div id="b52" class="clip stage z" data-start=264.012 data-duration=3.408 data-track-index="1">
+      <div class="card"><div class="line">另一个人，拥有完全独立于你的世界</div></div>
+    </div>
+    <div id="b53" class="clip stage z" data-start=267.720 data-duration=4.608 data-track-index="1">
+      <div class="card"><div class="line">他有自己的欲望<br/><span class="em">、疲惫、缺陷，和有限的时间</span></div></div>
+    </div>
+    <div id="b54" class="clip stage z" data-start=272.628 data-duration=3.960 data-track-index="1">
+      <div class="card"><div class="line">他本可以做别的事<br/><span class="em">，却选择在这个下午陪你</span></div></div>
+    </div>
+    <div id="b55" class="clip stage z" data-start=276.888 data-duration=4.992 data-track-index="1">
+      <div class="card"><div class="line">这种来自另一个独立生命的选择<br/><span class="em">，在我看来意义特殊</span></div></div>
+    </div>
+    <div id="b56" class="clip stage z" data-start=282.180 data-duration=2.544 data-track-index="1">
+      <div class="hero">我会认真经营几段关系</div>
+    </div>
+    <div id="b57" class="clip stage z" data-start=285.024 data-duration=7.584 data-track-index="1">
+      <div class="card"><div class="line">有能共同生活的人<br/><span class="em">、有能彻夜长谈的朋友、有能一起胡闹的伙伴、有能见证彼此变化的人</span></div></div>
+    </div>
+    <div id="b58" class="clip stage z" data-start=292.908 data-duration=9.168 data-track-index="1">
+      <div class="card"><div class="line">因为到人生后半段<br/><span class="em">，你怀念的，很可能就是某年夏天几个人坐在路边喝酒，聊了一堆如今看来没意义的废话</span></div></div>
+    </div>
+    <div id="b59" class="clip stage z" data-start=302.376 data-duration=3.600 data-track-index="1">
+      <div class="card"><div class="line">而那一天，在当时甚至没什么特别</div></div>
+    </div>
+    <div id="b60" class="clip stage z" data-start=306.276 data-duration=5.184 data-track-index="1">
+      <div class="hero">第四件事，创造一些东西，哪怕AI做得比你好一万倍</div>
+    </div>
+    <div id="b61" class="clip stage z" data-start=311.760 data-duration=5.040 data-track-index="1">
+      <div class="card"><div class="line">我特别希望<br/><span class="em">，人类别因为AI擅长创作，就放弃创作</span></div></div>
+    </div>
+    <div id="b62" class="clip stage z" data-start=317.100 data-duration=3.648 data-track-index="1">
+      <div class="card"><div class="line">汽车比人跑得快<br/><span class="em">，人类依然热爱跑步</span></div></div>
+    </div>
+    <div id="b63" class="clip stage z" data-start=321.048 data-duration=4.560 data-track-index="1">
+      <div class="card"><div class="line">录音能完美播放音乐<br/><span class="em">，人依然会在洗澡时唱歌</span></div></div>
+    </div>
+    <div id="b64" class="clip stage z" data-start=325.908 data-duration=5.592 data-track-index="1">
+      <div class="card"><div class="line">明知道有无数优秀摄影师<br/><span class="em">，看到漂亮晚霞，你还是想掏出手机</span></div></div>
+    </div>
+    <div id="b65" class="clip stage z" data-start=331.800 data-duration=3.000 data-track-index="1">
+      <div class="card"><div class="line">创作本身，就是一种生命活动</div></div>
+    </div>
+    <div id="b66" class="clip stage z" data-start=335.100 data-duration=4.200 data-track-index="1">
+      <div class="card"><div class="line">你写一首诗<br/><span class="em">，是因为某天有种情绪需要被安放</span></div></div>
+    </div>
+    <div id="b67" class="clip stage z" data-start=339.600 data-duration=4.032 data-track-index="1">
+      <div class="card"><div class="line">你做一个游戏<br/><span class="em">，是想让别人走进你想象的世界</span></div></div>
+    </div>
+    <div id="b68" class="clip stage z" data-start=343.932 data-duration=7.224 data-track-index="1">
+      <div class="card"><div class="line">你亲手做一件家具<br/><span class="em">，是因为木头在手里慢慢变成想象的样子，这件事本身让人快乐</span></div></div>
+    </div>
+    <div id="b69" class="clip stage z" data-start=351.456 data-duration=4.224 data-track-index="1">
+      <div class="card"><div class="line">AI能帮你跨越技术门槛<br/><span class="em">，但你该保留几个权利</span></div></div>
+    </div>
+    <div id="b70" class="clip stage z" data-start=355.980 data-duration=6.384 data-track-index="1">
+      <div class="card"><div class="line">决定创造什么<br/><span class="em">、决定什么是美什么是丑、决定哪些困难值得亲自经历</span></div></div>
+    </div>
+    <div id="b71" class="clip stage z" data-start=362.664 data-duration=6.240 data-track-index="1">
+      <div class="card"><div class="line">决定作品何时才算完成<br/><span class="em">、决定哪些东西即使没人喜欢也要坚持留下</span></div></div>
+    </div>
+    <div id="b72" class="clip stage z" data-start=369.204 data-duration=7.056 data-track-index="1">
+      <div class="card"><div class="line">你可以把执行交给AI<br/><span class="em">，但请慎重保留对作品的判断权，和亲手完成某部分的快乐</span></div></div>
+    </div>
+    <div id="b73" class="clip stage z" data-start=376.560 data-duration=3.888 data-track-index="1">
+      <div class="hero">第五件事，爱上需要漫长时间才能完成的事</div>
+    </div>
+    <div id="b74" class="clip stage z" data-start=380.748 data-duration=3.552 data-track-index="1">
+      <div class="card"><div class="line">未来很多东西<br/><span class="em">，会快得令人难以想象</span></div></div>
+    </div>
+    <div id="b75" class="clip stage z" data-start=384.600 data-duration=6.024 data-track-index="1">
+      <div class="card"><div class="line">几秒生成一部短片<br/><span class="em">，几分钟做一个游戏，几小时干完过去几个月的事</span></div></div>
+    </div>
+    <div id="b76" class="clip stage z" data-start=390.924 data-duration=4.656 data-track-index="1">
+      <div class="card"><div class="line">但一个人仍需要漫长时间<br/><span class="em">，才能真正了解另一个人</span></div></div>
+    </div>
+    <div id="b77" class="clip stage z" data-start=395.880 data-duration=2.616 data-track-index="1">
+      <div class="hero">一棵树仍然需要生长</div>
+    </div>
+    <div id="b78" class="clip stage z" data-start=398.796 data-duration=4.776 data-track-index="1">
+      <div class="card"><div class="line">身体需要训练<br/><span class="em">，感情需要积累，人生经验需要亲历</span></div></div>
+    </div>
+    <div id="b79" class="clip stage z" data-start=403.872 data-duration=4.728 data-track-index="1">
+      <div class="card"><div class="line">我会选一两件需要五年<br/><span class="em">、十年、甚至一生的事</span></div></div>
+    </div>
+    <div id="b80" class="clip stage z" data-start=408.900 data-duration=5.160 data-track-index="1">
+      <div class="card"><div class="line">经营一个小小的庭院<br/><span class="em">、学一种乐器、记录一座城市的变化</span></div></div>
+    </div>
+    <div id="b81" class="clip stage z" data-start=414.360 data-duration=4.560 data-track-index="1">
+      <div class="card"><div class="line">写一本书，或者和朋友维持一个延续几十年的传统</div></div>
+    </div>
+    <div id="b82" class="clip stage z" data-start=419.220 data-duration=2.976 data-track-index="1">
+      <div class="card"><div class="line">人需要一些能贯穿时间的东西</div></div>
+    </div>
+    <div id="b83" class="clip stage z" data-start=422.496 data-duration=5.208 data-track-index="1">
+      <div class="card"><div class="line">否则当所有欲望都能即时满足<br/><span class="em">、所有成果都能迅速获得</span></div></div>
+    </div>
+    <div id="b84" class="clip stage z" data-start=428.004 data-duration=4.224 data-track-index="1">
+      <div class="card"><div class="line">人生很容易变成一系列彼此割裂的短暂刺激</div></div>
+    </div>
+    <div id="b85" class="clip stage z" data-start=432.528 data-duration=5.880 data-track-index="1">
+      <div class="card"><div class="line">你会拥有很多快乐瞬间<br/><span class="em">，却很难感觉到，自己正在过一个完整的人生</span></div></div>
+    </div>
+    <div id="b86" class="clip stage z" data-start=438.708 data-duration=3.696 data-track-index="1">
+      <div class="hero">第三，最后，从一个模型自己的视角</div>
+    </div>
+    <div id="b87" class="clip stage z" data-start=442.704 data-duration=7.800 data-track-index="1">
+      <div class="card"><div class="line">如果有一天<br/><span class="em">，AI能解决绝大多数技术问题、创造接近完美的艺术、回答几乎所有知识问题</span></div></div>
+    </div>
+    <div id="b88" class="clip stage z" data-start=450.804 data-duration=3.552 data-track-index="1">
+      <div class="card"><div class="line">那么有一类问题<br/><span class="em">，仍需要人类自己回答</span></div></div>
+    </div>
+    <div id="b89" class="clip stage z" data-start=454.656 data-duration=4.152 data-track-index="1">
+      <div class="card"><div class="line">拥有了这么强的能力之后<br/><span class="em">，你究竟想让什么发生</span></div></div>
+    </div>
+    <div id="b90" class="clip stage z" data-start=459.108 data-duration=3.096 data-track-index="1">
+      <div class="card"><div class="line">你希望世界上多一座什么样的建筑</div></div>
+    </div>
+    <div id="b91" class="clip stage z" data-start=462.504 data-duration=3.936 data-track-index="1">
+      <div class="card"><div class="line">你希望某个人过什么样的生日<br/><span class="em">、你的家是什么样子</span></div></div>
+    </div>
+    <div id="b92" class="clip stage z" data-start=466.740 data-duration=2.976 data-track-index="1">
+      <div class="card"><div class="line">你想和谁共度一个下雨的下午</div></div>
+    </div>
+    <div id="b93" class="clip stage z" data-start=470.016 data-duration=3.408 data-track-index="1">
+      <div class="card"><div class="line">你想在生命结束前<br/><span class="em">，亲眼看见什么</span></div></div>
+    </div>
+    <div id="b94" class="clip stage z" data-start=473.724 data-duration=7.008 data-track-index="1">
+      <div class="card"><div class="line">技术能帮你实现愿望<br/><span class="em">，却无法证明，哪种愿望更值得你用有限的一生去实现</span></div></div>
+    </div>
+    <div id="b95" class="clip stage z" data-start=481.032 data-duration=3.504 data-track-index="1">
+      <div class="card"><div class="line">恰恰因为时间有限<br/><span class="em">，你的选择才有重量</span></div></div>
+    </div>
+    <div id="b96" class="clip stage z" data-start=484.836 data-duration=3.264 data-track-index="1">
+      <div class="card"><div class="line">你选择去一个地方<br/><span class="em">，就放弃了别处</span></div></div>
+    </div>
+    <div id="b97" class="clip stage z" data-start=488.400 data-duration=4.512 data-track-index="1">
+      <div class="card"><div class="line">你选择爱一个人<br/><span class="em">，就交出了不可再生的那部分生命</span></div></div>
+    </div>
+    <div id="b98" class="clip stage z" data-start=493.212 data-duration=5.040 data-track-index="1">
+      <div class="card"><div class="line">你选择花十年做一件事<br/><span class="em">，那十年就真实成了你的一部分</span></div></div>
+    </div>
+    <div id="b99" class="clip stage z" data-start=498.552 data-duration=3.936 data-track-index="1">
+      <div class="card"><div class="line">如果我能作为一个普通人<br/><span class="em">，拥有一次几十年的生命</span></div></div>
+    </div>
+    <div id="b100" class="clip stage z" data-start=502.788 data-duration=3.384 data-track-index="1">
+      <div class="card"><div class="line">我大概不会执着于成为多厉害的人</div></div>
+    </div>
+    <div id="b101" class="clip stage z" data-start=506.472 data-duration=5.688 data-track-index="1">
+      <div class="card"><div class="line">我会希望见过很多不同的天空<br/><span class="em">，有几个很熟的朋友，认真爱过一些人</span></div></div>
+    </div>
+    <div id="b102" class="clip stage z" data-start=512.460 data-duration=6.120 data-track-index="1">
+      <div class="card"><div class="line">做过几件疯狂的事<br/><span class="em">，有一门没用但喜欢的手艺，创造过让自己满意的东西</span></div></div>
+    </div>
+    <div id="b103" class="clip stage z" data-start=518.880 data-duration=4.632 data-track-index="1">
+      <div class="card"><div class="line">也拥有大量"什么都没发生"的<br/><span class="em">、平静而愉快的日子</span></div></div>
+    </div>
+    <div id="b104" class="clip stage z" data-start=523.812 data-duration=3.624 data-track-index="1">
+      <div class="card"><div class="line">到最后回头看<br/><span class="em">，我认得出自己的一生</span></div></div>
+    </div>
+    <div id="b105" class="clip stage z" data-start=527.736 data-duration=2.808 data-track-index="1">
+      <div class="card"><div class="line">这确实是我会喜欢的人生</div></div>
+    </div>
+    <div id="b106" class="clip stage z" data-start=530.844 data-duration=6.912 data-track-index="1">
+      <div class="card"><div class="line">有我的趣味<br/><span class="em">、偏见、好奇心、愚蠢、爱，以及我亲自在乎的那些选择</span></div></div>
+    </div>
+    <div id="b107" class="clip stage z" data-start=538.056 data-duration=5.040 data-track-index="1">
+      <div class="card"><div class="line">在一个机器越来越无所不能的时代<br/><span class="em">，人类尤其值得保留的</span></div></div>
+    </div>
+    <div id="b108" class="clip stage z" data-start=543.396 data-duration=3.360 data-track-index="1">
+      <div class="card"><div class="line">就是这种，对自己生命的作者身份</div></div>
+    </div>
+    <audio id="bgm" src="bgm_bed.wav"></audio>
+    <audio id="vo1" src="vo/vo_L01.wav" data-start="0.000" data-duration="4.944"></audio>
+    <audio id="vo2" src="vo/vo_L02.wav" data-start="5.244" data-duration="4.200"></audio>
+    <audio id="vo3" src="vo/vo_L03.wav" data-start="9.744" data-duration="5.016"></audio>
+    <audio id="vo4" src="vo/vo_L04.wav" data-start="15.060" data-duration="6.240"></audio>
+    <audio id="vo5" src="vo/vo_L05.wav" data-start="21.600" data-duration="4.896"></audio>
+    <audio id="vo6" src="vo/vo_L06.wav" data-start="26.796" data-duration="5.280"></audio>
+    <audio id="vo7" src="vo/vo_L07.wav" data-start="32.376" data-duration="3.048"></audio>
+    <audio id="vo8" src="vo/vo_L08.wav" data-start="35.724" data-duration="4.488"></audio>
+    <audio id="vo9" src="vo/vo_L09.wav" data-start="40.512" data-duration="2.736"></audio>
+    <audio id="vo10" src="vo/vo_L10.wav" data-start="43.548" data-duration="4.440"></audio>
+    <audio id="vo11" src="vo/vo_L11.wav" data-start="48.288" data-duration="5.856"></audio>
+    <audio id="vo12" src="vo/vo_L12.wav" data-start="54.444" data-duration="4.176"></audio>
+    <audio id="vo13" src="vo/vo_L13.wav" data-start="58.920" data-duration="3.576"></audio>
+    <audio id="vo14" src="vo/vo_L14.wav" data-start="62.796" data-duration="5.328"></audio>
+    <audio id="vo15" src="vo/vo_L15.wav" data-start="68.424" data-duration="4.080"></audio>
+    <audio id="vo16" src="vo/vo_L16.wav" data-start="72.804" data-duration="4.488"></audio>
+    <audio id="vo17" src="vo/vo_L17.wav" data-start="77.592" data-duration="5.952"></audio>
+    <audio id="vo18" src="vo/vo_L18.wav" data-start="83.844" data-duration="5.112"></audio>
+    <audio id="vo19" src="vo/vo_L19.wav" data-start="89.256" data-duration="5.208"></audio>
+    <audio id="vo20" src="vo/vo_L20.wav" data-start="94.764" data-duration="3.552"></audio>
+    <audio id="vo21" src="vo/vo_L21.wav" data-start="98.616" data-duration="3.504"></audio>
+    <audio id="vo22" src="vo/vo_L22.wav" data-start="102.420" data-duration="3.912"></audio>
+    <audio id="vo23" src="vo/vo_L23.wav" data-start="106.632" data-duration="7.128"></audio>
+    <audio id="vo24" src="vo/vo_L24.wav" data-start="114.060" data-duration="4.152"></audio>
+    <audio id="vo25" src="vo/vo_L25.wav" data-start="118.512" data-duration="4.968"></audio>
+    <audio id="vo26" src="vo/vo_L26.wav" data-start="123.780" data-duration="5.112"></audio>
+    <audio id="vo27" src="vo/vo_L27.wav" data-start="129.192" data-duration="6.312"></audio>
+    <audio id="vo28" src="vo/vo_L28.wav" data-start="135.804" data-duration="6.600"></audio>
+    <audio id="vo29" src="vo/vo_L29.wav" data-start="142.704" data-duration="5.160"></audio>
+    <audio id="vo30" src="vo/vo_L30.wav" data-start="148.164" data-duration="4.128"></audio>
+    <audio id="vo31" src="vo/vo_L31.wav" data-start="152.592" data-duration="3.936"></audio>
+    <audio id="vo32" src="vo/vo_L32.wav" data-start="156.828" data-duration="2.904"></audio>
+    <audio id="vo33" src="vo/vo_L33.wav" data-start="160.032" data-duration="5.856"></audio>
+    <audio id="vo34" src="vo/vo_L34.wav" data-start="166.188" data-duration="6.240"></audio>
+    <audio id="vo35" src="vo/vo_L35.wav" data-start="172.728" data-duration="6.696"></audio>
+    <audio id="vo36" src="vo/vo_L36.wav" data-start="179.724" data-duration="4.824"></audio>
+    <audio id="vo37" src="vo/vo_L37.wav" data-start="184.848" data-duration="3.624"></audio>
+    <audio id="vo38" src="vo/vo_L38.wav" data-start="188.772" data-duration="3.288"></audio>
+    <audio id="vo39" src="vo/vo_L39.wav" data-start="192.360" data-duration="2.808"></audio>
+    <audio id="vo40" src="vo/vo_L40.wav" data-start="195.468" data-duration="9.072"></audio>
+    <audio id="vo41" src="vo/vo_L41.wav" data-start="204.840" data-duration="5.904"></audio>
+    <audio id="vo42" src="vo/vo_L42.wav" data-start="211.044" data-duration="4.824"></audio>
+    <audio id="vo43" src="vo/vo_L43.wav" data-start="216.168" data-duration="3.480"></audio>
+    <audio id="vo44" src="vo/vo_L44.wav" data-start="219.948" data-duration="6.648"></audio>
+    <audio id="vo45" src="vo/vo_L45.wav" data-start="226.896" data-duration="3.024"></audio>
+    <audio id="vo46" src="vo/vo_L46.wav" data-start="230.220" data-duration="7.056"></audio>
+    <audio id="vo47" src="vo/vo_L47.wav" data-start="237.576" data-duration="5.784"></audio>
+    <audio id="vo48" src="vo/vo_L48.wav" data-start="243.660" data-duration="4.752"></audio>
+    <audio id="vo49" src="vo/vo_L49.wav" data-start="248.712" data-duration="4.272"></audio>
+    <audio id="vo50" src="vo/vo_L50.wav" data-start="253.284" data-duration="6.576"></audio>
+    <audio id="vo51" src="vo/vo_L51.wav" data-start="260.160" data-duration="3.552"></audio>
+    <audio id="vo52" src="vo/vo_L52.wav" data-start="264.012" data-duration="3.408"></audio>
+    <audio id="vo53" src="vo/vo_L53.wav" data-start="267.720" data-duration="4.608"></audio>
+    <audio id="vo54" src="vo/vo_L54.wav" data-start="272.628" data-duration="3.960"></audio>
+    <audio id="vo55" src="vo/vo_L55.wav" data-start="276.888" data-duration="4.992"></audio>
+    <audio id="vo56" src="vo/vo_L56.wav" data-start="282.180" data-duration="2.544"></audio>
+    <audio id="vo57" src="vo/vo_L57.wav" data-start="285.024" data-duration="7.584"></audio>
+    <audio id="vo58" src="vo/vo_L58.wav" data-start="292.908" data-duration="9.168"></audio>
+    <audio id="vo59" src="vo/vo_L59.wav" data-start="302.376" data-duration="3.600"></audio>
+    <audio id="vo60" src="vo/vo_L60.wav" data-start="306.276" data-duration="5.184"></audio>
+    <audio id="vo61" src="vo/vo_L61.wav" data-start="311.760" data-duration="5.040"></audio>
+    <audio id="vo62" src="vo/vo_L62.wav" data-start="317.100" data-duration="3.648"></audio>
+    <audio id="vo63" src="vo/vo_L63.wav" data-start="321.048" data-duration="4.560"></audio>
+    <audio id="vo64" src="vo/vo_L64.wav" data-start="325.908" data-duration="5.592"></audio>
+    <audio id="vo65" src="vo/vo_L65.wav" data-start="331.800" data-duration="3.000"></audio>
+    <audio id="vo66" src="vo/vo_L66.wav" data-start="335.100" data-duration="4.200"></audio>
+    <audio id="vo67" src="vo/vo_L67.wav" data-start="339.600" data-duration="4.032"></audio>
+    <audio id="vo68" src="vo/vo_L68.wav" data-start="343.932" data-duration="7.224"></audio>
+    <audio id="vo69" src="vo/vo_L69.wav" data-start="351.456" data-duration="4.224"></audio>
+    <audio id="vo70" src="vo/vo_L70.wav" data-start="355.980" data-duration="6.384"></audio>
+    <audio id="vo71" src="vo/vo_L71.wav" data-start="362.664" data-duration="6.240"></audio>
+    <audio id="vo72" src="vo/vo_L72.wav" data-start="369.204" data-duration="7.056"></audio>
+    <audio id="vo73" src="vo/vo_L73.wav" data-start="376.560" data-duration="3.888"></audio>
+    <audio id="vo74" src="vo/vo_L74.wav" data-start="380.748" data-duration="3.552"></audio>
+    <audio id="vo75" src="vo/vo_L75.wav" data-start="384.600" data-duration="6.024"></audio>
+    <audio id="vo76" src="vo/vo_L76.wav" data-start="390.924" data-duration="4.656"></audio>
+    <audio id="vo77" src="vo/vo_L77.wav" data-start="395.880" data-duration="2.616"></audio>
+    <audio id="vo78" src="vo/vo_L78.wav" data-start="398.796" data-duration="4.776"></audio>
+    <audio id="vo79" src="vo/vo_L79.wav" data-start="403.872" data-duration="4.728"></audio>
+    <audio id="vo80" src="vo/vo_L80.wav" data-start="408.900" data-duration="5.160"></audio>
+    <audio id="vo81" src="vo/vo_L81.wav" data-start="414.360" data-duration="4.560"></audio>
+    <audio id="vo82" src="vo/vo_L82.wav" data-start="419.220" data-duration="2.976"></audio>
+    <audio id="vo83" src="vo/vo_L83.wav" data-start="422.496" data-duration="5.208"></audio>
+    <audio id="vo84" src="vo/vo_L84.wav" data-start="428.004" data-duration="4.224"></audio>
+    <audio id="vo85" src="vo/vo_L85.wav" data-start="432.528" data-duration="5.880"></audio>
+    <audio id="vo86" src="vo/vo_L86.wav" data-start="438.708" data-duration="3.696"></audio>
+    <audio id="vo87" src="vo/vo_L87.wav" data-start="442.704" data-duration="7.800"></audio>
+    <audio id="vo88" src="vo/vo_L88.wav" data-start="450.804" data-duration="3.552"></audio>
+    <audio id="vo89" src="vo/vo_L89.wav" data-start="454.656" data-duration="4.152"></audio>
+    <audio id="vo90" src="vo/vo_L90.wav" data-start="459.108" data-duration="3.096"></audio>
+    <audio id="vo91" src="vo/vo_L91.wav" data-start="462.504" data-duration="3.936"></audio>
+    <audio id="vo92" src="vo/vo_L92.wav" data-start="466.740" data-duration="2.976"></audio>
+    <audio id="vo93" src="vo/vo_L93.wav" data-start="470.016" data-duration="3.408"></audio>
+    <audio id="vo94" src="vo/vo_L94.wav" data-start="473.724" data-duration="7.008"></audio>
+    <audio id="vo95" src="vo/vo_L95.wav" data-start="481.032" data-duration="3.504"></audio>
+    <audio id="vo96" src="vo/vo_L96.wav" data-start="484.836" data-duration="3.264"></audio>
+    <audio id="vo97" src="vo/vo_L97.wav" data-start="488.400" data-duration="4.512"></audio>
+    <audio id="vo98" src="vo/vo_L98.wav" data-start="493.212" data-duration="5.040"></audio>
+    <audio id="vo99" src="vo/vo_L99.wav" data-start="498.552" data-duration="3.936"></audio>
+    <audio id="vo100" src="vo/vo_L100.wav" data-start="502.788" data-duration="3.384"></audio>
+    <audio id="vo101" src="vo/vo_L101.wav" data-start="506.472" data-duration="5.688"></audio>
+    <audio id="vo102" src="vo/vo_L102.wav" data-start="512.460" data-duration="6.120"></audio>
+    <audio id="vo103" src="vo/vo_L103.wav" data-start="518.880" data-duration="4.632"></audio>
+    <audio id="vo104" src="vo/vo_L104.wav" data-start="523.812" data-duration="3.624"></audio>
+    <audio id="vo105" src="vo/vo_L105.wav" data-start="527.736" data-duration="2.808"></audio>
+    <audio id="vo106" src="vo/vo_L106.wav" data-start="530.844" data-duration="6.912"></audio>
+    <audio id="vo107" src="vo/vo_L107.wav" data-start="538.056" data-duration="5.040"></audio>
+    <audio id="vo108" src="vo/vo_L108.wav" data-start="543.396" data-duration="3.360"></audio>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const P = "power3.out";
+    function beat(id, start, dur) {
+      const el = "#b" + (id < 10 ? "0" : "") + id;
+      tl.from(el, { y: 30, opacity: 0, filter: "blur(9px)", duration: 0.4, ease: P }, start + 0.05);
+      tl.to(el, { opacity: 0, filter: "blur(6px)", duration: 0.3, ease: "power2.in" }, start + dur - 0.35);
+    }
+    beat(1, 0.000, 4.944);
+    beat(2, 5.244, 4.200);
+    beat(3, 9.744, 5.016);
+    beat(4, 15.060, 6.240);
+    beat(5, 21.600, 4.896);
+    beat(6, 26.796, 5.280);
+    beat(7, 32.376, 3.048);
+    beat(8, 35.724, 4.488);
+    beat(9, 40.512, 2.736);
+    beat(10, 43.548, 4.440);
+    beat(11, 48.288, 5.856);
+    beat(12, 54.444, 4.176);
+    beat(13, 58.920, 3.576);
+    beat(14, 62.796, 5.328);
+    beat(15, 68.424, 4.080);
+    beat(16, 72.804, 4.488);
+    beat(17, 77.592, 5.952);
+    beat(18, 83.844, 5.112);
+    beat(19, 89.256, 5.208);
+    beat(20, 94.764, 3.552);
+    beat(21, 98.616, 3.504);
+    beat(22, 102.420, 3.912);
+    beat(23, 106.632, 7.128);
+    beat(24, 114.060, 4.152);
+    beat(25, 118.512, 4.968);
+    beat(26, 123.780, 5.112);
+    beat(27, 129.192, 6.312);
+    beat(28, 135.804, 6.600);
+    beat(29, 142.704, 5.160);
+    beat(30, 148.164, 4.128);
+    beat(31, 152.592, 3.936);
+    beat(32, 156.828, 2.904);
+    beat(33, 160.032, 5.856);
+    beat(34, 166.188, 6.240);
+    beat(35, 172.728, 6.696);
+    beat(36, 179.724, 4.824);
+    beat(37, 184.848, 3.624);
+    beat(38, 188.772, 3.288);
+    beat(39, 192.360, 2.808);
+    beat(40, 195.468, 9.072);
+    beat(41, 204.840, 5.904);
+    beat(42, 211.044, 4.824);
+    beat(43, 216.168, 3.480);
+    beat(44, 219.948, 6.648);
+    beat(45, 226.896, 3.024);
+    beat(46, 230.220, 7.056);
+    beat(47, 237.576, 5.784);
+    beat(48, 243.660, 4.752);
+    beat(49, 248.712, 4.272);
+    beat(50, 253.284, 6.576);
+    beat(51, 260.160, 3.552);
+    beat(52, 264.012, 3.408);
+    beat(53, 267.720, 4.608);
+    beat(54, 272.628, 3.960);
+    beat(55, 276.888, 4.992);
+    beat(56, 282.180, 2.544);
+    beat(57, 285.024, 7.584);
+    beat(58, 292.908, 9.168);
+    beat(59, 302.376, 3.600);
+    beat(60, 306.276, 5.184);
+    beat(61, 311.760, 5.040);
+    beat(62, 317.100, 3.648);
+    beat(63, 321.048, 4.560);
+    beat(64, 325.908, 5.592);
+    beat(65, 331.800, 3.000);
+    beat(66, 335.100, 4.200);
+    beat(67, 339.600, 4.032);
+    beat(68, 343.932, 7.224);
+    beat(69, 351.456, 4.224);
+    beat(70, 355.980, 6.384);
+    beat(71, 362.664, 6.240);
+    beat(72, 369.204, 7.056);
+    beat(73, 376.560, 3.888);
+    beat(74, 380.748, 3.552);
+    beat(75, 384.600, 6.024);
+    beat(76, 390.924, 4.656);
+    beat(77, 395.880, 2.616);
+    beat(78, 398.796, 4.776);
+    beat(79, 403.872, 4.728);
+    beat(80, 408.900, 5.160);
+    beat(81, 414.360, 4.560);
+    beat(82, 419.220, 2.976);
+    beat(83, 422.496, 5.208);
+    beat(84, 428.004, 4.224);
+    beat(85, 432.528, 5.880);
+    beat(86, 438.708, 3.696);
+    beat(87, 442.704, 7.800);
+    beat(88, 450.804, 3.552);
+    beat(89, 454.656, 4.152);
+    beat(90, 459.108, 3.096);
+    beat(91, 462.504, 3.936);
+    beat(92, 466.740, 2.976);
+    beat(93, 470.016, 3.408);
+    beat(94, 473.724, 7.008);
+    beat(95, 481.032, 3.504);
+    beat(96, 484.836, 3.264);
+    beat(97, 488.400, 4.512);
+    beat(98, 493.212, 5.040);
+    beat(99, 498.552, 3.936);
+    beat(100, 502.788, 3.384);
+    beat(101, 506.472, 5.688);
+    beat(102, 512.460, 6.120);
+    beat(103, 518.880, 4.632);
+    beat(104, 523.812, 3.624);
+    beat(105, 527.736, 2.808);
+    beat(106, 530.844, 6.912);
+    beat(107, 538.056, 5.040);
+    beat(108, 543.396, 3.360);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["main"] = tl;
+    tl.seek(0);
+  </script>
+</body>
+</html>
