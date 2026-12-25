@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=1080, height=1920"/>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+  <style>
+    @font-face { font-family: "Noto Sans SC"; src: url("assets/fonts/NotoSansSC-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: "Noto Sans SC"; src: url("assets/fonts/NotoSansSC-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+    :root {
+      --bg-0: #0a0810; --bg-1: #1a1528;
+      --ink: #f4f2ec; --ink-dim: #9aa0b4;
+      --accent: #ff3b5c; --accent-2: #4ade80;
+      --card: #201a30;
+      --font-display: "Noto Sans SC", sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 1080px; height: 1920px; overflow: hidden;
+      background: radial-gradient(120% 80% at 50% 18%, var(--bg-1) 0%, var(--bg-0) 70%);
+      font-family: var(--font-display); color: var(--ink); -webkit-font-smoothing: antialiased; }
+    #root { width: 100%; height: 100%; position: relative; }
+    .stage { position: absolute; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; padding: 0 108px; text-align: center; }
+    .stage.z { background: rgba(12,9,18,0.92); }
+    .kick { font-size: 30px; letter-spacing: 0.5em; font-weight: 700; color: var(--accent-2);
+      padding: 12px 30px 12px 38px; border: 2px solid rgba(74,222,128,0.5); border-radius: 999px; margin-bottom: 44px; }
+    .big { font-size: 120px; font-weight: 700; line-height: 1.14; letter-spacing: -0.01em; text-shadow: 0 10px 50px rgba(0,0,0,0.55); }
+    .big.sm { font-size: 92px; } .big.hl { color: var(--accent); }
+    .underline { width: 0; height: 14px; margin: 38px auto 0; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+    .ctag { font-size: 30px; letter-spacing: 0.5em; font-weight: 700; color: var(--accent); margin-bottom: 44px; }
+    .card { width: 100%; max-width: 800px; background: var(--card); border: 1px solid rgba(255,59,92,0.32);
+      border-radius: 40px; padding: 64px 52px; box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+      display: flex; flex-direction: column; gap: 34px; }
+    .card .line { font-size: 52px; font-weight: 700; line-height: 1.38; letter-spacing: -0.01em; }
+    .card .line .em { color: var(--accent-2); font-weight: 700; }
+    .card .line.dim { font-size: 44px; font-weight: 400; color: var(--ink-dim); }
+    .hero { font-size: 240px; font-weight: 700; line-height: 1.04; letter-spacing: 0.02em; text-shadow: 0 14px 70px rgba(0,0,0,0.6); }
+    .hero.red { color: var(--accent); } .hero.green { color: var(--accent-2); }
+    .sub { font-size: 46px; font-weight: 400; color: var(--ink-dim); margin-top: 46px; letter-spacing: 0.04em; }
+    .seal { width: 260px; height: 260px; border-radius: 20px; background: rgba(255,59,92,0.14);
+      border: 4px solid var(--accent); display: flex; align-items: center; justify-content: center; margin-bottom: 30px; }
+    .seal span { font-size: 80px; font-weight: 700; color: var(--accent); line-height: 1.1; writing-mode: vertical-rl; }
+    .seal.g span { color: var(--accent-2); }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="142.932" data-width="1080" data-height="1920">
+    <div id="b01" class="clip stage z" data-start=0.000 data-duration=2.664 data-track-index="1">
+      <div class="hero">强者六条清醒准则</div>
+    </div>
+    <div id="b02" class="clip stage z" data-start=2.964 data-duration=3.624 data-track-index="1">
+      <div class="hero">一，强者逻辑：聚焦核心，不瞎忙</div>
+    </div>
+    <div id="b03" class="clip stage z" data-start=6.888 data-duration=4.320 data-track-index="1">
+      <div class="card"><div class="line">强者只做三件事：搞钱<br/><span class="em">、健身、补认知</span></div></div>
+    </div>
+    <div id="b04" class="clip stage z" data-start=11.508 data-duration=5.112 data-track-index="1">
+      <div class="card"><div class="line">书只读三类<br/><span class="em">，历史明规律，商道学方法，哲学修心态</span></div></div>
+    </div>
+    <div id="b05" class="clip stage z" data-start=16.920 data-duration=4.440 data-track-index="1">
+      <div class="card"><div class="line">人只交三种<br/><span class="em">，有本事的，有想法的，能落地的</span></div></div>
+    </div>
+    <div id="b06" class="clip stage z" data-start=21.660 data-duration=4.320 data-track-index="1">
+      <div class="card"><div class="line">内容只看三类<br/><span class="em">，拓视野，增阅历，破思维</span></div></div>
+    </div>
+    <div id="b07" class="clip stage z" data-start=26.280 data-duration=3.624 data-track-index="1">
+      <div class="hero">二，人性真相：清醒识人，不内耗</div>
+    </div>
+    <div id="b08" class="clip stage z" data-start=30.204 data-duration=3.456 data-track-index="1">
+      <div class="card"><div class="line">能置你于死地的<br/><span class="em">，往往是最懂你的人</span></div></div>
+    </div>
+    <div id="b09" class="clip stage z" data-start=33.960 data-duration=3.264 data-track-index="1">
+      <div class="card"><div class="line">你说了多少秘密<br/><span class="em">，就埋了多少隐患</span></div></div>
+    </div>
+    <div id="b10" class="clip stage z" data-start=37.524 data-duration=3.288 data-track-index="1">
+      <div class="card"><div class="line">成年人最蠢的事<br/><span class="em">，就是轻易交心</span></div></div>
+    </div>
+    <div id="b11" class="clip stage z" data-start=41.112 data-duration=3.792 data-track-index="1">
+      <div class="card"><div class="line">别跟谁靠太近<br/><span class="em">，反目往往就在瞬间</span></div></div>
+    </div>
+    <div id="b12" class="clip stage z" data-start=45.204 data-duration=3.576 data-track-index="1">
+      <div class="card"><div class="line">富人重利益<br/><span class="em">，穷人重感情与面子</span></div></div>
+    </div>
+    <div id="b13" class="clip stage z" data-start=49.080 data-duration=3.168 data-track-index="1">
+      <div class="card"><div class="line">在你没有价值时<br/><span class="em">，你的好一文不值</span></div></div>
+    </div>
+    <div id="b14" class="clip stage z" data-start=52.548 data-duration=4.080 data-track-index="1">
+      <div class="card"><div class="line">成长最快的课<br/><span class="em">，是惨败一次，被背叛一回</span></div></div>
+    </div>
+    <div id="b15" class="clip stage z" data-start=56.928 data-duration=3.792 data-track-index="1">
+      <div class="hero red">三，现实扎心：低调避险，不逞强</div>
+    </div>
+    <div id="b16" class="clip stage z" data-start=61.020 data-duration=4.104 data-track-index="1">
+      <div class="card"><div class="line">有钱别声张<br/><span class="em">，否则套路和挑拨全找上门</span></div></div>
+    </div>
+    <div id="b17" class="clip stage z" data-start=65.424 data-duration=3.768 data-track-index="1">
+      <div class="card"><div class="line">杀熟的世界<br/><span class="em">，熟人不害你，外人难下手</span></div></div>
+    </div>
+    <div id="b18" class="clip stage z" data-start=69.492 data-duration=3.984 data-track-index="1">
+      <div class="card"><div class="line">财不外露<br/><span class="em">，富不显相，人性经不起试探</span></div></div>
+    </div>
+    <div id="b19" class="clip stage z" data-start=73.776 data-duration=3.648 data-track-index="1">
+      <div class="hero">四，处世智慧：懂分寸，知进退</div>
+    </div>
+    <div id="b20" class="clip stage z" data-start=77.724 data-duration=3.048 data-track-index="1">
+      <div class="card"><div class="line">该说的价值<br/><span class="em">，要比沉默更高</span></div></div>
+    </div>
+    <div id="b21" class="clip stage z" data-start=81.072 data-duration=3.552 data-track-index="1">
+      <div class="card"><div class="line">学坏人的稳<br/><span class="em">，看好人的软，才算通透</span></div></div>
+    </div>
+    <div id="b22" class="clip stage z" data-start=84.924 data-duration=2.952 data-track-index="1">
+      <div class="card"><div class="line">聪明人防问<br/><span class="em">，大智慧的人避问</span></div></div>
+    </div>
+    <div id="b23" class="clip stage z" data-start=88.176 data-duration=3.720 data-track-index="1">
+      <div class="card"><div class="line">向上社交露价值<br/><span class="em">，向下社交藏实力</span></div></div>
+    </div>
+    <div id="b24" class="clip stage z" data-start=92.196 data-duration=3.624 data-track-index="1">
+      <div class="hero">五，认知升级：藏锋芒，留余地</div>
+    </div>
+    <div id="b25" class="clip stage z" data-start=96.120 data-duration=3.384 data-track-index="1">
+      <div class="card"><div class="line">喝酒半醉装醉<br/><span class="em">，用清醒看人情</span></div></div>
+    </div>
+    <div id="b26" class="clip stage z" data-start=99.804 data-duration=2.976 data-track-index="1">
+      <div class="card"><div class="line">聚会少吹自己<br/><span class="em">，多听别人说</span></div></div>
+    </div>
+    <div id="b27" class="clip stage z" data-start=103.080 data-duration=3.744 data-track-index="1">
+      <div class="card"><div class="line">点菜不越界<br/><span class="em">，太贵失礼，太贱矫情</span></div></div>
+    </div>
+    <div id="b28" class="clip stage z" data-start=107.124 data-duration=4.200 data-track-index="1">
+      <div class="card"><div class="line">被问工资<br/><span class="em">，跟亲戚说够活，跟同事说差不多</span></div></div>
+    </div>
+    <div id="b29" class="clip stage z" data-start=111.624 data-duration=3.984 data-track-index="1">
+      <div class="card"><div class="line">城府之道<br/><span class="em">，知道的不全说，听到的不全信</span></div></div>
+    </div>
+    <div id="b30" class="clip stage z" data-start=115.908 data-duration=3.792 data-track-index="1">
+      <div class="hero">六，不劝之智：尊重因果，不纠缠</div>
+    </div>
+    <div id="b31" class="clip stage z" data-start=120.000 data-duration=3.840 data-track-index="1">
+      <div class="card"><div class="line">狗要吃屎别拦<br/><span class="em">，拦了它以为你在抢</span></div></div>
+    </div>
+    <div id="b32" class="clip stage z" data-start=124.140 data-duration=3.912 data-track-index="1">
+      <div class="card"><div class="line">人犟，就一定会走弯路，那是他的劫</div></div>
+    </div>
+    <div id="b33" class="clip stage z" data-start=128.352 data-duration=3.912 data-track-index="1">
+      <div class="card"><div class="line">劝不动的<br/><span class="em">，就是命，锤子眼里只有钉子</span></div></div>
+    </div>
+    <div id="b34" class="clip stage z" data-start=132.564 data-duration=3.240 data-track-index="1">
+      <div class="card"><div class="line">渡人先渡己<br/><span class="em">，无缘的，就随缘</span></div></div>
+    </div>
+    <div id="b35" class="clip stage z" data-start=136.104 data-duration=2.712 data-track-index="1">
+      <div class="hero">这六条，强者刻在骨子里</div>
+    </div>
+    <div id="b36" class="clip stage z" data-start=139.116 data-duration=3.816 data-track-index="1">
+      <div class="hero green">不是教你算计，是教你看清，然后从容</div>
+    </div>
+    <audio id="bgm" src="bgm_bed.wav"></audio>
+    <audio id="vo1" src="vo/vo_L01.wav" data-start="0.000" data-duration="2.664"></audio>
+    <audio id="vo2" src="vo/vo_L02.wav" data-start="2.964" data-duration="3.624"></audio>
+    <audio id="vo3" src="vo/vo_L03.wav" data-start="6.888" data-duration="4.320"></audio>
+    <audio id="vo4" src="vo/vo_L04.wav" data-start="11.508" data-duration="5.112"></audio>
+    <audio id="vo5" src="vo/vo_L05.wav" data-start="16.920" data-duration="4.440"></audio>
+    <audio id="vo6" src="vo/vo_L06.wav" data-start="21.660" data-duration="4.320"></audio>
+    <audio id="vo7" src="vo/vo_L07.wav" data-start="26.280" data-duration="3.624"></audio>
+    <audio id="vo8" src="vo/vo_L08.wav" data-start="30.204" data-duration="3.456"></audio>
+    <audio id="vo9" src="vo/vo_L09.wav" data-start="33.960" data-duration="3.264"></audio>
+    <audio id="vo10" src="vo/vo_L10.wav" data-start="37.524" data-duration="3.288"></audio>
+    <audio id="vo11" src="vo/vo_L11.wav" data-start="41.112" data-duration="3.792"></audio>
+    <audio id="vo12" src="vo/vo_L12.wav" data-start="45.204" data-duration="3.576"></audio>
+    <audio id="vo13" src="vo/vo_L13.wav" data-start="49.080" data-duration="3.168"></audio>
+    <audio id="vo14" src="vo/vo_L14.wav" data-start="52.548" data-duration="4.080"></audio>
+    <audio id="vo15" src="vo/vo_L15.wav" data-start="56.928" data-duration="3.792"></audio>
+    <audio id="vo16" src="vo/vo_L16.wav" data-start="61.020" data-duration="4.104"></audio>
+    <audio id="vo17" src="vo/vo_L17.wav" data-start="65.424" data-duration="3.768"></audio>
+    <audio id="vo18" src="vo/vo_L18.wav" data-start="69.492" data-duration="3.984"></audio>
+    <audio id="vo19" src="vo/vo_L19.wav" data-start="73.776" data-duration="3.648"></audio>
+    <audio id="vo20" src="vo/vo_L20.wav" data-start="77.724" data-duration="3.048"></audio>
+    <audio id="vo21" src="vo/vo_L21.wav" data-start="81.072" data-duration="3.552"></audio>
+    <audio id="vo22" src="vo/vo_L22.wav" data-start="84.924" data-duration="2.952"></audio>
+    <audio id="vo23" src="vo/vo_L23.wav" data-start="88.176" data-duration="3.720"></audio>
+    <audio id="vo24" src="vo/vo_L24.wav" data-start="92.196" data-duration="3.624"></audio>
+    <audio id="vo25" src="vo/vo_L25.wav" data-start="96.120" data-duration="3.384"></audio>
+    <audio id="vo26" src="vo/vo_L26.wav" data-start="99.804" data-duration="2.976"></audio>
+    <audio id="vo27" src="vo/vo_L27.wav" data-start="103.080" data-duration="3.744"></audio>
+    <audio id="vo28" src="vo/vo_L28.wav" data-start="107.124" data-duration="4.200"></audio>
+    <audio id="vo29" src="vo/vo_L29.wav" data-start="111.624" data-duration="3.984"></audio>
+    <audio id="vo30" src="vo/vo_L30.wav" data-start="115.908" data-duration="3.792"></audio>
+    <audio id="vo31" src="vo/vo_L31.wav" data-start="120.000" data-duration="3.840"></audio>
+    <audio id="vo32" src="vo/vo_L32.wav" data-start="124.140" data-duration="3.912"></audio>
+    <audio id="vo33" src="vo/vo_L33.wav" data-start="128.352" data-duration="3.912"></audio>
+    <audio id="vo34" src="vo/vo_L34.wav" data-start="132.564" data-duration="3.240"></audio>
+    <audio id="vo35" src="vo/vo_L35.wav" data-start="136.104" data-duration="2.712"></audio>
+    <audio id="vo36" src="vo/vo_L36.wav" data-start="139.116" data-duration="3.816"></audio>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const P = "power3.out";
+    function beat(id, start, dur) {
+      const el = "#b" + (id < 10 ? "0" : "") + id;
+      tl.from(el, { y: 30, opacity: 0, filter: "blur(9px)", duration: 0.4, ease: P }, start + 0.05);
+      tl.to(el, { opacity: 0, filter: "blur(6px)", duration: 0.3, ease: "power2.in" }, start + dur - 0.35);
+    }
+    beat(1, 0.000, 2.664);
+    beat(2, 2.964, 3.624);
+    beat(3, 6.888, 4.320);
+    beat(4, 11.508, 5.112);
+    beat(5, 16.920, 4.440);
+    beat(6, 21.660, 4.320);
+    beat(7, 26.280, 3.624);
+    beat(8, 30.204, 3.456);
+    beat(9, 33.960, 3.264);
+    beat(10, 37.524, 3.288);
+    beat(11, 41.112, 3.792);
+    beat(12, 45.204, 3.576);
+    beat(13, 49.080, 3.168);
+    beat(14, 52.548, 4.080);
+    beat(15, 56.928, 3.792);
+    beat(16, 61.020, 4.104);
+    beat(17, 65.424, 3.768);
+    beat(18, 69.492, 3.984);
+    beat(19, 73.776, 3.648);
+    beat(20, 77.724, 3.048);
+    beat(21, 81.072, 3.552);
+    beat(22, 84.924, 2.952);
+    beat(23, 88.176, 3.720);
+    beat(24, 92.196, 3.624);
+    beat(25, 96.120, 3.384);
+    beat(26, 99.804, 2.976);
+    beat(27, 103.080, 3.744);
+    beat(28, 107.124, 4.200);
+    beat(29, 111.624, 3.984);
+    beat(30, 115.908, 3.792);
+    beat(31, 120.000, 3.840);
+    beat(32, 124.140, 3.912);
+    beat(33, 128.352, 3.912);
+    beat(34, 132.564, 3.240);
+    beat(35, 136.104, 2.712);
+    beat(36, 139.116, 3.816);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["main"] = tl;
+    tl.seek(0);
+  </script>
+</body>
+</html>
