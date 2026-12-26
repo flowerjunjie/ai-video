@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=1080, height=1920"/>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+  <style>
+    @font-face { font-family: "Noto Sans SC"; src: url("assets/fonts/NotoSansSC-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: "Noto Sans SC"; src: url("assets/fonts/NotoSansSC-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+    :root {
+      --bg-0: #0a0810; --bg-1: #1a1528;
+      --ink: #f4f2ec; --ink-dim: #9aa0b4;
+      --accent: #ff3b5c; --accent-2: #4ade80;
+      --card: #201a30;
+      --font-display: "Noto Sans SC", sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 1080px; height: 1920px; overflow: hidden;
+      background: radial-gradient(120% 80% at 50% 18%, var(--bg-1) 0%, var(--bg-0) 70%);
+      font-family: var(--font-display); color: var(--ink); -webkit-font-smoothing: antialiased; }
+    #root { width: 100%; height: 100%; position: relative; }
+    .stage { position: absolute; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; padding: 0 108px; text-align: center; }
+    .stage.z { background: rgba(12,9,18,0.92); }
+    .kick { font-size: 30px; letter-spacing: 0.5em; font-weight: 700; color: var(--accent-2);
+      padding: 12px 30px 12px 38px; border: 2px solid rgba(74,222,128,0.5); border-radius: 999px; margin-bottom: 44px; }
+    .big { font-size: 120px; font-weight: 700; line-height: 1.14; letter-spacing: -0.01em; text-shadow: 0 10px 50px rgba(0,0,0,0.55); }
+    .big.sm { font-size: 92px; } .big.hl { color: var(--accent); }
+    .underline { width: 0; height: 14px; margin: 38px auto 0; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+    .ctag { font-size: 30px; letter-spacing: 0.5em; font-weight: 700; color: var(--accent); margin-bottom: 44px; }
+    .card { width: 100%; max-width: 800px; background: var(--card); border: 1px solid rgba(255,59,92,0.32);
+      border-radius: 40px; padding: 64px 52px; box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+      display: flex; flex-direction: column; gap: 34px; }
+    .card .line { font-size: 52px; font-weight: 700; line-height: 1.38; letter-spacing: -0.01em; }
+    .card .line .em { color: var(--accent-2); font-weight: 700; }
+    .card .line.dim { font-size: 44px; font-weight: 400; color: var(--ink-dim); }
+    .hero { font-size: 240px; font-weight: 700; line-height: 1.04; letter-spacing: 0.02em; text-shadow: 0 14px 70px rgba(0,0,0,0.6); }
+    .hero.red { color: var(--accent); } .hero.green { color: var(--accent-2); }
+    .sub { font-size: 46px; font-weight: 400; color: var(--ink-dim); margin-top: 46px; letter-spacing: 0.04em; }
+    .seal { width: 260px; height: 260px; border-radius: 20px; background: rgba(255,59,92,0.14);
+      border: 4px solid var(--accent); display: flex; align-items: center; justify-content: center; margin-bottom: 30px; }
+    .seal span { font-size: 80px; font-weight: 700; color: var(--accent); line-height: 1.1; writing-mode: vertical-rl; }
+    .seal.g span { color: var(--accent-2); }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="189.552" data-width="1080" data-height="1920">
+    <div id="b01" class="clip stage z" data-start=0.000 data-duration=5.712 data-track-index="1">
+      <div class="hero">如果这轮经济调整，像当年的日本一样，持续十年甚至更久</div>
+    </div>
+    <div id="b02" class="clip stage z" data-start=6.012 data-duration=2.472 data-track-index="1">
+      <div class="card"><div class="line">普通人，到底该怎么活</div></div>
+    </div>
+    <div id="b03" class="clip stage z" data-start=8.784 data-duration=4.200 data-track-index="1">
+      <div class="card"><div class="line">一，先把话说清楚：这不是一场普通的调整</div></div>
+    </div>
+    <div id="b04" class="clip stage z" data-start=13.284 data-duration=3.768 data-track-index="1">
+      <div class="card"><div class="line">一九九〇年<br/><span class="em">，日本股灾，泡沫一夜破裂</span></div></div>
+    </div>
+    <div id="b05" class="clip stage z" data-start=17.352 data-duration=4.392 data-track-index="1">
+      <div class="card"><div class="line">日经指数从三万八千多点<br/><span class="em">，跌到只剩一万多</span></div></div>
+    </div>
+    <div id="b06" class="clip stage z" data-start=22.044 data-duration=3.216 data-track-index="1">
+      <div class="card"><div class="line">东京的地价<br/><span class="em">，一度跌回明治时代</span></div></div>
+    </div>
+    <div id="b07" class="clip stage z" data-start=25.560 data-duration=3.648 data-track-index="1">
+      <div class="card"><div class="line">然后，就是整整十年没有真正恢复</div></div>
+    </div>
+    <div id="b08" class="clip stage z" data-start=29.508 data-duration=3.792 data-track-index="1">
+      <div class="card"><div class="line">经济学家后来管这叫<br/><span class="em">，资产负债表衰退</span></div></div>
+    </div>
+    <div id="b09" class="clip stage z" data-start=33.600 data-duration=5.064 data-track-index="1">
+      <div class="card"><div class="line">什么意思<br/><span class="em">，是所有人都忙着还债，不敢花钱，不敢投资</span></div></div>
+    </div>
+    <div id="b10" class="clip stage z" data-start=38.964 data-duration=2.904 data-track-index="1">
+      <div class="card"><div class="line">经济就这样<br/><span class="em">，被按下了暂停键</span></div></div>
+    </div>
+    <div id="b11" class="clip stage z" data-start=42.168 data-duration=3.168 data-track-index="1">
+      <div class="card"><div class="line">二，不要把人生押在经济复苏上</div></div>
+    </div>
+    <div id="b12" class="clip stage z" data-start=45.636 data-duration=3.888 data-track-index="1">
+      <div class="card"><div class="line">三十年前的日本<br/><span class="em">，无数人就是栽在这上面</span></div></div>
+    </div>
+    <div id="b13" class="clip stage z" data-start=49.824 data-duration=3.816 data-track-index="1">
+      <div class="card"><div class="line">他们相信<br/><span class="em">，熬过几年，工资就会涨回去</span></div></div>
+    </div>
+    <div id="b14" class="clip stage z" data-start=53.940 data-duration=4.632 data-track-index="1">
+      <div class="card"><div class="line">于是把最好的十年<br/><span class="em">，用来等待一个从没回来的春天</span></div></div>
+    </div>
+    <div id="b15" class="clip stage z" data-start=58.872 data-duration=4.008 data-track-index="1">
+      <div class="card"><div class="line">如果你三十多岁<br/><span class="em">，请记住，你还有试错的机会</span></div></div>
+    </div>
+    <div id="b16" class="clip stage z" data-start=63.180 data-duration=3.216 data-track-index="1">
+      <div class="card"><div class="line">别指望熬过两三年<br/><span class="em">，就回到过去</span></div></div>
+    </div>
+    <div id="b17" class="clip stage z" data-start=66.696 data-duration=3.552 data-track-index="1">
+      <div class="card"><div class="line">更别把人生最宝贵的十年<br/><span class="em">，用来等待</span></div></div>
+    </div>
+    <div id="b18" class="clip stage z" data-start=70.548 data-duration=3.216 data-track-index="1">
+      <div class="card"><div class="line">三，健康，永远优先于赚钱</div></div>
+    </div>
+    <div id="b19" class="clip stage z" data-start=74.064 data-duration=3.768 data-track-index="1">
+      <div class="card"><div class="line">日本那十年<br/><span class="em">，过劳死，成了一个社会词</span></div></div>
+    </div>
+    <div id="b20" class="clip stage z" data-start=78.132 data-duration=4.824 data-track-index="1">
+      <div class="card"><div class="line">多少人累倒在工位上<br/><span class="em">，等来的不是复苏，是ICU</span></div></div>
+    </div>
+    <div id="b21" class="clip stage z" data-start=83.256 data-duration=2.112 data-track-index="1">
+      <div class="card"><div class="line">钱没了，可以再赚</div></div>
+    </div>
+    <div id="b22" class="clip stage z" data-start=85.668 data-duration=3.888 data-track-index="1">
+      <div class="card"><div class="line">身体垮了<br/><span class="em">，经济复苏也未必轮得到你</span></div></div>
+    </div>
+    <div id="b23" class="clip stage z" data-start=89.856 data-duration=4.896 data-track-index="1">
+      <div class="card"><div class="line">少喝酒，多运动，睡够觉，这不是养生，是避险</div></div>
+    </div>
+    <div id="b24" class="clip stage z" data-start=95.052 data-duration=3.048 data-track-index="1">
+      <div class="card"><div class="line">四，降低对单一收入的依赖</div></div>
+    </div>
+    <div id="b25" class="clip stage z" data-start=98.400 data-duration=4.704 data-track-index="1">
+      <div class="card"><div class="line">日本的中小企业主<br/><span class="em">，最惨的是，一夜之间没有订单</span></div></div>
+    </div>
+    <div id="b26" class="clip stage z" data-start=103.404 data-duration=4.080 data-track-index="1">
+      <div class="card"><div class="line">他们没能力自己找活干<br/><span class="em">，只能等公司发通知</span></div></div>
+    </div>
+    <div id="b27" class="clip stage z" data-start=107.784 data-duration=3.864 data-track-index="1">
+      <div class="card"><div class="line">你要培养一种能力<br/><span class="em">，就是不靠别人给饭吃</span></div></div>
+    </div>
+    <div id="b28" class="clip stage z" data-start=111.948 data-duration=2.856 data-track-index="1">
+      <div class="card"><div class="line">学一门AI替代不掉的手艺</div></div>
+    </div>
+    <div id="b29" class="clip stage z" data-start=115.104 data-duration=3.024 data-track-index="1">
+      <div class="card"><div class="line">试试个体经营<br/><span class="em">，试试自媒体</span></div></div>
+    </div>
+    <div id="b30" class="clip stage z" data-start=118.428 data-duration=3.480 data-track-index="1">
+      <div class="card"><div class="line">做自媒体<br/><span class="em">，也别只盯着流量分成</span></div></div>
+    </div>
+    <div id="b31" class="clip stage z" data-start=122.208 data-duration=4.128 data-track-index="1">
+      <div class="card"><div class="line">要研究，怎么用你的专业能力，给别人解决问题</div></div>
+    </div>
+    <div id="b32" class="clip stage z" data-start=126.636 data-duration=3.000 data-track-index="1">
+      <div class="card"><div class="line">五，财务上，以防守为主</div></div>
+    </div>
+    <div id="b33" class="clip stage z" data-start=129.936 data-duration=4.464 data-track-index="1">
+      <div class="card"><div class="line">日本那十年<br/><span class="em">，最坑的是，背了一辈子房贷的人</span></div></div>
+    </div>
+    <div id="b34" class="clip stage z" data-start=134.700 data-duration=3.840 data-track-index="1">
+      <div class="card"><div class="line">房价跌了<br/><span class="em">，收入跌了，他们却还在还贷</span></div></div>
+    </div>
+    <div id="b35" class="clip stage z" data-start=138.840 data-duration=4.512 data-track-index="1">
+      <div class="card"><div class="line">所以，留足现金，降低负债，压缩固定开销</div></div>
+    </div>
+    <div id="b36" class="clip stage z" data-start=143.652 data-duration=3.648 data-track-index="1">
+      <div class="card"><div class="line">别用对未来收入的乐观<br/><span class="em">，去背今天的债</span></div></div>
+    </div>
+    <div id="b37" class="clip stage z" data-start=147.600 data-duration=4.176 data-track-index="1">
+      <div class="card"><div class="line">放下面子消费<br/><span class="em">，建立一个能活下去的生活方式</span></div></div>
+    </div>
+    <div id="b38" class="clip stage z" data-start=152.076 data-duration=2.256 data-track-index="1">
+      <div class="card"><div class="line">六，不要推迟生活</div></div>
+    </div>
+    <div id="b39" class="clip stage z" data-start=154.632 data-duration=2.328 data-track-index="1">
+      <div class="hero green">这可能是最重要的一条</div>
+    </div>
+    <div id="b40" class="clip stage z" data-start=157.260 data-duration=5.784 data-track-index="1">
+      <div class="card"><div class="line">日本那十年<br/><span class="em">，有一代人，把陪伴父母、陪伴孩子，全排到了后面</span></div></div>
+    </div>
+    <div id="b41" class="clip stage z" data-start=163.344 data-duration=4.176 data-track-index="1">
+      <div class="card"><div class="line">他们等经济好了再说<br/><span class="em">，结果一等，人就老了</span></div></div>
+    </div>
+    <div id="b42" class="clip stage z" data-start=167.820 data-duration=1.992 data-track-index="1">
+      <div class="card"><div class="line">有些事情<br/><span class="em">，可以等</span></div></div>
+    </div>
+    <div id="b43" class="clip stage z" data-start=170.112 data-duration=2.016 data-track-index="1">
+      <div class="card"><div class="line">有些人，等不起</div></div>
+    </div>
+    <div id="b44" class="clip stage z" data-start=172.428 data-duration=3.456 data-track-index="1">
+      <div class="card"><div class="line">经济周期<br/><span class="em">，可以持续十年、二十年</span></div></div>
+    </div>
+    <div id="b45" class="clip stage z" data-start=176.184 data-duration=5.832 data-track-index="1">
+      <div class="card"><div class="line">但一个人真正有精力<br/><span class="em">、有体力、有机会折腾的日子，就那么几十年</span></div></div>
+    </div>
+    <div id="b46" class="clip stage z" data-start=182.316 data-duration=2.328 data-track-index="1">
+      <div class="card"><div class="line">别等经济终于复苏了</div></div>
+    </div>
+    <div id="b47" class="clip stage z" data-start=184.944 data-duration=4.608 data-track-index="1">
+      <div class="hero">才发现，自己的人生，已经先一步进入了下行周期</div>
+    </div>
+    <audio id="bgm" src="bgm_bed.wav"></audio>
+    <audio id="vo1" src="vo/vo_L01.wav" data-start="0.000" data-duration="5.712"></audio>
+    <audio id="vo2" src="vo/vo_L02.wav" data-start="6.012" data-duration="2.472"></audio>
+    <audio id="vo3" src="vo/vo_L03.wav" data-start="8.784" data-duration="4.200"></audio>
+    <audio id="vo4" src="vo/vo_L04.wav" data-start="13.284" data-duration="3.768"></audio>
+    <audio id="vo5" src="vo/vo_L05.wav" data-start="17.352" data-duration="4.392"></audio>
+    <audio id="vo6" src="vo/vo_L06.wav" data-start="22.044" data-duration="3.216"></audio>
+    <audio id="vo7" src="vo/vo_L07.wav" data-start="25.560" data-duration="3.648"></audio>
+    <audio id="vo8" src="vo/vo_L08.wav" data-start="29.508" data-duration="3.792"></audio>
+    <audio id="vo9" src="vo/vo_L09.wav" data-start="33.600" data-duration="5.064"></audio>
+    <audio id="vo10" src="vo/vo_L10.wav" data-start="38.964" data-duration="2.904"></audio>
+    <audio id="vo11" src="vo/vo_L11.wav" data-start="42.168" data-duration="3.168"></audio>
+    <audio id="vo12" src="vo/vo_L12.wav" data-start="45.636" data-duration="3.888"></audio>
+    <audio id="vo13" src="vo/vo_L13.wav" data-start="49.824" data-duration="3.816"></audio>
+    <audio id="vo14" src="vo/vo_L14.wav" data-start="53.940" data-duration="4.632"></audio>
+    <audio id="vo15" src="vo/vo_L15.wav" data-start="58.872" data-duration="4.008"></audio>
+    <audio id="vo16" src="vo/vo_L16.wav" data-start="63.180" data-duration="3.216"></audio>
+    <audio id="vo17" src="vo/vo_L17.wav" data-start="66.696" data-duration="3.552"></audio>
+    <audio id="vo18" src="vo/vo_L18.wav" data-start="70.548" data-duration="3.216"></audio>
+    <audio id="vo19" src="vo/vo_L19.wav" data-start="74.064" data-duration="3.768"></audio>
+    <audio id="vo20" src="vo/vo_L20.wav" data-start="78.132" data-duration="4.824"></audio>
+    <audio id="vo21" src="vo/vo_L21.wav" data-start="83.256" data-duration="2.112"></audio>
+    <audio id="vo22" src="vo/vo_L22.wav" data-start="85.668" data-duration="3.888"></audio>
+    <audio id="vo23" src="vo/vo_L23.wav" data-start="89.856" data-duration="4.896"></audio>
+    <audio id="vo24" src="vo/vo_L24.wav" data-start="95.052" data-duration="3.048"></audio>
+    <audio id="vo25" src="vo/vo_L25.wav" data-start="98.400" data-duration="4.704"></audio>
+    <audio id="vo26" src="vo/vo_L26.wav" data-start="103.404" data-duration="4.080"></audio>
+    <audio id="vo27" src="vo/vo_L27.wav" data-start="107.784" data-duration="3.864"></audio>
+    <audio id="vo28" src="vo/vo_L28.wav" data-start="111.948" data-duration="2.856"></audio>
+    <audio id="vo29" src="vo/vo_L29.wav" data-start="115.104" data-duration="3.024"></audio>
+    <audio id="vo30" src="vo/vo_L30.wav" data-start="118.428" data-duration="3.480"></audio>
+    <audio id="vo31" src="vo/vo_L31.wav" data-start="122.208" data-duration="4.128"></audio>
+    <audio id="vo32" src="vo/vo_L32.wav" data-start="126.636" data-duration="3.000"></audio>
+    <audio id="vo33" src="vo/vo_L33.wav" data-start="129.936" data-duration="4.464"></audio>
+    <audio id="vo34" src="vo/vo_L34.wav" data-start="134.700" data-duration="3.840"></audio>
+    <audio id="vo35" src="vo/vo_L35.wav" data-start="138.840" data-duration="4.512"></audio>
+    <audio id="vo36" src="vo/vo_L36.wav" data-start="143.652" data-duration="3.648"></audio>
+    <audio id="vo37" src="vo/vo_L37.wav" data-start="147.600" data-duration="4.176"></audio>
+    <audio id="vo38" src="vo/vo_L38.wav" data-start="152.076" data-duration="2.256"></audio>
+    <audio id="vo39" src="vo/vo_L39.wav" data-start="154.632" data-duration="2.328"></audio>
+    <audio id="vo40" src="vo/vo_L40.wav" data-start="157.260" data-duration="5.784"></audio>
+    <audio id="vo41" src="vo/vo_L41.wav" data-start="163.344" data-duration="4.176"></audio>
+    <audio id="vo42" src="vo/vo_L42.wav" data-start="167.820" data-duration="1.992"></audio>
+    <audio id="vo43" src="vo/vo_L43.wav" data-start="170.112" data-duration="2.016"></audio>
+    <audio id="vo44" src="vo/vo_L44.wav" data-start="172.428" data-duration="3.456"></audio>
+    <audio id="vo45" src="vo/vo_L45.wav" data-start="176.184" data-duration="5.832"></audio>
+    <audio id="vo46" src="vo/vo_L46.wav" data-start="182.316" data-duration="2.328"></audio>
+    <audio id="vo47" src="vo/vo_L47.wav" data-start="184.944" data-duration="4.608"></audio>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const P = "power3.out";
+    function beat(id, start, dur) {
+      const el = "#b" + (id < 10 ? "0" : "") + id;
+      tl.from(el, { y: 30, opacity: 0, filter: "blur(9px)", duration: 0.4, ease: P }, start + 0.05);
+      tl.to(el, { opacity: 0, filter: "blur(6px)", duration: 0.3, ease: "power2.in" }, start + dur - 0.35);
+    }
+    beat(1, 0.000, 5.712);
+    beat(2, 6.012, 2.472);
+    beat(3, 8.784, 4.200);
+    beat(4, 13.284, 3.768);
+    beat(5, 17.352, 4.392);
+    beat(6, 22.044, 3.216);
+    beat(7, 25.560, 3.648);
+    beat(8, 29.508, 3.792);
+    beat(9, 33.600, 5.064);
+    beat(10, 38.964, 2.904);
+    beat(11, 42.168, 3.168);
+    beat(12, 45.636, 3.888);
+    beat(13, 49.824, 3.816);
+    beat(14, 53.940, 4.632);
+    beat(15, 58.872, 4.008);
+    beat(16, 63.180, 3.216);
+    beat(17, 66.696, 3.552);
+    beat(18, 70.548, 3.216);
+    beat(19, 74.064, 3.768);
+    beat(20, 78.132, 4.824);
+    beat(21, 83.256, 2.112);
+    beat(22, 85.668, 3.888);
+    beat(23, 89.856, 4.896);
+    beat(24, 95.052, 3.048);
+    beat(25, 98.400, 4.704);
+    beat(26, 103.404, 4.080);
+    beat(27, 107.784, 3.864);
+    beat(28, 111.948, 2.856);
+    beat(29, 115.104, 3.024);
+    beat(30, 118.428, 3.480);
+    beat(31, 122.208, 4.128);
+    beat(32, 126.636, 3.000);
+    beat(33, 129.936, 4.464);
+    beat(34, 134.700, 3.840);
+    beat(35, 138.840, 4.512);
+    beat(36, 143.652, 3.648);
+    beat(37, 147.600, 4.176);
+    beat(38, 152.076, 2.256);
+    beat(39, 154.632, 2.328);
+    beat(40, 157.260, 5.784);
+    beat(41, 163.344, 4.176);
+    beat(42, 167.820, 1.992);
+    beat(43, 170.112, 2.016);
+    beat(44, 172.428, 3.456);
+    beat(45, 176.184, 5.832);
+    beat(46, 182.316, 2.328);
+    beat(47, 184.944, 4.608);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["main"] = tl;
+    tl.seek(0);
+  </script>
+</body>
+</html>
