@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=1080, height=1920"/>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+  <style>
+    @font-face { font-family: "Noto Sans SC"; src: url("assets/fonts/NotoSansSC-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: "Noto Sans SC"; src: url("assets/fonts/NotoSansSC-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+    :root {
+      --bg-0: #0a0810; --bg-1: #1a1528;
+      --ink: #f4f2ec; --ink-dim: #9aa0b4;
+      --accent: #ff3b5c; --accent-2: #4ade80;
+      --card: #201a30;
+      --font-display: "Noto Sans SC", sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 1080px; height: 1920px; overflow: hidden;
+      background: radial-gradient(120% 80% at 50% 18%, var(--bg-1) 0%, var(--bg-0) 70%);
+      font-family: var(--font-display); color: var(--ink); -webkit-font-smoothing: antialiased; }
+    #root { width: 100%; height: 100%; position: relative; }
+    .stage { position: absolute; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; padding: 0 108px; text-align: center; }
+    .stage.z { background: rgba(12,9,18,0.92); }
+    .kick { font-size: 30px; letter-spacing: 0.5em; font-weight: 700; color: var(--accent-2);
+      padding: 12px 30px 12px 38px; border: 2px solid rgba(74,222,128,0.5); border-radius: 999px; margin-bottom: 44px; }
+    .big { font-size: 120px; font-weight: 700; line-height: 1.14; letter-spacing: -0.01em; text-shadow: 0 10px 50px rgba(0,0,0,0.55); }
+    .big.sm { font-size: 92px; } .big.hl { color: var(--accent); }
+    .underline { width: 0; height: 14px; margin: 38px auto 0; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+    .ctag { font-size: 30px; letter-spacing: 0.5em; font-weight: 700; color: var(--accent); margin-bottom: 44px; }
+    .card { width: 100%; max-width: 800px; background: var(--card); border: 1px solid rgba(255,59,92,0.32);
+      border-radius: 40px; padding: 64px 52px; box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+      display: flex; flex-direction: column; gap: 34px; }
+    .card .line { font-size: 52px; font-weight: 700; line-height: 1.38; letter-spacing: -0.01em; }
+    .card .line .em { color: var(--accent-2); font-weight: 700; }
+    .card .line.dim { font-size: 44px; font-weight: 400; color: var(--ink-dim); }
+    .hero { font-size: 240px; font-weight: 700; line-height: 1.04; letter-spacing: 0.02em; text-shadow: 0 14px 70px rgba(0,0,0,0.6); }
+    .hero.red { color: var(--accent); } .hero.green { color: var(--accent-2); }
+    .sub { font-size: 46px; font-weight: 400; color: var(--ink-dim); margin-top: 46px; letter-spacing: 0.04em; }
+    .seal { width: 260px; height: 260px; border-radius: 20px; background: rgba(255,59,92,0.14);
+      border: 4px solid var(--accent); display: flex; align-items: center; justify-content: center; margin-bottom: 30px; }
+    .seal span { font-size: 80px; font-weight: 700; color: var(--accent); line-height: 1.1; writing-mode: vertical-rl; }
+    .seal.g span { color: var(--accent-2); }
+  </style>
+  <style>.hero { width:100%; box-sizing:border-box; white-space:pre-line; }</style>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="228.552" data-width="1080" data-height="1920">
+    <div id="b01" class="clip stage z" data-start=0.000 data-duration=4.104 data-track-index="1">
+      <div class="hero" style="font-size:92px">钱能买到很多东西，但有几样东西，它买不到</div>
+    </div>
+    <div id="b02" class="clip stage z" data-start=4.404 data-duration=1.992 data-track-index="1">
+      <div class="card"><div class="line">纳瓦尔有句话说</div></div>
+    </div>
+    <div id="b03" class="clip stage z" data-start=6.696 data-duration=2.136 data-track-index="1">
+      <div class="card"><div class="line">人生有三样东西</div></div>
+    </div>
+    <div id="b04" class="clip stage z" data-start=9.132 data-duration=3.552 data-track-index="1">
+      <div class="card"><div class="line">钱买不到<br/><span class="em">，只能靠自己一点点挣来</span></div></div>
+    </div>
+    <div id="b05" class="clip stage z" data-start=12.984 data-duration=4.368 data-track-index="1">
+      <div class="card"><div class="line">健康的身体<br/><span class="em">，平静的内心，还有一个充满爱的家</span></div></div>
+    </div>
+    <div id="b06" class="clip stage z" data-start=17.652 data-duration=2.352 data-track-index="1">
+      <div class="card"><div class="line">这三样，看起来普通</div></div>
+    </div>
+    <div id="b07" class="clip stage z" data-start=20.304 data-duration=3.240 data-track-index="1">
+      <div class="card"><div class="line">却可能比账户里的数字<br/><span class="em">，难得多</span></div></div>
+    </div>
+    <div id="b08" class="clip stage z" data-start=23.844 data-duration=2.112 data-track-index="1">
+      <div class="hero green" style="font-size:180px">第一样：健康的身体</div>
+    </div>
+    <div id="b09" class="clip stage z" data-start=26.256 data-duration=5.424 data-track-index="1">
+      <div class="hero" style="font-size:92px">钱能买到健身房、私人教练、营养师，最好的医疗资源</div>
+    </div>
+    <div id="b10" class="clip stage z" data-start=31.980 data-duration=3.408 data-track-index="1">
+      <div class="card"><div class="line">却买不到<br/><span class="em">，你亲自完成的每一次训练</span></div></div>
+    </div>
+    <div id="b11" class="clip stage z" data-start=35.688 data-duration=3.120 data-track-index="1">
+      <div class="card"><div class="line">教练能定计划<br/><span class="em">，不能替你举杠铃</span></div></div>
+    </div>
+    <div id="b12" class="clip stage z" data-start=39.108 data-duration=4.152 data-track-index="1">
+      <div class="card"><div class="line">营养师能排饮食<br/><span class="em">，不能替你拒绝不健康的选择</span></div></div>
+    </div>
+    <div id="b13" class="clip stage z" data-start=43.560 data-duration=1.872 data-track-index="1">
+      <div class="card"><div class="line">纳瓦尔观察到</div></div>
+    </div>
+    <div id="b14" class="clip stage z" data-start=45.732 data-duration=3.456 data-track-index="1">
+      <div class="card"><div class="line">很多很富有的人<br/><span class="em">，身体状态却并不好</span></div></div>
+    </div>
+    <div id="b15" class="clip stage z" data-start=49.488 data-duration=1.872 data-track-index="1">
+      <div class="card"><div class="line">原因很简单</div></div>
+    </div>
+    <div id="b16" class="clip stage z" data-start=51.660 data-duration=2.688 data-track-index="1">
+      <div class="hero" style="font-size:180px">身体，不认识银行账户</div>
+    </div>
+    <div id="b17" class="clip stage z" data-start=54.648 data-duration=2.520 data-track-index="1">
+      <div class="card"><div class="line">财富能改善医疗条件</div></div>
+    </div>
+    <div id="b18" class="clip stage z" data-start=57.468 data-duration=4.080 data-track-index="1">
+      <div class="card"><div class="line">却不能替代<br/><span class="em">，长期的运动、睡眠和自律</span></div></div>
+    </div>
+    <div id="b19" class="clip stage z" data-start=61.848 data-duration=2.088 data-track-index="1">
+      <div class="card"><div class="line">健康不是一次消费</div></div>
+    </div>
+    <div id="b20" class="clip stage z" data-start=64.236 data-duration=3.096 data-track-index="1">
+      <div class="card"><div class="line">是每天的选择<br/><span class="em">，不断积累的结果</span></div></div>
+    </div>
+    <div id="b21" class="clip stage z" data-start=67.632 data-duration=2.136 data-track-index="1">
+      <div class="hero green" style="font-size:180px">第二样：平静的内心</div>
+    </div>
+    <div id="b22" class="clip stage z" data-start=70.068 data-duration=4.632 data-track-index="1">
+      <div class="card"><div class="line">这是三样里<br/><span class="em">，最容易被忽略，也最难获得的一样</span></div></div>
+    </div>
+    <div id="b23" class="clip stage z" data-start=75.000 data-duration=1.872 data-track-index="1">
+      <div class="hero" style="font-size:180px">很多人以为</div>
+    </div>
+    <div id="b24" class="clip stage z" data-start=77.172 data-duration=5.280 data-track-index="1">
+      <div class="card"><div class="line">赚更多的钱<br/><span class="em">，住更大的房子，地位更高，生活就会轻松</span></div></div>
+    </div>
+    <div id="b25" class="clip stage z" data-start=82.752 data-duration=2.376 data-track-index="1">
+      <div class="card"><div class="line">但现实，往往相反</div></div>
+    </div>
+    <div id="b26" class="clip stage z" data-start=85.428 data-duration=3.576 data-track-index="1">
+      <div class="card"><div class="line">收入增加了<br/><span class="em">，担心失去的，也增加了</span></div></div>
+    </div>
+    <div id="b27" class="clip stage z" data-start=89.304 data-duration=3.144 data-track-index="1">
+      <div class="card"><div class="line">职位提高了<br/><span class="em">，压力，也提高了</span></div></div>
+    </div>
+    <div id="b28" class="clip stage z" data-start=92.748 data-duration=3.984 data-track-index="1">
+      <div class="card"><div class="line">外部条件改善了<br/><span class="em">，内心并不会自动安静</span></div></div>
+    </div>
+    <div id="b29" class="clip stage z" data-start=97.032 data-duration=5.016 data-track-index="1">
+      <div class="card"><div class="line">有些人，钱很多，却每天被焦虑、比较、后悔困住</div></div>
+    </div>
+    <div id="b30" class="clip stage z" data-start=102.348 data-duration=1.872 data-track-index="1">
+      <div class="hero green" style="font-size:180px">真正的平静</div>
+    </div>
+    <div id="b31" class="clip stage z" data-start=104.520 data-duration=3.192 data-track-index="1">
+      <div class="card"><div class="line">要认识自己<br/><span class="em">，理解自己的欲望</span></div></div>
+    </div>
+    <div id="b32" class="clip stage z" data-start=108.012 data-duration=4.008 data-track-index="1">
+      <div class="card"><div class="line">学会跟情绪相处<br/><span class="em">，减少没必要的精神消耗</span></div></div>
+    </div>
+    <div id="b33" class="clip stage z" data-start=112.320 data-duration=2.712 data-track-index="1">
+      <div class="hero" style="font-size:140px">钱能买到更好的生活条件</div>
+    </div>
+    <div id="b34" class="clip stage z" data-start=115.332 data-duration=3.888 data-track-index="1">
+      <div class="card"><div class="line">却买不到<br/><span class="em">，一个不再被欲望牵着走的自己</span></div></div>
+    </div>
+    <div id="b35" class="clip stage z" data-start=119.520 data-duration=2.568 data-track-index="1">
+      <div class="hero" style="font-size:140px">第三样：一个充满爱的家</div>
+    </div>
+    <div id="b36" class="clip stage z" data-start=122.388 data-duration=4.032 data-track-index="1">
+      <div class="hero" style="font-size:110px">钱能买到漂亮的房子、豪车，丰富的物质</div>
+    </div>
+    <div id="b37" class="clip stage z" data-start=126.720 data-duration=3.648 data-track-index="1">
+      <div class="card"><div class="line">却买不到<br/><span class="em">，真正的信任、陪伴和亲密</span></div></div>
+    </div>
+    <div id="b38" class="clip stage z" data-start=130.668 data-duration=2.064 data-track-index="1">
+      <div class="card"><div class="line">豪车能让人羡慕</div></div>
+    </div>
+    <div id="b39" class="clip stage z" data-start=133.032 data-duration=3.816 data-track-index="1">
+      <div class="card"><div class="line">却不能保证<br/><span class="em">，有人在你生病时守在身边</span></div></div>
+    </div>
+    <div id="b40" class="clip stage z" data-start=137.148 data-duration=3.384 data-track-index="1">
+      <div class="card"><div class="line">一个家真正珍贵的<br/><span class="em">，不是拥有多少</span></div></div>
+    </div>
+    <div id="b41" class="clip stage z" data-start=140.832 data-duration=3.696 data-track-index="1">
+      <div class="card"><div class="line">而是彼此愿意理解<br/><span class="em">、尊重、包容</span></div></div>
+    </div>
+    <div id="b42" class="clip stage z" data-start=144.828 data-duration=2.448 data-track-index="1">
+      <div class="card"><div class="line">爱，不是一次性的礼物</div></div>
+    </div>
+    <div id="b43" class="clip stage z" data-start=147.576 data-duration=2.256 data-track-index="1">
+      <div class="card"><div class="line">是长期经营的结果</div></div>
+    </div>
+    <div id="b44" class="clip stage z" data-start=150.132 data-duration=3.216 data-track-index="1">
+      <div class="card"><div class="line">它需要耐心<br/><span class="em">、倾听、承担责任</span></div></div>
+    </div>
+    <div id="b45" class="clip stage z" data-start=153.648 data-duration=3.144 data-track-index="1">
+      <div class="card"><div class="line">也需要每个人<br/><span class="em">，不断反省和成长</span></div></div>
+    </div>
+    <div id="b46" class="clip stage z" data-start=157.092 data-duration=2.088 data-track-index="1">
+      <div class="hero" style="font-size:180px">很多富人不缺钱</div>
+    </div>
+    <div id="b47" class="clip stage z" data-start=159.480 data-duration=4.056 data-track-index="1">
+      <div class="card"><div class="line">却照样有糟糕的家庭关系<br/><span class="em">，和孤独的内心</span></div></div>
+    </div>
+    <div id="b48" class="clip stage z" data-start=163.836 data-duration=3.240 data-track-index="1">
+      <div class="card"><div class="line">这说明，财富解决不了所有问题</div></div>
+    </div>
+    <div id="b49" class="clip stage z" data-start=167.376 data-duration=2.520 data-track-index="1">
+      <div class="hero" style="font-size:180px">这三样，有一个共同点</div>
+    </div>
+    <div id="b50" class="clip stage z" data-start=170.196 data-duration=4.032 data-track-index="1">
+      <div class="card"><div class="line">都需要时间<br/><span class="em">，却不能靠花钱直接买到</span></div></div>
+    </div>
+    <div id="b51" class="clip stage z" data-start=174.528 data-duration=4.824 data-track-index="1">
+      <div class="card"><div class="line">健康靠自律<br/><span class="em">，平静靠自我认知，家靠长期经营</span></div></div>
+    </div>
+    <div id="b52" class="clip stage z" data-start=179.652 data-duration=2.016 data-track-index="1">
+      <div class="hero" style="font-size:180px">钱，当然重要</div>
+    </div>
+    <div id="b53" class="clip stage z" data-start=181.968 data-duration=3.432 data-track-index="1">
+      <div class="card"><div class="line">它让你有更多选择<br/><span class="em">，减少现实困难</span></div></div>
+    </div>
+    <div id="b54" class="clip stage z" data-start=185.700 data-duration=3.408 data-track-index="1">
+      <div class="card"><div class="line">也能为健康和家<br/><span class="em">，提供更好的保障</span></div></div>
+    </div>
+    <div id="b55" class="clip stage z" data-start=189.408 data-duration=3.576 data-track-index="1">
+      <div class="card"><div class="line">但钱，只能解决属于钱的那部分问题</div></div>
+    </div>
+    <div id="b56" class="clip stage z" data-start=193.284 data-duration=4.968 data-track-index="1">
+      <div class="hero" style="font-size:92px">它不能替你锻炼，不能替你管理欲望，也不能替你爱一个人</div>
+    </div>
+    <div id="b57" class="clip stage z" data-start=198.552 data-duration=1.872 data-track-index="1">
+      <div class="hero" style="font-size:180px">真正聪明的人</div>
+    </div>
+    <div id="b58" class="clip stage z" data-start=200.724 data-duration=2.904 data-track-index="1">
+      <div class="card"><div class="line">不会只计算自己赚了多少钱</div></div>
+    </div>
+    <div id="b59" class="clip stage z" data-start=203.928 data-duration=5.472 data-track-index="1">
+      <div class="card"><div class="line">也会认真算一算<br/><span class="em">，自己为健康、内心和家，投了多少时间</span></div></div>
+    </div>
+    <div id="b60" class="clip stage z" data-start=209.700 data-duration=1.872 data-track-index="1">
+      <div class="card"><div class="line">财富的意义</div></div>
+    </div>
+    <div id="b61" class="clip stage z" data-start=211.872 data-duration=3.120 data-track-index="1">
+      <div class="card"><div class="line">不是让账户里的数字越来越大</div></div>
+    </div>
+    <div id="b62" class="clip stage z" data-start=215.292 data-duration=2.736 data-track-index="1">
+      <div class="card"><div class="line">而是让自己<br/><span class="em">，有条件过</span></div></div>
+    </div>
+    <div id="b63" class="clip stage z" data-start=218.328 data-duration=3.528 data-track-index="1">
+      <div class="card"><div class="line">更健康、更平静、更有爱的人生</div></div>
+    </div>
+    <div id="b64" class="clip stage z" data-start=222.156 data-duration=2.016 data-track-index="1">
+      <div class="hero" style="font-size:180px">钱能买很多东西</div>
+    </div>
+    <div id="b65" class="clip stage z" data-start=224.472 data-duration=4.080 data-track-index="1">
+      <div class="hero" style="font-size:110px">但人生最重要的几样，最终都得靠自己挣</div>
+    </div>
+    <audio id="bgm" src="bgm_bed.wav"></audio>
+    <audio id="vo1" src="vo/vo_L01.wav" data-start="0.000" data-duration="4.104"></audio>
+    <audio id="vo2" src="vo/vo_L02.wav" data-start="4.404" data-duration="1.992"></audio>
+    <audio id="vo3" src="vo/vo_L03.wav" data-start="6.696" data-duration="2.136"></audio>
+    <audio id="vo4" src="vo/vo_L04.wav" data-start="9.132" data-duration="3.552"></audio>
+    <audio id="vo5" src="vo/vo_L05.wav" data-start="12.984" data-duration="4.368"></audio>
+    <audio id="vo6" src="vo/vo_L06.wav" data-start="17.652" data-duration="2.352"></audio>
+    <audio id="vo7" src="vo/vo_L07.wav" data-start="20.304" data-duration="3.240"></audio>
+    <audio id="vo8" src="vo/vo_L08.wav" data-start="23.844" data-duration="2.112"></audio>
+    <audio id="vo9" src="vo/vo_L09.wav" data-start="26.256" data-duration="5.424"></audio>
+    <audio id="vo10" src="vo/vo_L10.wav" data-start="31.980" data-duration="3.408"></audio>
+    <audio id="vo11" src="vo/vo_L11.wav" data-start="35.688" data-duration="3.120"></audio>
+    <audio id="vo12" src="vo/vo_L12.wav" data-start="39.108" data-duration="4.152"></audio>
+    <audio id="vo13" src="vo/vo_L13.wav" data-start="43.560" data-duration="1.872"></audio>
+    <audio id="vo14" src="vo/vo_L14.wav" data-start="45.732" data-duration="3.456"></audio>
+    <audio id="vo15" src="vo/vo_L15.wav" data-start="49.488" data-duration="1.872"></audio>
+    <audio id="vo16" src="vo/vo_L16.wav" data-start="51.660" data-duration="2.688"></audio>
+    <audio id="vo17" src="vo/vo_L17.wav" data-start="54.648" data-duration="2.520"></audio>
+    <audio id="vo18" src="vo/vo_L18.wav" data-start="57.468" data-duration="4.080"></audio>
+    <audio id="vo19" src="vo/vo_L19.wav" data-start="61.848" data-duration="2.088"></audio>
+    <audio id="vo20" src="vo/vo_L20.wav" data-start="64.236" data-duration="3.096"></audio>
+    <audio id="vo21" src="vo/vo_L21.wav" data-start="67.632" data-duration="2.136"></audio>
+    <audio id="vo22" src="vo/vo_L22.wav" data-start="70.068" data-duration="4.632"></audio>
+    <audio id="vo23" src="vo/vo_L23.wav" data-start="75.000" data-duration="1.872"></audio>
+    <audio id="vo24" src="vo/vo_L24.wav" data-start="77.172" data-duration="5.280"></audio>
+    <audio id="vo25" src="vo/vo_L25.wav" data-start="82.752" data-duration="2.376"></audio>
+    <audio id="vo26" src="vo/vo_L26.wav" data-start="85.428" data-duration="3.576"></audio>
+    <audio id="vo27" src="vo/vo_L27.wav" data-start="89.304" data-duration="3.144"></audio>
+    <audio id="vo28" src="vo/vo_L28.wav" data-start="92.748" data-duration="3.984"></audio>
+    <audio id="vo29" src="vo/vo_L29.wav" data-start="97.032" data-duration="5.016"></audio>
+    <audio id="vo30" src="vo/vo_L30.wav" data-start="102.348" data-duration="1.872"></audio>
+    <audio id="vo31" src="vo/vo_L31.wav" data-start="104.520" data-duration="3.192"></audio>
+    <audio id="vo32" src="vo/vo_L32.wav" data-start="108.012" data-duration="4.008"></audio>
+    <audio id="vo33" src="vo/vo_L33.wav" data-start="112.320" data-duration="2.712"></audio>
+    <audio id="vo34" src="vo/vo_L34.wav" data-start="115.332" data-duration="3.888"></audio>
+    <audio id="vo35" src="vo/vo_L35.wav" data-start="119.520" data-duration="2.568"></audio>
+    <audio id="vo36" src="vo/vo_L36.wav" data-start="122.388" data-duration="4.032"></audio>
+    <audio id="vo37" src="vo/vo_L37.wav" data-start="126.720" data-duration="3.648"></audio>
+    <audio id="vo38" src="vo/vo_L38.wav" data-start="130.668" data-duration="2.064"></audio>
+    <audio id="vo39" src="vo/vo_L39.wav" data-start="133.032" data-duration="3.816"></audio>
+    <audio id="vo40" src="vo/vo_L40.wav" data-start="137.148" data-duration="3.384"></audio>
+    <audio id="vo41" src="vo/vo_L41.wav" data-start="140.832" data-duration="3.696"></audio>
+    <audio id="vo42" src="vo/vo_L42.wav" data-start="144.828" data-duration="2.448"></audio>
+    <audio id="vo43" src="vo/vo_L43.wav" data-start="147.576" data-duration="2.256"></audio>
+    <audio id="vo44" src="vo/vo_L44.wav" data-start="150.132" data-duration="3.216"></audio>
+    <audio id="vo45" src="vo/vo_L45.wav" data-start="153.648" data-duration="3.144"></audio>
+    <audio id="vo46" src="vo/vo_L46.wav" data-start="157.092" data-duration="2.088"></audio>
+    <audio id="vo47" src="vo/vo_L47.wav" data-start="159.480" data-duration="4.056"></audio>
+    <audio id="vo48" src="vo/vo_L48.wav" data-start="163.836" data-duration="3.240"></audio>
+    <audio id="vo49" src="vo/vo_L49.wav" data-start="167.376" data-duration="2.520"></audio>
+    <audio id="vo50" src="vo/vo_L50.wav" data-start="170.196" data-duration="4.032"></audio>
+    <audio id="vo51" src="vo/vo_L51.wav" data-start="174.528" data-duration="4.824"></audio>
+    <audio id="vo52" src="vo/vo_L52.wav" data-start="179.652" data-duration="2.016"></audio>
+    <audio id="vo53" src="vo/vo_L53.wav" data-start="181.968" data-duration="3.432"></audio>
+    <audio id="vo54" src="vo/vo_L54.wav" data-start="185.700" data-duration="3.408"></audio>
+    <audio id="vo55" src="vo/vo_L55.wav" data-start="189.408" data-duration="3.576"></audio>
+    <audio id="vo56" src="vo/vo_L56.wav" data-start="193.284" data-duration="4.968"></audio>
+    <audio id="vo57" src="vo/vo_L57.wav" data-start="198.552" data-duration="1.872"></audio>
+    <audio id="vo58" src="vo/vo_L58.wav" data-start="200.724" data-duration="2.904"></audio>
+    <audio id="vo59" src="vo/vo_L59.wav" data-start="203.928" data-duration="5.472"></audio>
+    <audio id="vo60" src="vo/vo_L60.wav" data-start="209.700" data-duration="1.872"></audio>
+    <audio id="vo61" src="vo/vo_L61.wav" data-start="211.872" data-duration="3.120"></audio>
+    <audio id="vo62" src="vo/vo_L62.wav" data-start="215.292" data-duration="2.736"></audio>
+    <audio id="vo63" src="vo/vo_L63.wav" data-start="218.328" data-duration="3.528"></audio>
+    <audio id="vo64" src="vo/vo_L64.wav" data-start="222.156" data-duration="2.016"></audio>
+    <audio id="vo65" src="vo/vo_L65.wav" data-start="224.472" data-duration="4.080"></audio>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const P = "power3.out";
+    function beat(id, start, dur) {
+      const el = "#b" + (id < 10 ? "0" : "") + id;
+      tl.from(el, { y: 30, opacity: 0, filter: "blur(9px)", duration: 0.4, ease: P }, start + 0.05);
+      tl.to(el, { opacity: 0, filter: "blur(6px)", duration: 0.3, ease: "power2.in" }, start + dur - 0.35);
+    }
+    beat(1, 0.000, 4.104);
+    beat(2, 4.404, 1.992);
+    beat(3, 6.696, 2.136);
+    beat(4, 9.132, 3.552);
+    beat(5, 12.984, 4.368);
+    beat(6, 17.652, 2.352);
+    beat(7, 20.304, 3.240);
+    beat(8, 23.844, 2.112);
+    beat(9, 26.256, 5.424);
+    beat(10, 31.980, 3.408);
+    beat(11, 35.688, 3.120);
+    beat(12, 39.108, 4.152);
+    beat(13, 43.560, 1.872);
+    beat(14, 45.732, 3.456);
+    beat(15, 49.488, 1.872);
+    beat(16, 51.660, 2.688);
+    beat(17, 54.648, 2.520);
+    beat(18, 57.468, 4.080);
+    beat(19, 61.848, 2.088);
+    beat(20, 64.236, 3.096);
+    beat(21, 67.632, 2.136);
+    beat(22, 70.068, 4.632);
+    beat(23, 75.000, 1.872);
+    beat(24, 77.172, 5.280);
+    beat(25, 82.752, 2.376);
+    beat(26, 85.428, 3.576);
+    beat(27, 89.304, 3.144);
+    beat(28, 92.748, 3.984);
+    beat(29, 97.032, 5.016);
+    beat(30, 102.348, 1.872);
+    beat(31, 104.520, 3.192);
+    beat(32, 108.012, 4.008);
+    beat(33, 112.320, 2.712);
+    beat(34, 115.332, 3.888);
+    beat(35, 119.520, 2.568);
+    beat(36, 122.388, 4.032);
+    beat(37, 126.720, 3.648);
+    beat(38, 130.668, 2.064);
+    beat(39, 133.032, 3.816);
+    beat(40, 137.148, 3.384);
+    beat(41, 140.832, 3.696);
+    beat(42, 144.828, 2.448);
+    beat(43, 147.576, 2.256);
+    beat(44, 150.132, 3.216);
+    beat(45, 153.648, 3.144);
+    beat(46, 157.092, 2.088);
+    beat(47, 159.480, 4.056);
+    beat(48, 163.836, 3.240);
+    beat(49, 167.376, 2.520);
+    beat(50, 170.196, 4.032);
+    beat(51, 174.528, 4.824);
+    beat(52, 179.652, 2.016);
+    beat(53, 181.968, 3.432);
+    beat(54, 185.700, 3.408);
+    beat(55, 189.408, 3.576);
+    beat(56, 193.284, 4.968);
+    beat(57, 198.552, 1.872);
+    beat(58, 200.724, 2.904);
+    beat(59, 203.928, 5.472);
+    beat(60, 209.700, 1.872);
+    beat(61, 211.872, 3.120);
+    beat(62, 215.292, 2.736);
+    beat(63, 218.328, 3.528);
+    beat(64, 222.156, 2.016);
+    beat(65, 224.472, 4.080);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["main"] = tl;
+    tl.seek(0);
+  </script>
+</body>
+</html>
